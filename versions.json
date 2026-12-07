@@ -8,6 +8,13 @@
   },
   "snapshots": [
     {
+      "id": "qwen-4",
+      "label": "Qwen 4",
+      "file": "versions/qwen-4.html",
+      "snapshotDate": "2026-12-07",
+      "notes": "Independent Qwen 4 rendition, authored from scratch with its own Intl time engine, city board with add and remove controls, duplicate-free face shuffling, segment-LCD digital complications, and all 62 reference-led inline SVG timepieces moving at their catalog cadences."
+    },
+    {
       "id": "inkling-2-mini",
       "label": "Inkling 2 Mini",
       "file": "versions/inkling-2-mini.html",

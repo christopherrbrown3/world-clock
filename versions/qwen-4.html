@@ -1,0 +1,2997 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="World Clock rendered by Qwen 4: thirty city clocks drawn as sixty-two standalone inline-SVG watch and clock faces, each built from scratch against the public watch-face catalog.">
+<title>World Clock — Qwen 4</title>
+<style>
+  :root{
+    --bg:#0e1117; --panel:#161b23; --panel2:#1c2230; --line:#2a3242;
+    --ink:#e8ecf3; --dim:#9aa5b5; --accent:#7aa2ff; --accent2:#4c6ef5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:15px/1.5 "Avenir Next","Segoe UI",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 18px 56px}
+  header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:6px 0 18px}
+  .brand{display:flex;gap:14px;align-items:center;min-width:0}
+  .brand .mark{
+    flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(140deg,#243049,#141a26);border:1px solid var(--line);
+    font-weight:700;font-size:18px;letter-spacing:.5px;color:var(--accent);
+  }
+  h1{margin:0;font-size:26px;letter-spacing:.2px}
+  .tagline{margin:3px 0 0;color:var(--dim);font-size:12.5px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .field{display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 8px}
+  .field label{color:var(--dim);font-size:13px;padding-left:6px;white-space:nowrap}
+  .field input{
+    background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;
+    padding:9px 10px;font-size:14px;min-width:0;width:190px;
+  }
+  .field input:focus{outline:2px solid var(--accent2);outline-offset:1px}
+  button{
+    font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;padding:9px 14px;min-height:40px;cursor:pointer;
+  }
+  button:hover{border-color:var(--accent2)}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button.primary{background:linear-gradient(140deg,var(--accent2),#3b5bdb);border-color:transparent}
+  main.grid{
+    display:grid;gap:16px;
+    grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));
+    margin-top:6px;
+  }
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px;min-width:0;
+  }
+  .card-head{display:flex;align-items:flex-start;gap:8px;min-width:0}
+  .card-head .who{min-width:0;flex:1}
+  .card-head h2{margin:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card-head .zone{color:var(--dim);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card-actions{display:flex;gap:6px;flex:none}
+  .icon-btn{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:10px}
+  .icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .facebox{
+    background:radial-gradient(120% 90% at 50% 0%,#20293a 0%,#12161f 62%);
+    border:1px solid var(--line);border-radius:10px;
+    display:grid;place-items:center;padding:10px;min-height:230px;
+  }
+  .facebox svg{width:100%;height:auto;max-height:380px;display:block}
+  .facename{margin:0;color:var(--dim);font-size:11.5px;text-align:center;min-height:2.4em}
+  .empty{
+    grid-column:1/-1;color:var(--dim);border:1px dashed var(--line);border-radius:var(--radius);
+    padding:34px 18px;text-align:center;
+  }
+  footer.foot{margin-top:26px;color:var(--dim);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+  footer.foot a{color:var(--accent)}
+  .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  @media (max-width:560px){
+    .wrap{padding:14px 10px 40px}
+    header.top{flex-direction:column;align-items:stretch}
+    .toolbar{justify-content:stretch}
+    .field{flex:1}
+    .field input{flex:1;width:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">Q4</span>
+      <div>
+        <h1>World Clock</h1>
+        <p class="tagline">Qwen 4 rendition &middot; released 04 Dec 2026 &middot; sixty-two faces drawn as inline SVG</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <form class="field" id="add-form">
+        <label for="city-input">Add city</label>
+        <input id="city-input" list="city-options" autocomplete="off" placeholder="Search cities&hellip;">
+        <datalist id="city-options"></datalist>
+        <button class="primary" type="submit">Add</button>
+      </form>
+      <button id="shuffle-all" type="button" title="Give every clock a new face, no repeats while faces remain">Shuffle all faces</button>
+    </div>
+  </header>
+
+  <main class="grid" id="clocks" aria-label="City clocks"></main>
+
+  <footer class="foot">
+    <span>Snapshot 2026-12-07 &middot; every face is hand-plotted SVG, no images.</span>
+    <span><a href="../index.html">&larr; All model renditions</a></span>
+  </footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f6f8"/><stop offset=".35" stop-color="#aeb6c0"/>
+      <stop offset=".62" stop-color="#e6e9ed"/><stop offset="1" stop-color="#79828d"/>
+    </linearGradient>
+    <linearGradient id="gSteelDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c6ccd4"/><stop offset=".5" stop-color="#7d8792"/>
+      <stop offset="1" stop-color="#454d58"/>
+    </linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7e7b0"/><stop offset=".4" stop-color="#d4af37"/>
+      <stop offset=".7" stop-color="#f0d87e"/><stop offset="1" stop-color="#9a7b1e"/>
+    </linearGradient>
+    <linearGradient id="gRose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6d4c2"/><stop offset=".45" stop-color="#d99e7f"/>
+      <stop offset=".75" stop-color="#eec3aa"/><stop offset="1" stop-color="#a56b4a"/>
+    </linearGradient>
+    <linearGradient id="gYellow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#e8b83e"/>
+      <stop offset="1" stop-color="#b07f14"/>
+    </linearGradient>
+    <linearGradient id="gPlat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfcfd"/><stop offset=".5" stop-color="#c2c9d1"/>
+      <stop offset="1" stop-color="#8b939d"/>
+    </linearGradient>
+    <linearGradient id="gBlackMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a515c"/><stop offset=".5" stop-color="#23272e"/>
+      <stop offset="1" stop-color="#0c0e12"/>
+    </linearGradient>
+    <linearGradient id="gResin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#33383f"/><stop offset="1" stop-color="#101216"/>
+    </linearGradient>
+    <linearGradient id="gBlueSteel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7ea4d8"/><stop offset=".5" stop-color="#2f5d9e"/>
+      <stop offset="1" stop-color="#173a68"/>
+    </linearGradient>
+    <linearGradient id="gBrass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8cf8e"/><stop offset=".5" stop-color="#b9944a"/>
+      <stop offset="1" stop-color="#7c5f24"/>
+    </linearGradient>
+    <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a3d24"/><stop offset=".5" stop-color="#7a5533"/>
+      <stop offset="1" stop-color="#4a3119"/>
+    </linearGradient>
+    <linearGradient id="gWoodDark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#241a12"/><stop offset=".5" stop-color="#3a2a1c"/>
+      <stop offset="1" stop-color="#1b130d"/>
+    </linearGradient>
+    <radialGradient id="gDialWhite" cx=".5" cy=".38" r=".75">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".8" stop-color="#f2f0ea"/>
+      <stop offset="1" stop-color="#ddd9cf"/>
+    </radialGradient>
+    <radialGradient id="gDialCream" cx=".5" cy=".4" r=".8">
+      <stop offset="0" stop-color="#fbf6e8"/><stop offset="1" stop-color="#e9dfc6"/>
+    </radialGradient>
+    <radialGradient id="gDialBlack" cx=".5" cy=".4" r=".8">
+      <stop offset="0" stop-color="#2b2f36"/><stop offset=".75" stop-color="#15181d"/>
+      <stop offset="1" stop-color="#08090b"/>
+    </radialGradient>
+    <radialGradient id="gDialBlue" cx=".5" cy=".38" r=".8">
+      <stop offset="0" stop-color="#33517e"/><stop offset=".7" stop-color="#1d3355"/>
+      <stop offset="1" stop-color="#101f38"/>
+    </radialGradient>
+    <radialGradient id="gGlass" cx=".5" cy=".2" r=".9">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".16"/>
+      <stop offset=".55" stop-color="#ffffff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="pTapisserie" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#27466f"/>
+      <path d="M0 0H6M0 3H6M0 0V6M3 0V6" stroke="#1b3355" stroke-width="1"/>
+      <path d="M0 0H6M0 0V6" stroke="#3a5f92" stroke-width=".5"/>
+    </pattern>
+    <pattern id="pWave" width="10" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <rect width="10" height="7" fill="#1d3a63"/>
+      <path d="M0 3.5 Q2.5 1 5 3.5 T10 3.5" fill="none" stroke="#2c5288" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="pSnow" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#f4f2ec"/>
+      <circle cx="2" cy="3" r=".7" fill="#ffffff"/><circle cx="6.5" cy="1.5" r=".55" fill="#ffffff"/>
+      <circle cx="4.5" cy="6.5" r=".65" fill="#ffffff"/><circle cx="8" cy="5" r=".5" fill="#fbfaf6"/>
+      <circle cx="1" cy="8" r=".5" fill="#ffffff"/>
+    </pattern>
+    <pattern id="pGrain" width="7" height="7" patternUnits="userSpaceOnUse">
+      <rect width="7" height="7" fill="#101318"/>
+      <circle cx="1.5" cy="2" r=".4" fill="#181c23"/><circle cx="5" cy="5.5" r=".4" fill="#171b21"/>
+    </pattern>
+  </defs>
+</svg>
+
+<script>
+"use strict";
+
+/* ============================== city atlas ============================== */
+
+var CITIES = [
+  { n: "Honolulu",     tz: "Pacific/Honolulu" },
+  { n: "Anchorage",    tz: "America/Anchorage" },
+  { n: "Los Angeles",  tz: "America/Los_Angeles" },
+  { n: "Chicago",      tz: "America/Chicago" },
+  { n: "New York",     tz: "America/New_York" },
+  { n: "Bogota",       tz: "America/Bogota" },
+  { n: "Lima",         tz: "America/Lima" },
+  { n: "Sao Paulo",    tz: "America/Sao_Paulo" },
+  { n: "Buenos Aires", tz: "America/Argentina/Buenos_Aires" },
+  { n: "Reykjavik",    tz: "Atlantic/Reykjavik" },
+  { n: "London",       tz: "Europe/London" },
+  { n: "Lisbon",       tz: "Europe/Lisbon" },
+  { n: "Paris",        tz: "Europe/Paris" },
+  { n: "Berlin",       tz: "Europe/Berlin" },
+  { n: "Rome",         tz: "Europe/Rome" },
+  { n: "Istanbul",     tz: "Europe/Istanbul" },
+  { n: "Moscow",       tz: "Europe/Moscow" },
+  { n: "Dubai",        tz: "Asia/Dubai" },
+  { n: "Karachi",      tz: "Asia/Karachi" },
+  { n: "Delhi",        tz: "Asia/Kolkata" },
+  { n: "Bangkok",      tz: "Asia/Bangkok" },
+  { n: "Jakarta",      tz: "Asia/Jakarta" },
+  { n: "Singapore",    tz: "Asia/Singapore" },
+  { n: "Tokyo",        tz: "Asia/Tokyo" },
+  { n: "Sydney",       tz: "Australia/Sydney" },
+  { n: "Noumea",       tz: "Pacific/Noumea" },
+  { n: "Auckland",     tz: "Pacific/Auckland" }
+];
+
+var DEFAULT_CITIES = ["New York", "London", "Tokyo", "Sydney"];
+var MAX_CARDS = 40;
+
+/* ============================== time engine ============================= */
+
+var WEEKDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var WEEKDAYS_SHORT = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+
+var fmtCache = new Map();
+var zoneCache = new Map();
+
+function formatterFor(tz) {
+  var f = fmtCache.get(tz);
+  if (!f) {
+    f = new Intl.DateTimeFormat("en-CA", {
+      timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    });
+    fmtCache.set(tz, f);
+  }
+  return f;
+}
+
+function zoned(tz, ms) {
+  var key = tz + ":" + Math.floor(ms / 1000);
+  var hit = zoneCache.get(key);
+  if (hit) return hit;
+  var parts = formatterFor(tz).formatToParts(new Date(ms));
+  var o = {};
+  for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
+  var y = +o.year, mo = +o.month, da = +o.day;
+  var z = {
+    y: y, mo: mo, da: da,
+    h: (+o.hour) % 24, mi: +o.minute, s: +o.second,
+    wd: new Date(Date.UTC(y, mo - 1, da)).getUTCDay()
+  };
+  if (zoneCache.size > 6000) zoneCache.clear();
+  zoneCache.set(key, z);
+  return z;
+}
+
+function offsetMinutes(tz, ms) {
+  var z = zoned(tz, ms);
+  var asUtc = Date.UTC(z.y, z.mo - 1, z.da, z.h, z.mi, z.s);
+  return Math.round((asUtc - Math.floor(ms / 1000) * 1000) / 60000);
+}
+
+function westToEast(a, b) {
+  var ma = offsetMinutes(a.tz, Date.now());
+  var mb = offsetMinutes(b.tz, Date.now());
+  if (ma !== mb) return ma - mb;
+  return a.n < b.n ? -1 : a.n > b.n ? 1 : 0;
+}
+
+function hourAngle(z) { return ((z.h % 12) + z.mi / 60 + z.s / 3600) * 30; }
+function minuteAngle(z) { return (z.mi + z.s / 60) * 6; }
+
+function secondAngle(cadence, z, ms) {
+  var frac = (ms % 1000) / 1000;
+  if (cadence === "tick") return z.s * 6;
+  if (cadence === "mondaine") {
+    var t = Math.min(frac / 0.28, 1);
+    var eased = 1 - Math.pow(1 - t, 3);
+    return (z.s - 1 + eased) * 6;
+  }
+  return (z.s + frac) * 6;
+}
+
+function moonPhaseAngle(ms) {
+  var synodic = 29.53058867 * 86400000;
+  var ref = Date.UTC(2000, 0, 6, 18, 14, 0);
+  var phase = ((ms - ref) % synodic) / synodic;
+  if (phase < 0) phase += 1;
+  return phase * 180 + 90;
+}
+
+/* ============================ SVG drawing kit =========================== */
+
+function pp(r, aDeg) {
+  var t = (aDeg - 90) * Math.PI / 180;
+  return (r * Math.cos(t)).toFixed(2) + " " + (r * Math.sin(t)).toFixed(2);
+}
+
+function tickPath(count, rOuter, len, width, color, opts) {
+  opts = opts || {};
+  var step = opts.every ? count / opts.every : count;
+  var d = "";
+  for (var i = 0; i < count; i++) {
+    var a = i * 360 / count;
+    var L = (opts.every && i % opts.every === 0) ? (opts.longLen || len * 1.9) : len;
+    var R = opts.rInner != null ? opts.rInner : rOuter - L;
+    d += "M" + pp(rOuter, a) + "L" + pp(R, a);
+  }
+  return '<path d="' + d + '" stroke="' + color + '" stroke-width="' + width + '" fill="none"' +
+    (opts.opacity != null ? ' opacity="' + opts.opacity + '"' : "") + "/>";
+}
+
+function numerals(list, r, opts) {
+  opts = opts || {};
+  var size = opts.size || 8;
+  var out = "";
+  for (var i = 0; i < list.length; i++) {
+    var it = list[i];
+    var pos = pp(it.r != null ? it.r : r, it.a);
+    var rot = opts.rotate ? ' transform="rotate(' + it.a + " " + pos.split(" ")[0] + " " + pos.split(" ")[1] + ')"' : "";
+    out += '<text x="' + pos.split(" ")[0] + '" y="' + pos.split(" ")[1] + '" text-anchor="middle" dominant-baseline="central"' +
+      ' font-size="' + (it.size || size) + '" fill="' + (it.fill || opts.fill || "#14161a") + '"' +
+      ' font-family="' + (opts.font || "Georgia,'Times New Roman',serif") + '"' +
+      (opts.weight ? ' font-weight="' + opts.weight + '"' : "") +
+      (opts.letterSpacing ? ' letter-spacing="' + opts.letterSpacing + '"' : "") + rot + ">" + it.t + "</text>";
+  }
+  return out;
+}
+
+function hourNums(r, opts) {
+  var list = [];
+  for (var i = 1; i <= 12; i++) list.push({ t: String(i), a: i * 30 });
+  return numerals(list, r, opts);
+}
+
+function clockNums(r, opts) {
+  var list = [];
+  for (var i = 1; i <= 12; i++) list.push({ t: i === 12 ? "XII" : i === 3 ? "III" : i === 6 ? "VI" : i === 9 ? "IX" : roman(i), a: i * 30 });
+  return numerals(list, r, opts);
+}
+
+function roman(n) {
+  var v = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+  return v[n] || String(n);
+}
+
+function label(x, y, str, opts) {
+  opts = opts || {};
+  return '<text x="' + x + '" y="' + y + '" text-anchor="' + (opts.anchor || "middle") + '"' +
+    ' font-size="' + (opts.size || 4) + '" fill="' + (opts.fill || "#22262c") + '"' +
+    ' font-family="' + (opts.font || "'Helvetica Neue',Helvetica,Arial,sans-serif") + '"' +
+    (opts.weight ? ' font-weight="' + opts.weight + '"' : "") +
+    (opts.ls != null ? ' letter-spacing="' + opts.ls + '"' : "") +
+    (opts.opacity != null ? ' opacity="' + opts.opacity + '"' : "") + ">" + str + "</text>";
+}
+
+function rotatedLabel(str, aDeg, r, opts) {
+  opts = opts || {};
+  var pos = pp(r, aDeg).split(" ");
+  return '<text x="' + pos[0] + '" y="' + pos[1] + '" text-anchor="middle" dominant-baseline="central"' +
+    ' font-size="' + (opts.size || 4) + '" fill="' + (opts.fill || "#e9ecef") + '"' +
+    ' font-family="' + (opts.font || "'Helvetica Neue',Helvetica,Arial,sans-serif") + '"' +
+    (opts.weight ? ' font-weight="' + opts.weight + '"' : "") +
+    ' transform="rotate(' + aDeg + " " + pos[0] + " " + pos[1] + ')"' +
+    (opts.ls != null ? ' letter-spacing="' + opts.ls + '"' : "") + ">" + str + "</text>";
+}
+
+function batons(opts) {
+  var out = "";
+  var count = opts.count || 12;
+  var skip = opts.skip || [];
+  for (var i = 0; i < count; i++) {
+    var a = i * 360 / count;
+    if (skip.indexOf(a) !== -1) continue;
+    var w = opts.w || 2.4;
+    var len = opts.len || 7;
+    var rOut = opts.rOuter;
+    var y0 = -rOut, y1 = -rOut + len;
+    var fill = opts.fill || "url(#gSteel)";
+    var stroke = opts.stroke ? ' stroke="' + opts.stroke + '" stroke-width="' + (opts.sw || 0.3) + '"' : "";
+    out += '<rect x="' + (-w / 2) + '" y="' + y0 + '" width="' + w + '" height="' + len + '" rx="' + (opts.rx != null ? opts.rx : 0.6) + '" fill="' + fill + '"' + stroke + ' transform="rotate(' + a + ')"/>';
+  }
+  return out;
+}
+
+function lumeDots(opts) {
+  var out = "";
+  for (var i = 0; i < (opts.count || 12); i++) {
+    var a = i * 360 / (opts.count || 12);
+    if ((opts.skip || []).indexOf(a) !== -1) continue;
+    out += '<circle cx="0" cy="' + (-opts.r) + '" r="' + (opts.rDot || 1.6) + '" fill="' + (opts.fill || "#d9ecd2") + '" transform="rotate(' + a + ')"/>';
+  }
+  return out;
+}
+
+function dateWindow(x, y, w, h, opts) {
+  opts = opts || {};
+  var out = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (opts.rx != null ? opts.rx : 1) + '" fill="' + (opts.fill || "#f7f5ef") + '" stroke="' + (opts.stroke || "#8b8f96") + '" stroke-width="0.4"/>';
+  out += '<text class="dd" x="' + (x + w / 2) + '" y="' + (y + h / 2 + 0.2) + '" text-anchor="middle" dominant-baseline="central" font-size="' + (opts.size || h * 0.72) + '" font-family="Helvetica,Arial,sans-serif" fill="' + (opts.textFill || "#15181d") + '"></text>';
+  return out;
+}
+
+function dayWindow(x, y, w, h, opts) {
+  opts = opts || {};
+  var out = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (opts.rx != null ? opts.rx : 1) + '" fill="' + (opts.fill || "#f7f5ef") + '" stroke="' + (opts.stroke || "#8b8f96") + '" stroke-width="0.4"/>';
+  out += '<text class="dow" x="' + (x + w / 2) + '" y="' + (y + h / 2 + 0.2) + '" text-anchor="middle" dominant-baseline="central" font-size="' + (opts.size || h * 0.55) + '" font-family="Helvetica,Arial,sans-serif" fill="' + (opts.textFill || "#15181d") + '"></text>';
+  return out;
+}
+
+function handGroup(cls, pathD, fill, extra) {
+  return '<g class="' + cls + '"><path d="' + pathD + '" fill="' + fill + '"' + (extra || "") + "/></g>";
+}
+
+function handBaton(len, w, tail) {
+  return "M" + (-w / 2) + " " + tail + " L" + (-w / 2) + " " + (-len + w * 0.7) + " L0 " + (-len) + " L" + (w / 2) + " " + (-len + w * 0.7) + " L" + (w / 2) + " " + tail + " Z";
+}
+
+function handSword(len, w, tail) {
+  var hw = w / 2, tw = w * 0.36;
+  return "M" + (-tw) + " " + tail + " L" + (-hw) + " " + (-len * 0.52) + " L" + (-hw) + " " + (-len + w) + " L0 " + (-len) + " L" + hw + " " + (-len + w) + " L" + hw + " " + (-len * 0.52) + " L" + tw + " " + tail + " Z";
+}
+
+function handDauphine(len, w, tail) {
+  return "M0 " + tail + " L" + (-w) + " " + (-len * 0.34) + " L0 " + (-len) + " L" + w + " " + (-len * 0.34) + " Z";
+}
+
+function handLeaf(len, w, tail) {
+  return "M0 " + tail + " Q" + (-w) + " " + (-len * 0.42) + " 0 " + (-len) + " Q" + w + " " + (-len * 0.42) + " 0 " + tail + " Z";
+}
+
+function handPencil(len, w, tail) {
+  var hw = w / 2;
+  return "M" + (-hw) + " " + tail + " L" + (-hw) + " " + (-len + hw) + " Q" + (-hw) + " " + (-len - hw * 0.4) + " 0 " + (-len - hw * 0.4) + " Q" + hw + " " + (-len - hw * 0.4) + " " + hw + " " + (-len + hw) + " L" + hw + " " + tail + " Z";
+}
+
+function handArrow(len, w, tail, headW) {
+  var hw = w / 2, hd = (headW || w * 2.4) / 2;
+  return "M" + (-hw) + " " + tail + " L" + (-hw) + " " + (-len * 0.72) + " L" + (-hd) + " " + (-len * 0.72) + " L0 " + (-len) + " L" + hd + " " + (-len * 0.72) + " L" + hw + " " + (-len * 0.72) + " L" + hw + " " + tail + " Z";
+}
+
+function handSpade(len, w, tail) {
+  var hw = w / 2;
+  return "M0 " + (-len) + " C" + hw + " " + (-len * 0.78) + " " + hw + " " + (-len * 0.55) + " 0 " + (-len * 0.42) +
+    " C" + (-hw) + " " + (-len * 0.55) + " " + (-hw) + " " + (-len * 0.78) + " 0 " + (-len) + " Z" +
+    " M" + (-w * 0.16) + " " + (-len * 0.45) + " L" + (-w * 0.16) + " " + tail + " L" + (w * 0.16) + " " + tail + " L" + (w * 0.16) + " " + (-len * 0.45) + " Z";
+}
+
+function handBreguet(len, w, tail) {
+  var hw = w / 2, rr = w * 0.62;
+  return "M0 " + (-len) + " L" + hw + " " + (-len * 0.72) + " L" + (w * 0.14) + " " + (-len * 0.6) + " L" + (w * 0.14) + " " + tail +
+    " L" + (-w * 0.14) + " " + tail + " L" + (-w * 0.14) + " " + (-len * 0.6) + " L" + (-hw) + " " + (-len * 0.72) + " Z" +
+    " M0 " + (-len - rr * 0.2) + " a" + rr + " " + rr + " 0 1 1 -0.01 0 Z";
+}
+
+function handMercedes(len, ringR) {
+  var cy = -(len - ringR);
+  var pts = [];
+  [0, 120, 240].forEach(function (a) {
+    var t = (a - 90) * Math.PI / 180;
+    pts.push([(ringR * Math.cos(t)).toFixed(2), (cy + ringR * Math.sin(t)).toFixed(2)]);
+  });
+  var spokes = pts.map(function (p) { return "M0 " + cy + "L" + p[0] + " " + p[1]; }).join("");
+  return '<g class="HANDCLS"><circle cx="0" cy="' + cy + '" r="' + ringR + '" fill="none" stroke="#f2f4f6" stroke-width="1.5"/>' +
+    '<path d="' + spokes + 'M0 -2L0 ' + (cy + ringR) + '" stroke="#f2f4f6" stroke-width="1.6" fill="none"/></g>';
+}
+
+function mercedesHour(cls) {
+  return handMercedes(26, 7).replace("HANDCLS", cls);
+}
+
+function handLollipop(len, w, tail, dotR, dotAt) {
+  var dAt = dotAt != null ? dotAt : -len + (dotR || 2.2);
+  return '<path d="M' + (-w / 2) + " " + tail + " L" + (-w / 2) + " " + (-len) + " L" + (w / 2) + " " + (-len) + " L" + (w / 2) + " " + tail + ' Z"/>' +
+    '<circle cx="0" cy="' + dAt + '" r="' + (dotR || 2.2) + '"/>';
+}
+
+function subdial(cx, cy, r, opts) {
+  opts = opts || {};
+  var out = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + (opts.fill || "none") + '"' +
+    (opts.stroke ? ' stroke="' + opts.stroke + '" stroke-width="' + (opts.sw || 0.4) + '"' : "") + "/>";
+  if (opts.ticks) {
+    out += tickPath(opts.ticks, cx + r * 0.86, r * 0.2, opts.tickW || 0.35, opts.tickColor || "#565d68", { rInner: cx ? undefined : undefined });
+  }
+  return out;
+}
+
+function centerCap(r, fill) {
+  return '<circle cx="0" cy="0" r="' + (r || 2) + '" fill="' + (fill || "url(#gSteel)") + '" stroke="#3a4048" stroke-width="0.3"/>';
+}
+
+function crystalSheen(r) {
+  return '<ellipse cx="0" cy="' + (-r * 0.45) + '" rx="' + (r * 0.82) + '" ry="' + (r * 0.5) + '" fill="url(#gGlass)"/>';
+}
+
+function moonAperture(cx, cy, r, cls) {
+  return '<g clip-path="url(#moonclip__U__)" class="moonbox">' +
+    '<g class="moon" data-pivot="' + cx + " " + cy + '">' +
+    '<circle cx="' + cx + '" cy="' + (cy - r * 1.05) + '" r="' + (r * 0.82) + '" fill="#f4e9c8"/>' +
+    '<circle cx="' + cx + '" cy="' + (cy + r * 1.05) + '" r="' + (r * 0.82) + '" fill="#f4e9c8"/>' +
+    "</g></g>" +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#b9a25e" stroke-width="0.5"/>';
+}
+
+function crown(x, y, r, opts) {
+  opts = opts || {};
+  return '<g>' +
+    '<rect x="' + (x - r * 0.5) + '" y="' + (y - r) + '" width="' + r + '" height="' + r * 2 + '" rx="' + (r * 0.4) + '" fill="' + (opts.fill || "url(#gSteel)") + '" stroke="#454c55" stroke-width="0.3"/>' +
+    (opts.cabochon ? '<circle cx="' + (x + r * 0.55) + '" cy="' + y + '" r="' + (r * 0.42) + '" fill="' + opts.cabochon + '" stroke="#2c3138" stroke-width="0.25"/>' : "") +
+    "</g>";
+}
+
+function pusher(x, y, w, h, opts) {
+  opts = opts || {};
+  return '<rect x="' + (x - w / 2) + '" y="' + (y - h / 2) + '" width="' + w + '" height="' + h + '" rx="' + (h * 0.3) + '" fill="' + (opts.fill || "url(#gSteel)") + '" stroke="#454c55" stroke-width="0.3"/>';
+}
+
+/* ================================ faces ================================= */
+
+var FACES = {
+
+  /* 1 — Rolex Submariner Date 126610LN: black lacquer dial, triangle at 12,
+     rectangles at 6/9, dots elsewhere, white-gold surrounds, Chromalight,
+     Mercedes hour, lollipop seconds, date at 3 under a Cyclops bubble. */
+  submariner: {
+    name: "Rolex Submariner Date 126610LN",
+    cadence: "sweep",
+    vb: "-70 -70 140 140",
+    draw: function () {
+      var s = "";
+      s += '<path d="M-30 -50 L-36 -66 L-16 -60 L-13 -50 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M30 -50 L36 -66 L16 -60 L13 -50 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M-30 50 L-36 66 L-16 60 L-13 50 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M30 50 L36 66 L16 60 L13 50 Z" fill="url(#gSteel)"/>';
+      s += '<circle r="57" fill="url(#gSteel)"/>';
+      s += '<circle r="55.5" fill="#101216"/>';
+      s += '<circle r="55.5" fill="none" stroke="#3d434c" stroke-width="0.8"/>';
+      s += tickPath(60, 53.5, 2.2, 0.5, "#c9ced6", { every: 5, longLen: 3.4 });
+      s += numerals([
+        { t: "10", a: 60 }, { t: "20", a: 120 }, { t: "30", a: 180 },
+        { t: "40", a: 240 }, { t: "50", a: 300 }
+      ], 50.5, { size: 4.6, fill: "#e8ebef", font: "Helvetica,Arial,sans-serif", weight: "600", rotate: true });
+      s += '<path d="M-3 -52.8 L3 -52.8 L0 -47.6 Z" fill="#d9ece4" stroke="#f2f4f6" stroke-width="0.7"/>';
+      s += '<circle r="44" fill="url(#gDialBlack)"/>';
+      s += '<circle r="44" fill="none" stroke="#05060a" stroke-width="1.6"/>';
+      s += '<path d="M-3.4 -40.5 L3.4 -40.5 L0 -34.6 Z" fill="#d9ece4" stroke="#e8ebef" stroke-width="0.5"/>';
+      s += '<rect x="-2" y="34.6" width="4" height="6.4" rx="0.8" fill="#d9ece4" stroke="#e8ebef" stroke-width="0.5"/>';
+      s += '<rect x="-34.6" y="-2.2" width="6.4" height="4.4" rx="0.8" fill="#d9ece4" stroke="#e8ebef" stroke-width="0.5" transform="rotate(0)"/>';
+      [30, 60, 120, 150, 210, 240, 300, 330].forEach(function (a) {
+        s += '<circle cx="0" cy="-37.6" r="2.5" fill="#d9ece4" stroke="#e8ebef" stroke-width="0.5" transform="rotate(' + a + ')"/>';
+      });
+      s += crown(0, -30.5, 2.6, { fill: "#e8ebef" });
+      s += label(0, -24.5, "ROLEX", { size: 5.4, fill: "#f2f4f6", weight: "700", ls: 1.2 });
+      s += label(0, -19.6, "OYSTER PERPETUAL", { size: 2.6, fill: "#dfe3e8", ls: 0.55 });
+      s += label(0, -16.2, "DATE", { size: 2.6, fill: "#dfe3e8", ls: 0.55 });
+      s += label(0, 27, "SUPERLATIVE CHRONOMETER", { size: 2.1, fill: "#cfd4da", ls: 0.3 });
+      s += label(0, 30.4, "OFFICIALLY CERTIFIED", { size: 2.1, fill: "#cfd4da", ls: 0.3 });
+      s += label(0, 40.4, "SWISS MADE", { size: 2, fill: "#cfd4da", ls: 0.4 });
+      s += dateWindow(30.5, -3.4, 8.4, 6.8, { fill: "#f6f4ee", textFill: "#14161a", size: 5 });
+      s += '<ellipse cx="34.7" cy="0" rx="7.4" ry="6.4" fill="url(#gGlass)" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.5"/>';
+      s += '<g class="hh">' + handMercedes(24, 6.4).replace(/^<g class="HANDCLS">/, "").replace(/<\/g>$/, "") + "</g>";
+      s += handGroup("mh", handSword(36, 4.4, 8), "#f2f4f6", ' stroke="#9aa1ab" stroke-width="0.3"');
+      s += '<g class="sh"><path d="M-0.7 11 L-0.7 -33 L0.7 -33 L0.7 11 Z" fill="#f2f4f6"/>' +
+        '<circle cx="0" cy="-29" r="3.1" fill="#d9ece4" stroke="#f2f4f6" stroke-width="0.9"/></g>';
+      s += centerCap(1.9);
+      s += crystalSheen(44);
+      return s;
+    }
+  },
+
+  /* 2 — Omega Speedmaster Moonwatch Professional: steel case with engraved
+     tachymette bezel, matte black dial, tri-compax registers, cream lume. */
+  speedmaster: {
+    name: "Omega Speedmaster Moonwatch Professional 310.30.42.50.01.001",
+    cadence: "sweep",
+    vb: "-70 -70 140 140",
+    draw: function () {
+      var s = "";
+      s += '<path d="M-28 -50 L-34 -66 L-15 -59 L-12 -50 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M28 -50 L34 -66 L15 -59 L12 -50 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M-28 50 L-34 66 L-15 59 L-12 50 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M28 50 L34 66 L15 59 L12 50 Z" fill="url(#gSteel)"/>';
+      s += '<circle r="57" fill="url(#gSteel)"/>';
+      s += '<circle r="54" fill="#1a1d22"/>';
+      var tach = [
+        { t: "400", a: 54 }, { t: "300", a: 72 }, { t: "240", a: 90 }, { t: "200", a: 108 },
+        { t: "180", a: 120 }, { t: "150", a: 144 }, { t: "120", a: 180 }, { t: "100", a: 216 },
+        { t: "90", a: 240 }, { t: "80", a: 270 }, { t: "70", a: 308.6 }, { t: "65", a: 332.3 },
+        { t: "60", a: 356 }
+      ];
+      s += numerals(tach, 50.4, { size: 3.4, fill: "#d8dce2", font: "Helvetica,Arial,sans-serif", rotate: true });
+      s += tickPath(60, 47.6, 1.8, 0.4, "#aeb4bc", { every: 5, longLen: 2.8 });
+      s += '<circle r="44.5" fill="#0c0e11"/>';
+      s += '<circle r="44.5" fill="none" stroke="#22262c" stroke-width="0.8"/>';
+      s += tickPath(60, 43, 2.6, 0.5, "#e9e5d8", { every: 5, longLen: 4 });
+      [
+        { cx: 21, cy: 0 }, { cx: 0, cy: 21 }, { cx: -21, cy: 0 }
+      ].forEach(function (p) {
+        s += '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="11.4" fill="#111419" stroke="#3a3f47" stroke-width="0.5"/>';
+        s += tickPath(12, p.cx + 9.6, 2, 0.4, "#d8d4c4", {});
+        s += '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="1.1" fill="#c8c4b4"/>';
+      });
+      s += '<path d="M21 -9.6 L21 -6.8 M21 9.6 L21 6.8 M11.6 0 L14.4 0 M30.4 0 L27.6 0" stroke="#e9e5d8" stroke-width="0.7"/>';
+      s += '<path d="M-2.2 -41 L2.2 -41 L0 -36.4 Z" fill="#e9e5d8"/>';
+      s += '<g transform="translate(0,-27)"><path d="M-3.1 -1.4 L-1.9 -4 L-0.8 -1.6 L0 -4.6 L0.8 -1.6 L1.9 -4 L3.1 -1.4 L2.2 0 L-2.2 0 Z" fill="#e9e5d8"/>' +
+        '<circle cx="-3.1" cy="-4.4" r="0.7" fill="#e9e5d8"/><circle cx="0" cy="-5.4" r="0.7" fill="#e9e5d8"/><circle cx="3.1" cy="-4.4" r="0.7" fill="#e9e5d8"/></g>';
+      s += label(0, -18.5, "OMEGA", { size: 4.6, fill: "#efece0", weight: "700", ls: 0.8 });
+      s += '<text x="0" y="14" text-anchor="middle" font-size="5" fill="#efece0" font-family="Georgia,serif" font-style="italic">Speedmaster</text>';
+      s += label(0, 38.5, "SWISS MADE", { size: 1.9, fill: "#c9c5b6", ls: 0.4 });
+      s += crown(58, 0, 3);
+      s += pusher(57.5, -14, 5, 6);
+      s += pusher(57.5, 14, 5, 6);
+      s += handGroup("hh", handSword(23, 6.5, 6), "#efece0", ' stroke="#8b8f96" stroke-width="0.35"');
+      s += handGroup("mh", handSword(35, 5, 7), "#efece0", ' stroke="#8b8f96" stroke-width="0.35"');
+      s += '<g class="sh"><path d="M-0.6 12 L-0.6 -40 L0.6 -40 L0.6 12 Z" fill="#efece0"/></g>';
+      s += centerCap(1.7, "#d8d4c4");
+      s += crystalSheen(44);
+      return s;
+    }
+  },
+
+  /* 3 — Patek Philippe Nautilus 5811/1G-001: rounded octopus case with
+     "ears", blue-grey horizontally embossed dial, date at 3, dauphines. */
+  nautilus: {
+    name: "Patek Philippe Nautilus 5811/1G-001",
+    cadence: "sweep",
+    vb: "-70 -70 140 140",
+    draw: function () {
+      var s = "";
+      s += '<path d="M-56 -18 L-66 -8 L-66 8 L-56 18 Z" fill="url(#gPlat)"/>';
+      s += '<path d="M56 -18 L66 -8 L66 8 L56 18 Z" fill="url(#gPlat)"/>';
+      s += '<rect x="-56" y="-54" width="112" height="108" rx="30" fill="url(#gPlat)"/>';
+      s += '<rect x="-56" y="-54" width="112" height="108" rx="30" fill="none" stroke="#7d858f" stroke-width="0.8"/>';
+      s += '<rect x="-49" y="-47" width="98" height="94" rx="25" fill="none" stroke="#f2f5f8" stroke-width="1" opacity="0.7"/>';
+      s += '<clipPath id="nc__U__"><rect x="-42" y="-40" width="84" height="80" rx="19"/></clipPath>';
+      s += '<rect x="-42" y="-40" width="84" height="80" rx="19" fill="url(#gDialBlue)"/>';
+      s += '<g clip-path="url(#nc__U__)">';
+      for (var y = -38; y <= 38; y += 4.6) {
+        s += '<path d="M-44 ' + y + ' H44" stroke="#16294a" stroke-width="1.5" opacity="0.75"/>';
+        s += '<path d="M-44 ' + (y + 1.4) + ' H44" stroke="#41639a" stroke-width="0.7" opacity="0.6"/>';
+      }
+      s += "</g>";
+      s += '<rect x="-42" y="-40" width="84" height="80" rx="19" fill="none" stroke="#0d1830" stroke-width="1.2"/>';
+      s += '<rect x="-2.6" y="-37" width="5.2" height="8" rx="1" fill="#eef2f6" stroke="#b9c2cc" stroke-width="0.4"/>';
+      [60, 120, 150, 210, 240, 300, 330].forEach(function (a) {
+        s += '<rect x="-2.2" y="-37.4" width="4.4" height="7.6" rx="1" fill="#eef2f6" stroke="#b9c2cc" stroke-width="0.4" transform="rotate(' + a + ')"/>';
+      });
+      s += '<rect x="-2.2" y="29.8" width="4.4" height="7.6" rx="1" fill="#eef2f6" stroke="#b9c2cc" stroke-width="0.4"/>';
+      s += '<rect x="-37.4" y="-2.2" width="7.6" height="4.4" rx="1" fill="#eef2f6" stroke="#b9c2cc" stroke-width="0.4"/>';
+      s += label(0, -22, "PATEK PHILIPPE", { size: 3.6, fill: "#e8edf4", ls: 0.7, weight: "600" });
+      s += label(0, -17.6, "GENEVE", { size: 2.6, fill: "#cdd6e2", ls: 1.4 });
+      s += dateWindow(27.5, -3.2, 8, 6.4, { fill: "#f4f2ea", size: 4.6 });
+      s += handGroup("hh", handDauphine(21, 3.4, 5), "#eef2f6", ' stroke="#8f99a4" stroke-width="0.3"');
+      s += handGroup("mh", handDauphine(32, 3, 6), "#eef2f6", ' stroke="#8f99a4" stroke-width="0.3"');
+      s += '<g class="sh"><path d="M-0.5 9 L-0.5 -36 L0.5 -36 L0.5 9 Z" fill="#dfe6ee"/></g>';
+      s += centerCap(1.6, "#dfe6ee");
+      s += '<ellipse cx="0" cy="-24" rx="34" ry="17" fill="url(#gGlass)"/>';
+      return s;
+    }
+  },
+
+  /* 4 — Audemars Piguet Royal Oak 15510ST: octagon bezel with eight hex
+     screws, blue Grande Tapisserie, integrated tapered bracelet links. */
+  royaloak: {
+    name: "Audemars Piguet Royal Oak Selfwinding 15510ST.OO.1320ST.06",
+    cadence: "sweep",
+    vb: "-70 -70 140 140",
+    draw: function () {
+      var s = "";
+      function oct(r) {
+        var pts = [];
+        for (var i = 0; i < 8; i++) pts.push(pp(r, 22.5 + i * 45));
+        return "M" + pts.join("L") + "Z";
+      }
+      s += '<path d="M-26 -52 L-40 -66 L-14 -60 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M26 -52 L40 -66 L14 -60 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M-26 52 L-40 66 L-14 60 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M26 52 L40 66 L14 60 Z" fill="url(#gSteel)"/>';
+      s += '<path d="' + oct(56) + '" fill="url(#gSteel)" stroke="#6f7883" stroke-width="0.7"/>';
+      s += '<path d="' + oct(48) + '" fill="none" stroke="#f4f6f8" stroke-width="1.1" opacity="0.75"/>';
+      [0, 45, 90, 135, 180, 225, 270, 315].forEach(function (a) {
+        var p = pp(51.6, a).split(" ");
+        s += '<g transform="translate(' + p[0] + " " + p[1] + ') rotate(' + (a + 45) + ')">' +
+          '<circle r="2.5" fill="url(#gSteelDark)" stroke="#59616c" stroke-width="0.3"/>' +
+          '<path d="M-1.5 0 H1.5" stroke="#3c434c" stroke-width="0.7"/></g>';
+      });
+      s += '<clipPath id="ro__U__"><path d="' + oct(44) + '"/></clipPath>';
+      s += '<path d="' + oct(44) + '" fill="url(#pTapisserie)"/>';
+      s += '<path d="' + oct(44) + '" fill="none" stroke="#12233d" stroke-width="1.4"/>';
+      s += '<rect x="-2.4" y="-40" width="4.8" height="8.6" rx="0.8" fill="#eef1f5" stroke="#98a1ac" stroke-width="0.4"/>';
+      [60, 120, 150, 210, 240, 300, 330].forEach(function (a) {
+        s += '<rect x="-2" y="-40" width="4" height="8.2" rx="0.8" fill="#eef1f5" stroke="#98a1ac" stroke-width="0.4" transform="rotate(' + a + ')"/>';
+      });
+      s += '<rect x="-2" y="31.8" width="4" height="8.2" rx="0.8" fill="#eef1f5" stroke="#98a1ac" stroke-width="0.4"/>';
+      s += '<rect x="-40" y="-2" width="8.2" height="4" rx="0.8" fill="#eef1f5" stroke="#98a1ac" stroke-width="0.4"/>';
+      s += label(0, -24, "AUDEMARS PIGUET", { size: 3.2, fill: "#dfe6f0", ls: 0.6, weight: "600" });
+      s += label(0, 26, "AUTOMATIC", { size: 2.2, fill: "#b9c4d4", ls: 1 });
+      s += dateWindow(27, -3.1, 7.8, 6.2, { fill: "#f2f4f2", size: 4.4 });
+      s += handGroup("hh", handSword(21, 5.4, 5), "#eef1f5", ' stroke="#79828d" stroke-width="0.3"');
+      s += handGroup("mh", handSword(33, 4.2, 6), "#eef1f5", ' stroke="#79828d" stroke-width="0.3"');
+      s += '<g class="sh"><path d="M-0.6 9 L-0.6 -37 L0.6 -37 L0.6 9 Z" fill="#dfe4ea"/></g>';
+      s += centerCap(1.6, "#dfe4ea");
+      s += '<ellipse cx="0" cy="-22" rx="32" ry="16" fill="url(#gGlass)"/>';
+      return s;
+    }
+  },
+
+  /* 5 — Patek Philippe Calatrava 5227G-015: thin white-gold case, silvered
+     dial, gold batons, small seconds at 6, date at 3, leaf hands. */
+  calatrava: {
+    name: "Patek Philippe Calatrava 5227G-015",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="55" fill="url(#gPlat)"/>';
+      s += '<circle r="55" fill="none" stroke="#828a94" stroke-width="0.6"/>';
+      s += '<circle r="47.5" fill="#fbfaf5"/>';
+      s += '<circle r="47.5" fill="none" stroke="#c9c4b4" stroke-width="0.5"/>';
+      s += tickPath(60, 45.5, 2.4, 0.4, "#3a3d42", { every: 5, longLen: 3.8 });
+      s += batons({ count: 12, rOuter: 42.5, len: 6, w: 1.8, fill: "url(#gGold)", skip: [90, 180] });
+      s += '<rect x="-3.4" y="-2.4" width="7" height="4.8" rx="0.8" fill="#f6f4ec" stroke="#a9a494" stroke-width="0.4" transform="translate(31 0)"/>';
+      s += '<text class="dd" x="31" y="0.4" text-anchor="middle" dominant-baseline="central" font-size="4" font-family="Helvetica,Arial,sans-serif" fill="#191c20"></text>';
+      s += '<circle cx="0" cy="23" r="10.5" fill="#f4f2ea" stroke="#c9c4b4" stroke-width="0.5"/>';
+      s += '<g transform="translate(0,23)">' + tickPath(12, 9.2, 1.8, 0.35, "#4a4d52", {}) + "</g>";
+      s += '<g class="sub" data-pivot="0 23"><path d="M-0.45 26.4 L-0.45 15 L0.45 15 L0.45 26.4 Z" fill="#23262b"/></g>';
+      s += '<circle cx="0" cy="23" r="0.9" fill="#23262b"/>';
+      s += label(0, -26, "PATEK PHILIPPE", { size: 3.8, fill: "#22252a", ls: 0.7, weight: "600", font: "Georgia,serif" });
+      s += label(0, -21, "GENEVE", { size: 2.6, fill: "#3c3f45", ls: 1.6, font: "Georgia,serif" });
+      s += crown(56.5, 0, 2.8, { fill: "url(#gPlat)" });
+      s += handGroup("hh", handLeaf(24, 3, 5), "#c9a53a", ' stroke="#8a6f1d" stroke-width="0.3"');
+      s += handGroup("mh", handLeaf(38, 2.6, 6), "#c9a53a", ' stroke="#8a6f1d" stroke-width="0.3"');
+      s += centerCap(1.5, "#c9a53a");
+      s += '<ellipse cx="0" cy="-24" rx="36" ry="18" fill="url(#gGlass)"/>';
+      return s;
+    }
+  },
+
+  /* 6 — Cartier Tank Louis: silvered opaline dial, roman numerals on an
+     inner rail track, blue-steel sword hands, cabochon crown. */
+  tank: {
+    name: "Cartier Tank Louis Cartier WGTA0342",
+    cadence: "tick",
+    vb: "-46 -76 92 152",
+    draw: function () {
+      var s = "";
+      s += '<rect x="-30" y="-72" width="60" height="26" rx="6" fill="#e8e4da"/>';
+      s += '<rect x="-30" y="46" width="60" height="26" rx="6" fill="#e8e4da"/>';
+      s += '<rect x="-33" y="-62" width="66" height="124" rx="11" fill="url(#gPlat)" stroke="#828a94" stroke-width="0.6"/>';
+      s += '<rect x="-26.5" y="-55" width="53" height="110" rx="7" fill="#fbf9f1" stroke="#b9b4a4" stroke-width="0.5"/>';
+      s += '<rect x="-26.5" y="-55" width="4.6" height="110" rx="2" fill="#f1eee3"/>';
+      s += '<rect x="21.9" y="-55" width="4.6" height="110" rx="2" fill="#f1eee3"/>';
+      s += '<rect x="-19" y="-46" width="38" height="92" fill="none" stroke="#2b2e33" stroke-width="0.5" opacity="0.8"/>';
+      var romans = [
+        { t: "XII", a: 0 }, { t: "I", a: 30 }, { t: "II", a: 60 }, { t: "III", a: 90 },
+        { t: "IV", a: 120 }, { t: "V", a: 150 }, { t: "VI", a: 180 }, { t: "VII", a: 210 },
+        { t: "VIII", a: 240 }, { t: "IX", a: 270 }, { t: "X", a: 300 }, { t: "XI", a: 330 }
+      ];
+      s += numerals(romans, 33, { size: 7.5, fill: "#1c1e22", font: "Georgia,'Times New Roman',serif" });
+      s += crown(35.5, -18, 2.6, { fill: "url(#gPlat)", cabochon: "#2b4c9b" });
+      s += label(0, 24, "Cartier", { size: 5, fill: "#1c1e22", font: "Georgia,serif" });
+      s += '<g class="hh">' + handGroup("", handSword(20, 4, 3.4), "#27458f", "").replace('<g class="">', "<g>") + "</g>";
+      s += handGroup("mh", handSword(34, 3, 4), "#27458f");
+      s += '<g class="sh"><path d="M-0.5 6 L-0.5 -40 L0.5 -40 L0.5 6 Z" fill="#27458f"/></g>';
+      s += '<circle cx="0" cy="0" r="1.4" fill="#1c2c55"/>';
+      return s;
+    }
+  },
+
+  /* 7 — Jaeger-LeCoultre Reverso: steel case with stepped bezel, silvery
+     dial, black batons, small seconds at 6. */
+  reverso: {
+    name: "Jaeger-LeCoultre Reverso",
+    cadence: "sweep",
+    vb: "-48 -78 96 156",
+    draw: function () {
+      var s = "";
+      s += '<rect x="-28" y="-74" width="56" height="24" rx="5" fill="#3c342c"/>';
+      s += '<rect x="-28" y="50" width="56" height="24" rx="5" fill="#3c342c"/>';
+      s += '<rect x="-33" y="-64" width="66" height="128" rx="12" fill="url(#gSteel)" stroke="#79828d" stroke-width="0.6"/>';
+      s += '<rect x="-28" y="-59" width="56" height="118" rx="9" fill="#c9ced6" stroke="#9aa1ab" stroke-width="0.5"/>';
+      s += '<rect x="-24.5" y="-55.5" width="49" height="111" rx="7" fill="#f7f5ee" stroke="#b6b1a1" stroke-width="0.5"/>';
+      s += '<rect x="-20" y="-47" width="40" height="94" fill="none" stroke="#33363b" stroke-width="0.45" opacity="0.85"/>';
+      s += '<circle cx="0" cy="0" r="17.5" fill="none" stroke="#33363b" stroke-width="0.4" opacity="0.7"/>';
+      var marks = "";
+      for (var h = 0; h < 12; h++) {
+        var ang = h * 30;
+        var len = h % 3 === 0 ? 6 : 4;
+        marks += '<rect x="-0.9" y="' + (-16.4) + '" width="1.8" height="' + len + '" fill="#23262b" transform="rotate(' + ang + ')"/>';
+      }
+      s += '<g transform="scale(1.55)">' + marks + "</g>";
+      s += '<circle cx="0" cy="24" r="8.6" fill="#f2efe6" stroke="#b6b1a1" stroke-width="0.5"/>';
+      s += '<g transform="translate(0,24)">' + tickPath(12, 7.4, 1.6, 0.3, "#4a4d52", {}) + "</g>";
+      s += '<g class="sub" data-pivot="0 24"><path d="M-0.4 27 L-0.4 17.4 L0.4 17.4 L0.4 27 Z" fill="#23262b"/></g>';
+      s += '<circle cx="0" cy="24" r="0.8" fill="#23262b"/>';
+      s += label(0, -34, "JAEGER-LECOULTRE", { size: 3, fill: "#2a2d32", ls: 0.5 });
+      s += crown(-36, -14, 2.6, { fill: "url(#gSteel)" });
+      s += '<g class="hh">' + handGroup("", handSword(15, 3.6, 3), "#2e4f8f", "").replace('<g class="">', "<g>") + "</g>";
+      s += handGroup("mh", handSword(26, 2.8, 3.6), "#2e4f8f");
+      s += '<g class="sh"><path d="M-0.45 5 L-0.45 -30 L0.45 -30 L0.45 5 Z" fill="#2e4f8f"/></g>';
+      s += '<circle cx="0" cy="0" r="1.3" fill="#1f3a6e"/>';
+      return s;
+    }
+  },
+
+  /* 8 — Omega Seamaster Diver 300M: blue ceramic bezel with enamel dive
+     scale, laser-ablated wave dial, date at 6, skeleton hands. */
+  seamaster: {
+    name: "Omega Seamaster Diver 300M",
+    cadence: "sweep",
+    vb: "-70 -70 140 140",
+    draw: function () {
+      var s = "";
+      s += '<path d="M-28 -50 L-34 -66 L-15 -59 L-12 -50 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M28 -50 L34 -66 L15 -59 L12 -50 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M-28 50 L-34 66 L-15 59 L-12 50 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M28 50 L34 66 L15 59 L12 50 Z" fill="url(#gSteel)"/>';
+      s += '<circle r="57" fill="url(#gSteel)"/>';
+      s += '<circle r="54.6" fill="#173a68"/>';
+      s += '<circle r="54.6" fill="none" stroke="#0e2547" stroke-width="1"/>';
+      s += tickPath(60, 52.6, 2.6, 0.55, "#e9eef5", { every: 5, longLen: 4 });
+      s += numerals([
+        { t: "10", a: 60 }, { t: "20", a: 120 }, { t: "30", a: 180 },
+        { t: "40", a: 240 }, { t: "50", a: 300 }
+      ], 49.6, { size: 4.2, fill: "#eef2f8", font: "Helvetica,Arial,sans-serif", weight: "600", rotate: true });
+      s += '<path d="M-3 -52.6 L3 -52.6 L0 -47.8 Z" fill="#dcefe6" stroke="#f0f4f9" stroke-width="0.7"/>';
+      s += '<circle cx="-40" cy="-40" r="3" fill="url(#gSteel)" stroke="#79828d" stroke-width="0.4" transform="rotate(0)"/>';
+      s += '<circle r="44" fill="url(#pWave)"/>';
+      s += '<circle r="44" fill="none" stroke="#0a1c38" stroke-width="1.4"/>';
+      s += '<rect x="-2.6" y="-40.5" width="5.2" height="8.6" rx="1" fill="#eef4f1" stroke="#c3ccd6" stroke-width="0.4"/>';
+      [60, 120, 150, 210, 240, 300, 330].forEach(function (a) {
+        s += '<rect x="-2.2" y="-40.5" width="4.4" height="8.2" rx="1" fill="#eef4f1" stroke="#c3ccd6" stroke-width="0.4" transform="rotate(' + a + ')"/>';
+      });
+      s += '<rect x="-2.2" y="32.3" width="4.4" height="8.2" rx="1" fill="#eef4f1" stroke="#c3ccd6" stroke-width="0.4"/>';
+      s += '<rect x="-40.5" y="-2.2" width="8.2" height="4.4" rx="1" fill="#eef4f1" stroke="#c3ccd6" stroke-width="0.4"/>';
+      s += '<g transform="translate(0,-26)"><path d="M-2.6 -1.2 L-1.6 -3.4 L-0.7 -1.4 L0 -4 L0.7 -1.4 L1.6 -3.4 L2.6 -1.2 L1.9 0 L-1.9 0 Z" fill="#eef2f8"/>' +
+        '<circle cx="-2.6" cy="-3.8" r="0.6" fill="#eef2f8"/><circle cx="0" cy="-4.7" r="0.6" fill="#eef2f8"/><circle cx="2.6" cy="-3.8" r="0.6" fill="#eef2f8"/></g>';
+      s += label(0, -19, "OMEGA", { size: 4.4, fill: "#eef2f8", weight: "700", ls: 0.8 });
+      s += label(0, -13.6, "SEAMASTER", { size: 3.2, fill: "#dfe7f0", ls: 1 });
+      s += label(0, 24, "DIVER 300M", { size: 2.6, fill: "#cdd8e4", ls: 0.8 });
+      s += label(0, 27.6, "CO-AXIAL", { size: 2, fill: "#b9c6d4", ls: 0.6 });
+      s += dateWindow(-4.2, 30.5, 8.4, 6.6, { fill: "#f4f2ea", size: 4.6 });
+      s += handGroup("hh", handSword(20, 6, 5), "#eef4f1", ' stroke="#79828d" stroke-width="0.35"');
+      s += handGroup("mh", handSword(33, 4.6, 6), "#eef4f1", ' stroke="#79828d" stroke-width="0.35"');
+      s += '<g class="sh"><path d="M-0.7 12 L-0.7 -34 L0.7 -34 L0.7 12 Z" fill="#eef2f8"/>' +
+        '<circle cx="0" cy="-30" r="2.6" fill="#dcefe6" stroke="#eef2f8" stroke-width="0.8"/></g>';
+      s += centerCap(1.7, "#dfe6ee");
+      s += crystalSheen(44);
+      return s;
+    }
+  },
+
+  /* 9 — A. Lange & Sohne Lange 1: asymmetric silvered dial, outsize date,
+     power reserve, moonphase, seconds at 4:30 inside the main chapter. */
+  lange1: {
+    name: "A. Lange & Söhne Lange 1",
+    cadence: "sweep",
+    vb: "-70 -70 140 140",
+    draw: function () {
+      var s = "";
+      s += '<circle r="57" fill="url(#gRose)"/>';
+      s += '<circle r="57" fill="none" stroke="#8a5c3c" stroke-width="0.6"/>';
+      s += '<circle r="50" fill="#f3efe4"/>';
+      s += '<circle cx="-9" cy="3" r="34" fill="#f7f4ea" stroke="#c9c2ae" stroke-width="0.7"/>';
+      s += '<g transform="translate(-9,3)">';
+      s += tickPath(60, 32, 2.6, 0.45, "#2c2f34", { every: 5, longLen: 4.2 });
+      for (var h = 1; h <= 12; h++) {
+        var a = h * 30;
+        var w = h % 3 === 0 ? 2.2 : 1.5;
+        var len = h % 3 === 0 ? 7 : 5;
+        s += '<rect x="' + (-w / 2) + '" y="' + (-31) + '" width="' + w + '" height="' + len + '" rx="0.5" fill="#b98d4f" transform="rotate(' + a + ')"/>';
+      }
+      s += label(0, -14, "A. LANGE SÖHNE", { size: 3.1, fill: "#2c2f34", ls: 0.6, font: "Georgia,serif" });
+      s += '<circle cx="14" cy="15" r="8.4" fill="#efe9da" stroke="#c9c2ae" stroke-width="0.5"/>';
+      s += '<g transform="translate(14,15)">' + tickPath(12, 7.3, 1.5, 0.3, "#4a4d52", {}) + "</g>";
+      s += "</g>";
+      s += '<g class="sub" data-pivot="5 18"><path d="M4.6 20.8 L4.6 11.8 L5.4 11.8 L5.4 20.8 Z" fill="#2c2f34"/></g>';
+      s += '<circle cx="5" cy="18" r="0.75" fill="#2c2f34"/>';
+      s += '<path d="M22 -30 A34 34 0 0 1 44 -14" fill="none" stroke="#c9c2ae" stroke-width="0.6"/>';
+      s += '<path d="M24.5 -27.5 A30 30 0 0 1 41.5 -13" fill="none" stroke="#8a6f3d" stroke-width="1.6" stroke-dasharray="1.5 1.2" opacity="0.85"/>';
+      s += label(31, -24.5, "Auf", { size: 2.4, fill: "#5c5342", font: "Georgia,serif" });
+      s += '<g transform="translate(31,-8)"><path d="M-0.7 4 L-0.7 -9 L0.7 -9 L0.7 4 Z" fill="#7a5c2e" transform="rotate(38)"/></g>';
+      s += '<rect x="17" y="2" width="12.5" height="15" rx="1.4" fill="#efe9da" stroke="#b9ae92" stroke-width="0.5"/>';
+      s += '<rect x="31" y="2" width="12.5" height="15" rx="1.4" fill="#efe9da" stroke="#b9ae92" stroke-width="0.5"/>';
+      s += '<text class="lcd" data-lcd="dtens" x="23.2" y="10" text-anchor="middle" dominant-baseline="central" font-size="11" font-family="Helvetica,Arial,sans-serif" fill="#23262b"></text>';
+      s += '<text class="lcd" data-lcd="dones" x="37.2" y="10" text-anchor="middle" dominant-baseline="central" font-size="11" font-family="Helvetica,Arial,sans-serif" fill="#23262b"></text>';
+      s += '<clipPath id="lm__U__"><path d="M22.5 33 A9.5 9.5 0 0 1 41.5 33 Z"/></clipPath>';
+      s += '<g clip-path="url(#lm__U__)"><rect x="21" y="22" width="22" height="12" fill="#1c2438"/>';
+      s += '<g class="moon" data-pivot="32 33"><circle cx="32" cy="24" r="7.4" fill="#f0e3b2"/><circle cx="32" cy="42" r="7.4" fill="#f0e3b2"/>' +
+        '<circle cx="29.6" cy="22.4" r="1" fill="#dcc98a"/><circle cx="34.4" cy="26" r="0.7" fill="#dcc98a"/></g></g>';
+      s += '<path d="M22.5 33 A9.5 9.5 0 0 1 41.5 33" fill="none" stroke="#b98d4f" stroke-width="0.9"/>';
+      s += '<path d="M21 33 H43" stroke="#b98d4f" stroke-width="0.9"/>';
+      s += '<g transform="translate(-9,3)"><g class="hh"><path d="M0 4.5 L-3 -6.4 L0 -19 L3 -6.4 Z" fill="#caa254" stroke="#7a5c2e" stroke-width="0.3"/></g>';
+      s += '<g class="mh"><path d="M0 5.5 L-2.6 -11 L0 -30 L2.6 -11 Z" fill="#caa254" stroke="#7a5c2e" stroke-width="0.3"/></g></g>';
+      return s;
+    }
+  },
+
+  /* 10 — IWC Portugieser: silvered dial, fine rail track, slim gold batons,
+     leaf hands, small seconds at 6. */
+  portugieser: {
+    name: "IWC Portugieser",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="55" fill="url(#gSteel)"/>';
+      s += '<circle r="55" fill="none" stroke="#79828d" stroke-width="0.6"/>';
+      s += '<circle r="48" fill="#f6f4ec"/>';
+      s += '<circle r="48" fill="none" stroke="#c6c1b0" stroke-width="0.5"/>';
+      s += '<circle r="43" fill="none" stroke="#2e3136" stroke-width="0.5" opacity="0.8"/>';
+      s += '<circle r="41" fill="none" stroke="#2e3136" stroke-width="0.4" opacity="0.8"/>';
+      s += tickPath(60, 43, 2, 0.4, "#2e3136", { every: 5, longLen: 0 });
+      for (var i = 0; i < 60; i++) {
+        if (i % 5 === 0) continue;
+        var a = i * 6;
+        s += '<path d="M' + pp(43, a) + "L" + pp(41, a) + '" stroke="#2e3136" stroke-width="0.45" opacity="0.85"/>';
+      }
+      s += batons({ count: 12, rOuter: 38.5, len: 5.4, w: 1.5, fill: "#b98d4f", skip: [180] });
+      s += '<circle cx="0" cy="22" r="9.6" fill="#f2efe4" stroke="#c6c1b0" stroke-width="0.5"/>';
+      s += '<g transform="translate(0,22)">' + tickPath(12, 8.4, 1.6, 0.3, "#4a4d52", {}) + "</g>";
+      s += '<g class="sub" data-pivot="0 22"><path d="M-0.4 25 L-0.4 14.6 L0.4 14.6 L0.4 25 Z" fill="#23262b"/></g>';
+      s += '<circle cx="0" cy="22" r="0.8" fill="#23262b"/>';
+      s += label(0, -25, "IWC", { size: 4.4, fill: "#22252a", ls: 1.4, weight: "600" });
+      s += label(0, -20, "SCHAFFHAUSEN", { size: 2, fill: "#565a60", ls: 0.8 });
+      s += crown(56.5, 0, 2.6);
+      s += handGroup("hh", handLeaf(22, 2.8, 4.6), "#b98d4f", ' stroke="#7a5c2e" stroke-width="0.3"');
+      s += handGroup("mh", handLeaf(36, 2.4, 5.6), "#b98d4f", ' stroke="#7a5c2e" stroke-width="0.3"');
+      s += centerCap(1.4, "#b98d4f");
+      s += '<ellipse cx="0" cy="-24" rx="36" ry="18" fill="url(#gGlass)"/>';
+      return s;
+    }
+  },
+
+  /* 11 — Rolex Daytona (panda): white dial, black azuré counters at 3/6/9,
+     black ceramic tachymeter bezel, red chronograph seconds. */
+  daytona: {
+    name: "Rolex Daytona",
+    cadence: "sweep",
+    vb: "-70 -70 140 140",
+    draw: function () {
+      var s = "";
+      s += '<path d="M-30 -50 L-36 -66 L-16 -60 L-13 -50 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M30 -50 L36 -66 L16 -60 L13 -50 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M-30 50 L-36 66 L-16 60 L-13 50 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M30 50 L36 66 L16 60 L13 50 Z" fill="url(#gSteel)"/>';
+      s += '<circle r="57" fill="url(#gSteel)"/>';
+      s += '<circle r="55" fill="#111318"/>';
+      s += '<circle r="55" fill="none" stroke="#3d434c" stroke-width="0.8"/>';
+      var tach = [
+        { t: "400", a: 54 }, { t: "300", a: 72 }, { t: "240", a: 90 }, { t: "200", a: 108 },
+        { t: "180", a: 120 }, { t: "150", a: 144 }, { t: "120", a: 180 }, { t: "100", a: 216 },
+        { t: "90", a: 240 }, { t: "75", a: 288 }, { t: "65", a: 332.3 }, { t: "60", a: 356 }
+      ];
+      s += numerals(tach, 50.6, { size: 3.5, fill: "#eceff3", font: "Helvetica,Arial,sans-serif", rotate: true });
+      s += tickPath(60, 47.8, 1.8, 0.4, "#b9bfc7", { every: 5, longLen: 2.8 });
+      s += '<circle r="44" fill="url(#gDialWhite)"/>';
+      s += tickPath(60, 42.6, 2.4, 0.45, "#23262b", { every: 5, longLen: 3.8 });
+      [
+        { cx: 21.5, cy: 0 }, { cx: 0, cy: 21.5 }, { cx: -21.5, cy: 0 }
+      ].forEach(function (p) {
+        s += '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="11" fill="#15171b"/>';
+        s += '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="11" fill="none" stroke="#e6e2d4" stroke-width="0.5"/>';
+        var rings = "";
+        for (var rr = 3; rr <= 9; rr += 2) rings += '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="' + rr + '" fill="none" stroke="#2c3037" stroke-width="0.5"/>';
+        s += rings;
+        s += tickPath(12, p.cx + 9.4, 2, 0.4, "#e9e5d8", {});
+        s += '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="1" fill="#d8d4c4"/>';
+      });
+      s += '<path d="M-3.2 -40 L3.2 -40 L0 -34.6 Z" fill="#d9ece4" stroke="#e8ebef" stroke-width="0.5"/>';
+      [60, 120, 150, 210, 240, 300, 330].forEach(function (a) {
+        s += '<rect x="-1.9" y="-40" width="3.8" height="7" rx="0.7" fill="#d9ece4" stroke="#cfd6cd" stroke-width="0.4" transform="rotate(' + a + ')"/>';
+      });
+      s += '<g transform="translate(0,-29)"><path d="M-2.9 -1.3 L-1.8 -3.8 L-0.7 -1.5 L0 -4.4 L0.7 -1.5 L1.8 -3.8 L2.9 -1.3 L2 0 L-2 0 Z" fill="#c9a13c"/>' +
+        '<circle cx="-2.9" cy="-4.2" r="0.62" fill="#c9a13c"/><circle cx="0" cy="-5.1" r="0.62" fill="#c9a13c"/><circle cx="2.9" cy="-4.2" r="0.62" fill="#c9a13c"/></g>';
+      s += label(0, -22.5, "ROLEX", { size: 5, fill: "#191c20", weight: "700", ls: 1.1 });
+      s += label(0, -17.8, "OYSTER PERPETUAL", { size: 2.4, fill: "#3c4046", ls: 0.5 });
+      s += label(0, -14.4, "COSMOGRAPH", { size: 2.4, fill: "#3c4046", ls: 0.5 });
+      s += label(0, -10.4, "DAYTONA", { size: 3.4, fill: "#b3202e", ls: 0.8, weight: "600" });
+      s += label(0, 39.5, "SUPERLATIVE CHRONOMETER OFFICIALLY CERTIFIED", { size: 1.7, fill: "#565a60", ls: 0.15 });
+      s += crown(58.5, 0, 3);
+      s += pusher(58, -14.5, 5, 6);
+      s += pusher(58, 14.5, 5, 6);
+      s += handGroup("hh", handSword(22, 6, 5.5), "#f2f4f6", ' stroke="#8b9199" stroke-width="0.35"');
+      s += handGroup("mh", handSword(35, 4.6, 6.5), "#f2f4f6", ' stroke="#8b9199" stroke-width="0.35"');
+      s += '<g class="sh"><path d="M-0.65 13 L-0.65 -41 L0.65 -41 L0.65 13 Z" fill="#b3202e"/>' +
+        '<circle cx="0" cy="-36" r="2.2" fill="#b3202e"/></g>';
+      s += centerCap(1.8, "#23262b");
+      s += crystalSheen(44);
+      return s;
+    }
+  },
+  /* 12 — Rolex GMT-Master II: Pepsi bezel, black dial, Mercedes hands,
+     extra 24-hour arrow hand, date at 3 under a Cyclops bubble. */
+  gmt: {
+    name: "Rolex GMT-Master II",
+    cadence: "sweep",
+    vb: "-70 -70 140 140",
+    draw: function () {
+      var s = "";
+      s += '<path d="M-30 -50 L-36 -66 L-16 -60 L-13 -50 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M30 -50 L36 -66 L16 -60 L13 -50 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M-30 50 L-36 66 L-16 60 L-13 50 Z" fill="url(#gSteel)"/>';
+      s += '<path d="M30 50 L36 66 L16 60 L13 50 Z" fill="url(#gSteel)"/>';
+      s += '<circle r="57" fill="url(#gSteel)"/>';
+      /* bi-colour bezel insert: blue then red halves with 24h scale */
+      s += '<path d="M0 -56 A56 56 0 0 1 0 56 Z" fill="#1d3f77"/>';
+      s += '<path d="M0 56 A56 56 0 0 1 0 -56 Z" fill="#8f2430"/>';
+      s += '<circle r="56" fill="none" stroke="#0c1626" stroke-width="0.8"/>';
+      s += '<circle r="44" fill="url(#gSteel)"/>';
+      s += '<circle r="42.5" fill="#121418"/>';
+      for (var b = 1; b <= 24; b++) {
+        var col = b % 6 === 0 ? "#e8ebef" : "#c8ccd2";
+        s += rotatedLabel(String(b), b * 15, 50, { size: b % 6 === 0 ? 4.4 : 3.2, fill: col, weight: b % 6 === 0 ? "700" : "400", font: "Helvetica,Arial,sans-serif" });
+      }
+      s += '<path d="M0 -55 L-2.6 -50.5 L2.6 -50.5 Z" fill="#e9edf2"/>';
+      s += '<circle r="38" fill="#0e1013"/>';
+      s += '<path d="M0 -38 A38 38 0 0 1 0 -38" fill="none"/>';
+      s += batons({ count: 12, rOuter: 35.5, len: 5.5, w: 2.6, fill: "#f2f4f6", stroke: "#cfd4da", sw: 0.3, skip: [90] });
+      s += '<rect x="-1.6" y="-37.5" width="3.2" height="6" rx="1" fill="#f2f4f6" stroke="#cfd4da" stroke-width="0.3"/>';
+      s += '<rect x="-1.6" y="31.5" width="3.2" height="6" rx="1" fill="#f2f4f6" stroke="#cfd4da" stroke-width="0.3"/>';
+      s += '<rect x="-37.5" y="-1.6" width="6" height="3.2" rx="1" fill="#f2f4f6" stroke="#cfd4da" stroke-width="0.3"/>';
+      s += lumeDots({ count: 12, r: 28.5, rDot: 1.7, fill: "#d9ece4", skip: [0, 90, 180] });
+      s += label(0, -16, "ROLEX", { size: 4.6, fill: "#f0e2b6", ls: 1, font: "Georgia,serif", weight: "700" });
+      s += label(0, -10.5, "OYSTER PERPETUAL DATE", { size: 2.2, fill: "#e6d9ac", ls: 0.4 });
+      s += label(0, 14, "GMT-MASTER II", { size: 2.6, fill: "#f0e2b6", ls: 0.6 });
+      s += dateWindow(23, -4, 12, 8.4);
+      s += '<ellipse cx="29" cy="0" rx="9" ry="6.4" fill="url(#gGlass)" opacity="0.55"/>';
+      s += mercedesHour("hh");
+      s += handGroup("mh", handBaton(31, 2.8, 5), "#f2f4f6", ' stroke="#c9ced4" stroke-width="0.3"');
+      s += '<g class="gmt"><path d="M-1.1 8 L-1.1 -22 L-3.4 -22 L0 -33.5 L3.4 -22 L1.1 -22 L1.1 8 Z" fill="#e8ebef"/></g>';
+      s += '<g class="sh"><path d="M-0.5 6 L-0.5 -28 L0.5 -28 L0.5 6 Z" fill="#e8ebef"/><circle cx="0" cy="-30.5" r="2.2" fill="#e8ebef"/></g>';
+      s += centerCap(2, "url(#gSteel)");
+      s += crown(37.5, 0, 4.6);
+      s += crystalSheen(36);
+      return s;
+    }
+  },
+
+  /* 13 — Rolex Datejust: fluted gold bezel, silver dial, applied batons,
+     date at 3 with Cyclops, jubilee bracelet stubs. */
+  datejust: {
+    name: "Rolex Datejust",
+    cadence: "sweep",
+    vb: "-70 -70 140 140",
+    draw: function () {
+      var s = "";
+      for (var j = 0; j < 7; j++) {
+        var yj = -70 + j * 6;
+        s += '<rect x="-26" y="' + yj + '" width="52" height="4.4" rx="2" fill="url(#gSteel)" opacity="0.9"/>';
+        s += '<rect x="20" y="' + yj + '" width="10" height="4.4" rx="2" fill="url(#gGold)" opacity="0.85"/>';
+        s += '<rect x="-30" y="' + yj + '" width="10" height="4.4" rx="2" fill="url(#gGold)" opacity="0.85"/>';
+      }
+      s += '<circle r="57" fill="url(#gGold)"/>';
+      /* fluted bezel: radial gold facets */
+      for (var f = 0; f < 48; f++) {
+        var fa = f * 7.5;
+        s += '<rect x="-1.3" y="-57" width="2.6" height="9" fill="' + (f % 2 ? "#e7c56d" : "#b98d3e") + '" transform="rotate(' + fa + ')"/>';
+      }
+      s += '<circle r="48" fill="url(#gGold)"/>';
+      s += '<circle r="46" fill="#f2efe6"/>';
+      s += tickPath(60, 44.5, 1.8, 0.35, "#8a8778", { every: 5, longLen: 3 });
+      s += batons({ count: 12, rOuter: 42, len: 6.5, w: 3, fill: "url(#gGold)", stroke: "#8a6a30", sw: 0.3, skip: [90] });
+      s += '<rect x="-1.9" y="-44.5" width="3.8" height="7.5" rx="1.4" fill="url(#gGold)" stroke="#8a6a30" stroke-width="0.3"/>';
+      s += '<rect x="-1.9" y="37" width="3.8" height="7.5" rx="1.4" fill="url(#gGold)" stroke="#8a6a30" stroke-width="0.3"/>';
+      s += '<rect x="-44.5" y="-1.9" width="7.5" height="3.8" rx="1.4" fill="url(#gGold)" stroke="#8a6a30" stroke-width="0.3"/>';
+      s += lumeDots({ count: 12, r: 32, rDot: 1.8, fill: "#d9ece4", skip: [0, 90, 180] });
+      s += label(0, -18, "ROLEX", { size: 4.8, fill: "#2a2d33", ls: 1.1, font: "Georgia,serif", weight: "700" });
+      s += label(0, -12.5, "OYSTER PERPETUAL DATEJUST", { size: 2.1, fill: "#3a3d43", ls: 0.3 });
+      s += label(0, 20, "SUPERLATIVE CHRONOMETER", { size: 1.9, fill: "#4a4d53", ls: 0.2 });
+      s += label(0, 23.5, "OFFICIALLY CERTIFIED", { size: 1.9, fill: "#4a4d53", ls: 0.2 });
+      s += dateWindow(27, -4.2, 12.5, 8.6);
+      s += '<ellipse cx="33.2" cy="0" rx="9.4" ry="6.6" fill="url(#gGlass)" opacity="0.55"/>';
+      s += '<circle r="46" fill="none" stroke="#d8d4c6" stroke-width="0.6"/>';
+      s += handGroup("hh", handBaton(24, 3.4, 4.5), "url(#gGold)", ' stroke="#7a5c2e" stroke-width="0.35"');
+      s += handGroup("mh", handBaton(36, 2.8, 5.5), "url(#gGold)", ' stroke="#7a5c2e" stroke-width="0.35"');
+      s += '<g class="sh"><rect x="-0.5" y="-40" width="1" height="46" fill="#caa254"/></g>';
+      s += centerCap(2, "url(#gGold)");
+      s += crown(47, 0, 4.6, { fill: "url(#gGold)" });
+      s += crystalSheen(42);
+      return s;
+    }
+  },
+
+  /* 14 — Grand Seiko Snowflake: textured white "snow" dial with pSnow
+     speckle, faceted hands, GS logo, Spring Drive. Glide cadence. */
+  snowflake: {
+    name: "Grand Seiko Snowflake",
+    cadence: "glide",
+    vb: "-70 -70 140 140",
+    draw: function () {
+      var s = "";
+      s += '<path d="M-22 -56 L-26 -68 L-10 -62 L-8 -54 Z" fill="url(#gPlat)"/>';
+      s += '<path d="M22 -56 L26 -68 L10 -62 L8 -54 Z" fill="url(#gPlat)"/>';
+      s += '<path d="M-22 56 L-26 68 L-10 62 L-8 54 Z" fill="url(#gPlat)"/>';
+      s += '<path d="M22 56 L26 68 L10 62 L8 54 Z" fill="url(#gPlat)"/>';
+      s += '<circle r="55" fill="url(#gPlat)"/>';
+      s += '<circle r="53" fill="#dfe3e8"/>';
+      s += '<circle r="47" fill="#f6f7f9"/>';
+      s += '<circle r="47" fill="url(#pSnow)"/>';
+      s += tickPath(60, 46, 2, 0.35, "#9aa1ab", { every: 5, longLen: 3.4 });
+      s += batons({ count: 12, rOuter: 44, len: 7, w: 2.8, fill: "url(#gPlat)", stroke: "#8d949e", sw: 0.3, rx: 0.4, skip: [] });
+      s += '<g transform="rotate(0)"><rect x="-2" y="-46" width="4" height="8.5" fill="url(#gPlat)" stroke="#8d949e" stroke-width="0.3"/></g>';
+      s += '<g transform="rotate(90)"><rect x="-1.8" y="-46" width="3.6" height="8" fill="url(#gPlat)" stroke="#8d949e" stroke-width="0.3"/></g>';
+      s += '<g transform="rotate(180)"><rect x="-2" y="-46" width="4" height="8.5" fill="url(#gPlat)" stroke="#8d949e" stroke-width="0.3"/></g>';
+      s += '<g transform="rotate(270)"><rect x="-1.8" y="-46" width="3.6" height="8" fill="url(#gPlat)" stroke="#8d949e" stroke-width="0.3"/></g>';
+      /* faceted "snowflake" hour hand */
+      s += '<g class="hh"><path d="M0 5 L-5 -6 L0 -21 L5 -6 Z" fill="#eef1f5" stroke="#9aa1ab" stroke-width="0.35"/><path d="M0 5 L0 -21" stroke="#b9bfc7" stroke-width="0.4"/></g>';
+      s += '<g class="mh"><path d="M0 6 L-3.6 -9 L0 -36 L3.6 -9 Z" fill="#eef1f5" stroke="#9aa1ab" stroke-width="0.35"/><path d="M0 6 L0 -36" stroke="#b9bfc7" stroke-width="0.4"/></g>';
+      s += '<g class="sh"><path d="M-0.55 8 L-0.55 -41 L0.55 -41 L0.55 8 Z" fill="#5d646d"/></g>';
+      s += '<g transform="translate(0 -25)"><path d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z" fill="#f2f5f8" stroke="#9aa1ab" stroke-width="0.3"/><path d="M0 -6 L0 6 M-6 0 L6 0 M-4 -4 L4 4 M-4 4 L4 -4" stroke="#c3c9d1" stroke-width="0.25"/></g>';
+      s += label(0, -13, "GS", { size: 5.4, fill: "#2c3138", font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += label(0, 24, "SPRING DRIVE", { size: 2.4, fill: "#4a4f57", ls: 0.8, font: "Helvetica,Arial,sans-serif" });
+      s += label(0, 28.5, "Grand Seiko", { size: 2.2, fill: "#6a7079", ls: 0.4, font: "Georgia,serif" });
+      s += centerCap(1.8, "url(#gPlat)");
+      s += crown(49, 0, 4.4, { fill: "url(#gPlat)" });
+      s += crystalSheen(43);
+      return s;
+    }
+  },
+
+  /* 15 — Casio G-Shock DW-5600UE: square resin module, "PROTECTION"
+     banner, LCD digital readout. */
+  gshock: {
+    name: "Casio G-Shock DW-5600UE-1",
+    cadence: "digital",
+    vb: "-58 -66 116 132",
+    draw: function () {
+      var s = "";
+      s += '<rect x="-34" y="-66" width="68" height="18" rx="4" fill="url(#gResin)"/>';
+      s += '<rect x="-34" y="48" width="68" height="18" rx="4" fill="url(#gResin)"/>';
+      s += '<rect x="-40" y="-52" width="80" height="104" rx="10" fill="#23262b" stroke="#111318" stroke-width="1"/>';
+      s += '<rect x="-34" y="-46" width="68" height="92" rx="7" fill="#2b2f36"/>';
+      s += '<rect x="-28" y="-40" width="56" height="10" rx="2" fill="#1c1f24"/>';
+      s += label(0, -33, "G-SHOCK", { size: 6.4, fill: "#f4c542", ls: 1.2, font: "Helvetica,Arial,sans-serif", weight: "800" });
+      s += label(0, -25.5, "PROTECTION", { size: 2.4, fill: "#9aa1ab", ls: 2.4 });
+      s += '<rect x="-26" y="-19" width="52" height="34" rx="3" fill="#b8bfae" stroke="#7e8578" stroke-width="0.6"/>';
+      s += '<text class="lcd" data-lcd="hms" x="0" y="-4" text-anchor="middle" dominant-baseline="central" font-size="13" font-family=Courier,monospace font-weight="700" fill="#23262b"></text>';
+      s += '<text class="lcd" data-lcd="ap" x="-19" y="-13.5" text-anchor="middle" font-size="4.4" font-family=Courier,monospace fill="#3a3f45"></text>';
+      s += '<text class="lcd" data-lcd="date" x="17" y="-13.5" text-anchor="middle" font-size="4.4" font-family=Courier,monospace fill="#3a3f45"></text>';
+      s += label(0, 10.5, "ALARM  CHRONO", { size: 2.2, fill: "#3a3f45", ls: 0.8 });
+      s += '<rect x="-26" y="22" width="52" height="16" rx="3" fill="#22252a"/>';
+      s += label(-13, 31, "WATER", { size: 2.2, fill: "#8b9199", ls: 0.4 });
+      s += label(-13, 35, "RESIST", { size: 2.2, fill: "#8b9199", ls: 0.4 });
+      s += label(14, 31, "SHOCK", { size: 2.2, fill: "#8b9199", ls: 0.4 });
+      s += label(14, 35, "RESIST", { size: 2.2, fill: "#8b9199", ls: 0.4 });
+      s += label(0, 45.5, "CASIO", { size: 3.4, fill: "#c6ccd3", ls: 1, font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += '<rect x="-44" y="-30" width="5" height="12" rx="2" fill="#2b2f36" stroke="#14161a" stroke-width="0.4"/>';
+      s += '<rect x="-44" y="18" width="5" height="12" rx="2" fill="#2b2f36" stroke="#14161a" stroke-width="0.4"/>';
+      s += '<rect x="39" y="-30" width="5" height="12" rx="2" fill="#2b2f36" stroke="#14161a" stroke-width="0.4"/>';
+      s += '<rect x="39" y="18" width="5" height="12" rx="2" fill="#2b2f36" stroke="#14161a" stroke-width="0.4"/>';
+      return s;
+    }
+  },
+
+  /* 16 — Casio F-91W: classic rectangle, indigo bezel, silver LCD. */
+  f91w: {
+    name: "Casio F-91W",
+    cadence: "digital",
+    vb: "-52 -60 104 120",
+    draw: function () {
+      var s = "";
+      s += '<rect x="-30" y="-60" width="60" height="16" rx="4" fill="#1d2531"/>';
+      s += '<rect x="-30" y="44" width="60" height="16" rx="4" fill="#1d2531"/>';
+      s += '<rect x="-36" y="-48" width="72" height="96" rx="8" fill="#25303f" stroke="#141a22" stroke-width="0.8"/>';
+      s += '<rect x="-31" y="-43" width="62" height="86" rx="5" fill="#2c3949"/>';
+      s += label(0, -35, "CASIO", { size: 5.4, fill: "#d7dde5", ls: 1, font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += '<rect x="-26" y="-29" width="52" height="42" rx="3" fill="#aab3a4" stroke="#79816f" stroke-width="0.6"/>';
+      s += '<text class="lcd" data-lcd="hms" x="0" y="-12" text-anchor="middle" dominant-baseline="central" font-size="12" font-family=Courier,monospace font-weight="700" fill="#23262b"></text>';
+      s += '<text class="lcd" data-lcd="ap" x="-18" y="-23" text-anchor="middle" font-size="4" font-family=Courier,monospace fill="#3a3f45"></text>';
+      s += '<text class="lcd" data-lcd="date" x="16" y="-23" text-anchor="middle" font-size="4" font-family=Courier,monospace fill="#3a3f45"></text>';
+      s += '<text class="lcd" data-lcd="dow" x="16" y="-2" text-anchor="middle" font-size="4" font-family=Courier,monospace fill="#3a3f45"></text>';
+      s += label(0, 6, "ALARM  CHRONO  ST", { size: 2.1, fill: "#3a3f45", ls: 0.3 });
+      s += '<rect x="-26" y="20" width="52" height="9" rx="2" fill="#96a08e"/>';
+      s += label(0, 26, "WATER 100M  RESIST", { size: 2.4, fill: "#23262b", ls: 0.3 });
+      s += label(0, 36, "QUARTZ  ANALOG-DIGITAL", { size: 2, fill: "#8b9199", ls: 0.2 });
+      s += '<rect x="-40" y="-16" width="4.5" height="10" rx="2" fill="#25303f" stroke="#141a22" stroke-width="0.3"/>';
+      s += '<rect x="-40" y="6" width="4.5" height="10" rx="2" fill="#25303f" stroke="#141a22" stroke-width="0.3"/>';
+      s += '<rect x="35.5" y="-16" width="4.5" height="10" rx="2" fill="#25303f" stroke="#141a22" stroke-width="0.3"/>';
+      s += '<rect x="35.5" y="6" width="4.5" height="10" rx="2" fill="#25303f" stroke="#141a22" stroke-width="0.3"/>';
+      return s;
+    }
+  },
+
+  /* 17 — Apple Watch: rounded aluminium case, digital crown and side
+     button, band stubs, minimal analog face. Glide cadence. */
+  apple: {
+    name: "Apple Watch",
+    cadence: "glide",
+    vb: "-56 -76 112 152",
+    draw: function () {
+      var s = "";
+      s += '<path d="M-24 -76 L24 -76 L20 -52 L-20 -52 Z" fill="#3a3f46"/>';
+      s += '<path d="M-24 76 L24 76 L20 52 L-20 52 Z" fill="#3a3f46"/>';
+      s += '<rect x="-38" y="-52" width="76" height="104" rx="20" fill="url(#gPlat)" stroke="#8d949e" stroke-width="0.8"/>';
+      s += '<rect x="-34" y="-48" width="68" height="96" rx="17" fill="#0b0d10"/>';
+      s += tickPath(60, 30, 1.6, 0.3, "#4a505a", { every: 5, longLen: 3.2 });
+      s += batons({ count: 12, rOuter: 27, len: 4.6, w: 1.6, fill: "#c8cdd4", rx: 0.8, skip: [90] });
+      s += '<g class="hh"><rect x="-1.6" y="-16" width="3.2" height="20" rx="1.6" fill="#f4f6f8"/></g>';
+      s += '<g class="mh"><rect x="-1.3" y="-24" width="2.6" height="28" rx="1.3" fill="#f4f6f8"/></g>';
+      s += '<g class="sh"><rect x="-0.7" y="-26" width="1.4" height="32" rx="0.7" fill="#0a84ff"/></g>';
+      s += '<circle r="2" fill="#f4f6f8"/>';
+      s += '<circle r="0.9" fill="#0a84ff"/>';
+      s += '<rect x="37" y="-24" width="5" height="14" rx="2.4" fill="url(#gPlat)" stroke="#8d949e" stroke-width="0.4"/>';
+      s += '<rect x="37" y="-4" width="3.4" height="22" rx="1.7" fill="#8d949e"/>';
+      s += label(0, 40, "aluminium", { size: 2.6, fill: "#565d68", ls: 0.4 });
+      return s;
+    }
+  },
+
+  /* 18 — Swatch Once Again: playful yellow dial, bold black markers,
+     red SWATCH oval. */
+  swatch: {
+    name: "Swatch Once Again",
+    cadence: "tick",
+    vb: "-64 -64 128 128",
+    draw: function () {
+      var s = "";
+      s += '<rect x="-20" y="-64" width="40" height="20" rx="8" fill="#f2c200"/>';
+      s += '<rect x="-20" y="44" width="40" height="20" rx="8" fill="#f2c200"/>';
+      s += '<circle r="56" fill="#f2c200"/>';
+      s += '<circle r="56" fill="none" stroke="#d9a800" stroke-width="1"/>';
+      s += '<circle r="47" fill="#ffd83d"/>';
+      s += tickPath(60, 45, 3, 0.9, "#191919", { every: 5, longLen: 5 });
+      s += hourNums(34, { size: 9, fill: "#191919", font: "Helvetica,Arial,sans-serif", weight: "800" });
+      s += '<g class="hh"><rect x="-2.6" y="-22" width="5.2" height="27" rx="2.6" fill="#191919"/></g>';
+      s += '<g class="mh"><rect x="-2" y="-36" width="4" height="42" rx="2" fill="#191919"/></g>';
+      s += '<g class="sh"><rect x="-0.8" y="-40" width="1.6" height="48" rx="0.8" fill="#d4001a"/></g>';
+      s += '<circle r="2.4" fill="#d4001a"/>';
+      s += '<g transform="translate(0 -20)"><ellipse rx="15" ry="6.5" fill="#d4001a"/>' +
+        '<text y="0.4" text-anchor="middle" dominant-baseline="central" font-size="5" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="0.6">SWATCH</text></g>';
+      s += '<circle r="56" fill="none" stroke="#c79a00" stroke-width="0.8"/>';
+      return s;
+    }
+  },
+
+  /* 19 — Braun BN0021: Bauhaus minimalism — white dial, fine black
+     markers, thin hands, red-tipped seconds. */
+  braun: {
+    name: "Braun BN0021",
+    cadence: "tick",
+    vb: "-64 -64 128 128",
+    draw: function () {
+      var s = "";
+      s += '<rect x="-19" y="-64" width="38" height="20" fill="#2a2d32"/>';
+      s += '<rect x="-19" y="44" width="38" height="20" fill="#2a2d32"/>';
+      s += '<circle r="55" fill="#d7dade"/>';
+      s += '<circle r="55" fill="none" stroke="#9aa1ab" stroke-width="0.8"/>';
+      s += '<circle r="50" fill="#fbfbfa"/>';
+      s += tickPath(60, 48, 2.4, 0.4, "#8f959c", { every: 5, longLen: 4 });
+      s += batons({ count: 12, rOuter: 46.5, len: 5, w: 1.4, fill: "#1c1e22", rx: 0, skip: [] });
+      s += '<rect x="-1.4" y="-48.5" width="2.8" height="7" fill="#1c1e22"/>';
+      s += label(0, -22, "BRAUN", { size: 4.4, fill: "#1c1e22", ls: 1.4, font: "Helvetica,Arial,sans-serif" });
+      s += '<g class="hh"><rect x="-1.3" y="-24" width="2.6" height="29" rx="1.3" fill="#1c1e22"/></g>';
+      s += '<g class="mh"><rect x="-1" y="-40" width="2" height="45" rx="1" fill="#1c1e22"/></g>';
+      s += '<g class="sh"><rect x="-0.55" y="-44" width="1.1" height="50" fill="#1c1e22"/><circle cx="0" cy="-36" r="2" fill="#1c1e22"/></g>';
+      s += '<circle r="1.7" fill="#1c1e22"/><circle r="0.7" fill="#fbfbfa"/>';
+      s += '<circle r="50" fill="none" stroke="#e4e5e7" stroke-width="0.5"/>';
+      return s;
+    }
+  },
+
+  /* 20 — Mondaine Swiss Railway: white dial, black batons, rail-track
+     minute ring, red seconds hand. Authentic Mondaine cadence. */
+  mondaine: {
+    name: "Mondaine Swiss Railway",
+    cadence: "mondaine",
+    vb: "-64 -64 128 128",
+    draw: function () {
+      var s = "";
+      s += '<circle r="56" fill="#e8eaec"/>';
+      s += '<circle r="54" fill="#fdfdfc"/>';
+      /* rail-track minute markers: circle + radial ticks */
+      s += '<circle r="47" fill="none" stroke="#17181a" stroke-width="0.7"/>';
+      s += tickPath(60, 51, 3.4, 1.15, "#17181a", { every: 5, longLen: 5.2 });
+      s += batons({ count: 12, rOuter: 42, len: 8, w: 3.4, fill: "#17181a", rx: 0.3, skip: [] });
+      s += '<rect x="-2.6" y="-45.5" width="5.2" height="10" rx="0.4" fill="#17181a" transform="rotate(0)"/>';
+      s += label(0, 24, "mondaine", { size: 4.6, fill: "#17181a", ls: 0.4, font: "Helvetica,Arial,sans-serif" });
+      s += label(0, 29.5, "at so", { size: 3, fill: "#17181a", ls: 0.3, font: "Helvetica,Arial,sans-serif" });
+      s += '<g class="hh"><rect x="-2" y="-26" width="4" height="31" rx="2" fill="#17181a"/></g>';
+      s += '<g class="mh"><rect x="-1.5" y="-42" width="3" height="47" rx="1.5" fill="#17181a"/></g>';
+      s += '<g class="sh"><rect x="-0.7" y="-45" width="1.4" height="53" fill="#e2001a"/><circle cx="0" cy="-33" r="2.6" fill="#e2001a"/><circle cx="0" cy="8" r="2.4" fill="#e2001a"/></g>';
+      s += '<circle r="1.4" fill="#e2001a"/>';
+      return s;
+    }
+  },
+
+  /* 21 — TAG Heuer Monaco Calibre 11: square blue case, blue dial,
+     bi-compax registers, red chronograph accents. */
+  monaco: {
+    name: "TAG Heuer Monaco Calibre 11",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<rect x="-24" y="-66" width="48" height="18" rx="4" fill="#20242b"/>';
+      s += '<rect x="-24" y="48" width="48" height="18" rx="4" fill="#20242b"/>';
+      s += '<rect x="-46" y="-46" width="92" height="92" rx="14" fill="url(#gSteel)" stroke="#79828d" stroke-width="0.8"/>';
+      s += '<rect x="-42" y="-42" width="84" height="84" rx="11" fill="#123a8f"/>';
+      s += '<rect x="-38" y="-38" width="76" height="76" rx="8" fill="#0f47b0"/>';
+      s += tickPath(60, 36.5, 1.8, 0.35, "#dfe6f2", { every: 5, longLen: 3.2 });
+      s += batons({ count: 12, rOuter: 34, len: 5.5, w: 2.4, fill: "#f2f5fa", stroke: "#c3ccdb", sw: 0.3, skip: [90] });
+      /* registers at 3 and 9 */
+      s += '<circle cx="17" cy="0" r="8" fill="#0d3d97" stroke="#e8edf5" stroke-width="0.5"/>';
+      s += '<g transform="translate(17,0)">' + tickPath(15, 6.8, 1.4, 0.3, "#c9d3e4", {}) + "</g>";
+      s += '<circle cx="-17" cy="0" r="8" fill="#0d3d97" stroke="#e8edf5" stroke-width="0.5"/>';
+      s += '<g transform="translate(-17,0)">' + tickPath(30, 6.8, 1.2, 0.25, "#c9d3e4", { every: 5 }) + "</g>";
+      s += '<g class="sub" data-pivot="-17 0"><path d="M-17.4 2 L-17.4 -6 L-16.6 -6 L-16.6 2 Z" fill="#f2f5fa"/></g>';
+      s += '<circle cx="-17" cy="0" r="0.9" fill="#f2f5fa"/>';
+      s += '<g class="sub static" data-pivot="17 0"><path d="M16.6 2 L16.6 -6.2 L17.4 -6.2 L17.4 2 Z" fill="#e2001a"/></g>';
+      s += '<circle cx="17" cy="0" r="0.9" fill="#e2001a"/>';
+      s += label(0, -22, "TAG HEUER", { size: 4.4, fill: "#f2f5fa", ls: 0.8, font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += label(0, 24, "calibre 11", { size: 3, fill: "#c9d3e4", ls: 0.5, font: "Georgia,serif" });
+      s += '<g class="hh"><rect x="-2" y="-17" width="4" height="21" rx="1" fill="#f2f5fa"/></g>';
+      s += '<g class="mh"><rect x="-1.5" y="-29" width="3" height="34" rx="1" fill="#f2f5fa"/></g>';
+      s += '<circle r="1.7" fill="#dfe6f2"/>';
+      s += crown(47.5, -12, 4);
+      s += pusher(47.5, 12, 7, 5.4);
+      s += pusher(47.5, -26, 7, 5.4);
+      s += crystalSheen(34);
+      return s;
+    }
+  },
+
+  /* 22 — Panerai Luminor Marina: cushion case with crown-protection
+     lever, sandwich dial, small seconds at 9. */
+  panerai: {
+    name: "Panerai Luminor Marina PAM03312",
+    cadence: "sweep",
+    vb: "-66 -70 132 140",
+    draw: function () {
+      var s = "";
+      s += '<rect x="-22" y="-70" width="44" height="20" rx="6" fill="#26221e"/>';
+      s += '<rect x="-22" y="50" width="44" height="20" rx="6" fill="#26221e"/>';
+      s += '<circle r="57" fill="url(#gSteel)"/>';
+      s += '<circle r="57" fill="none" stroke="#6f767f" stroke-width="0.8"/>';
+      s += '<circle r="48" fill="#0e1013"/>';
+      s += '<circle r="48" fill="none" stroke="#31363d" stroke-width="0.6"/>';
+      s += tickPath(60, 46.5, 2, 0.4, "#c7ccd3", { every: 5, longLen: 3.6 });
+      s += batons({ count: 11, rOuter: 44, len: 8, w: 4, fill: "#dce8de", rx: 1, skip: [270] });
+      s += '<rect x="-2.6" y="-46" width="5.2" height="10" rx="1" fill="#dce8de"/>';
+      /* small seconds at 9 */
+      s += '<circle cx="-22" cy="0" r="11.5" fill="#161a1f" stroke="#3a4048" stroke-width="0.5"/>';
+      s += '<g transform="translate(-22,0)">' + tickPath(12, 10, 2, 0.35, "#aeb5bd", {}) + "</g>";
+      s += '<g class="sub" data-pivot="-22 0"><path d="M-22.5 3 L-22.5 -8.6 L-21.5 -8.6 L-21.5 3 Z" fill="#e8ede9"/></g>';
+      s += '<circle cx="-22" cy="0" r="1" fill="#e8ede9"/>';
+      s += label(0, -18, "LUMINOR", { size: 4, fill: "#eef2ee", ls: 1.6, font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += label(0, -12.5, "MARINA", { size: 3.4, fill: "#c9d0c9", ls: 1.4, font: "Helvetica,Arial,sans-serif" });
+      s += label(0, 26, "Panerai", { size: 4, fill: "#dce4dc", ls: 0.6, font: "Georgia,serif" });
+      s += '<g class="hh"><rect x="-2.8" y="-22" width="5.6" height="27" rx="1.4" fill="#e4ece5"/></g>';
+      s += '<g class="mh"><rect x="-2.2" y="-38" width="4.4" height="43" rx="1.4" fill="#e4ece5"/></g>';
+      s += '<circle r="2" fill="#3a4048"/>';
+      /* crown-protection lever at 3 */
+      s += '<g><rect x="55" y="-14" width="9" height="28" rx="4" fill="url(#gSteel)" stroke="#5c636c" stroke-width="0.5"/>';
+      s += '<rect x="57.5" y="-9" width="4" height="18" rx="2" fill="#4a5058"/>';
+      s += '<circle cx="59.5" cy="10" r="3.2" fill="url(#gSteel)" stroke="#5c636c" stroke-width="0.4"/></g>';
+      return s;
+    }
+  },
+
+  /* 23 — Rolex Trackside Clock: rectangular pit-lane housing with a
+     bold white dial and red ROLEX banner. */
+  f1: {
+    name: "Rolex Trackside Clock",
+    cadence: "sweep",
+    vb: "-62 -78 124 156",
+    draw: function () {
+      var s = "";
+      s += '<rect x="-52" y="-72" width="104" height="140" rx="12" fill="#1a1d22" stroke="#3a4048" stroke-width="1"/>';
+      s += '<rect x="-46" y="-66" width="92" height="86" rx="7" fill="#f4f4f1"/>';
+      s += tickPath(60, 41, 2, 0.35, "#8b9199", { every: 5, longLen: 3.6 });
+      s += hourNums(33.5, { size: 10.5, fill: "#17191d", font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += '<rect x="-46" y="26" width="92" height="18" rx="4" fill="#c8102e"/>';
+      s += label(0, 35.6, "ROLEX", { size: 9, fill: "#f6f0dc", ls: 2, font: "Georgia,serif", weight: "700" });
+      s += label(0, 54, "OFFICIAL TIMEPIECE", { size: 3.4, fill: "#9aa1ab", ls: 1.4 });
+      s += label(0, 60, "OF SPORT", { size: 3.4, fill: "#9aa1ab", ls: 1.4 });
+      s += '<g class="hh"><rect x="-2.6" y="-19" width="5.2" height="24" rx="2.6" fill="#17191d"/></g>';
+      s += '<g class="mh"><rect x="-2" y="-34" width="4" height="39" rx="2" fill="#17191d"/></g>';
+      s += '<g class="sh"><rect x="-0.7" y="-38" width="1.4" height="44" rx="0.7" fill="#c8102e"/></g>';
+      s += '<circle r="2.2" fill="#c8102e"/>';
+      s += '<rect x="-30" y="68" width="60" height="6" rx="3" fill="#3a4048"/>';
+      return s;
+    }
+  },
+
+  /* 24 — Big Ben (Elizabeth Tower): gothic cast-iron frame, gilded dial,
+     Prussian-blue numerals and hands (the dial uses IV, not IIII), and the
+     House of Lords inscription around the dial. Hour and minute hands only. */
+  bigben: {
+    name: "Big Ben (Elizabeth Tower)",
+    cadence: "tick",
+    vb: "-46 -95 92 190",
+    draw: function () {
+      var s = "";
+      // gothic pointed-arch frame with finial
+      s += '<path d="M-40 86 L-40 -52 Q-40 -84 0 -92 Q40 -84 40 -52 L40 86 Z" fill="#22262c" stroke="#111318" stroke-width="1.2"/>';
+      s += '<path d="M-33 80 L-33 -50 Q-33 -76 0 -83 Q33 -76 33 -50 L33 80 Z" fill="#2c3138"/>';
+      s += '<circle cx="0" cy="-92" r="2.6" fill="url(#gGold)" stroke="#6e5a2a" stroke-width="0.3"/>';
+      s += '<rect x="-1.1" y="-99" width="2.2" height="6" fill="url(#gGold)"/>';
+      // lancet tracery slots above the dial
+      s += '<path d="M-14 -60 Q-14 -70 -8 -73 Q-2 -70 -2 -60 Z" fill="#161a1f"/>';
+      s += '<path d="M2 -60 Q2 -70 8 -73 Q14 -70 14 -60 Z" fill="#161a1f"/>';
+      // dial surround: gilded ring with the inscription band
+      s += '<circle cx="0" cy="-8" r="36" fill="url(#gGold)" stroke="#6e5a2a" stroke-width="0.6"/>';
+      s += '<circle cx="0" cy="-8" r="30.5" fill="#e6d9a8" stroke="#8a7440" stroke-width="0.5"/>';
+      s += '<circle cx="0" cy="-8" r="28.6" fill="#efe4b6"/>';
+      // minute track + Prussian-blue roman numerals (IV at four)
+      var g = '<g transform="translate(0,-8)">';
+      g += tickPath(60, 27.8, 1.1, 0.22, "#1e3468", { every: 5, longLen: 2.6, rInner: 25.6 });
+      g += clockNums(22.5, { size: 6.6, fill: "#1e3468", font: "Georgia,'Times New Roman',serif" });
+      // inscription ring around the dial
+      g += '<text font-size="2.15" fill="#4a3c18" font-family="Georgia,serif" letter-spacing="0.35">' +
+        '<textPath href="#bigbenInscription__U__" startOffset="50%" text-anchor="middle">DOMINE SALVAM FAC REGINAM NOSTRAM VICTORIAM PRIMAM</textPath></text>';
+      g += '<path id="bigbenInscription__U__" d="M0 -8 m-25.2 0 a25.2 25.2 0 1 0 50.4 0 a25.2 25.2 0 1 0 -50.4 0" fill="none"/>';
+      // ornate Prussian-blue hands
+      g += handGroup("hh", handLeaf(14, 5.4, 4), "#1e3468");
+      g += handGroup("mh", "M0 6 L-1.7 2 L-1.7 -14 L-3.6 -14 L0 -26 L3.6 -14 L1.7 -14 L1.7 2 Z", "#1e3468");
+      g += '<circle cx="0" cy="0" r="2" fill="url(#gGold)" stroke="#6e5a2a" stroke-width="0.3"/>';
+      s += g + "</g>";
+      return s;
+    }
+  },
+
+  /* 25 — Seiko 5 Sports SRPD51: blue sunray dial, sword hands with lume,
+     day and date apertures at 3. */
+  seiko5: {
+    name: "Seiko 5 Sports SRPD51",
+    cadence: "sweep",
+    vb: "-34 -34 68 68",
+    draw: function () {
+      var s = "";
+      s += '<circle cx="0" cy="0" r="33" fill="url(#gSteel)" stroke="#4a515a" stroke-width="0.5"/>';
+      s += '<g transform="rotate(30)">' + crown(32.6, 0, 2.4) + "</g>";
+      s += '<circle cx="0" cy="0" r="29.5" fill="url(#gDialBlue)"/>';
+      s += tickPath(120, 29, 2.4, 0.06, "#5d7ea8", { opacity: 0.35 });
+      // applied silver batons with lume cores, skip 3 (apertures)
+      s += batons({ count: 12, skip: [90], rOuter: 21.5, len: 6, w: 2.6, fill: "#dfe4e9", stroke: "#8f979f", sw: 0.25, rx: 0.5 });
+      s += batons({ count: 12, skip: [90], rOuter: 21.5, len: 6, w: 1.2, fill: "#cfe6d4", rx: 0.4 });
+      s += label(0, -13.5, "SEIKO", { size: 5.2, fill: "#f2f5f8", ls: 1.1, font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += label(0, -8.6, "5 SPORTS", { size: 3.1, fill: "#d5dce2", ls: 0.9, font: "Helvetica,Arial,sans-serif" });
+      s += label(0, 13, "AUTOMATIC", { size: 2.4, fill: "#c3ccd4", ls: 0.8, font: "Helvetica,Arial,sans-serif" });
+      s += label(0, 16.6, "7S26-01F0", { size: 2.2, fill: "#9fb2c4", font: "Courier,monospace" });
+      s += dayWindow(4.6, -3.4, 6.6, 6.8, { size: 3 });
+      s += dateWindow(11.8, -3.4, 7.6, 6.8, { size: 3.8 });
+      s += handGroup("hh", handSword(15.5, 5.2, 4), "#e8edf1", ' stroke="#aab2ba" stroke-width="0.3"');
+      s += handGroup("mh", handSword(23.5, 4.4, 5), "#e8edf1", ' stroke="#aab2ba" stroke-width="0.3"');
+      s += handGroup("sh", "M-0.55 7 L-0.55 -26.5 L0.55 -26.5 L0.55 7 Z", "#f2f4f6");
+      s += '<circle cx="0" cy="-27.6" r="1.5" fill="#cfe6d4"/>';
+      s += centerCap(1.8, "url(#gSteel)");
+      return s;
+    }
+  },
+
+  /* 26 — Blancpain Villeret Quantième Complet: white grand-feu enamel dial,
+     rose-gold leaf hands, day and date windows below 12, moonphase at 6. */
+  moonphase: {
+    name: "Blancpain Villeret Quantième Complet",
+    cadence: "sweep",
+    vb: "-34 -34 68 68",
+    draw: function () {
+      var s = "";
+      s += '<circle cx="0" cy="0" r="33" fill="url(#gRose)" stroke="#7c5b33" stroke-width="0.5"/>';
+      s += '<g transform="rotate(30)">' + crown(32.6, 0, 2.3, { fill: "url(#gRose)" }) + "</g>";
+      s += '<circle cx="0" cy="0" r="29.8" fill="url(#gDialWhite)" stroke="#b9b2a2" stroke-width="0.4"/>';
+      s += tickPath(60, 28.8, 0.9, 0.14, "#41454d", { every: 5, longLen: 1.9 });
+      // rose-gold baton hour markers, skipping 12 (windows) and 6 (moon)
+      s += batons({ count: 12, skip: [0, 180], rOuter: 22.5, len: 6, w: 2.4, fill: "url(#gRose)", rx: 0.6 });
+      // day + date apertures below 12
+      s += dayWindow(-11.6, -18.6, 11, 6.4, { size: 3.4, fill: "#fbfaf5", stroke: "#a8a094" });
+      s += dateWindow(0.6, -18.6, 11, 6.4, { size: 3.6, fill: "#fbfaf5", stroke: "#a8a094" });
+      // moonphase aperture at 6
+      s += '<clipPath id="moonclip__U__"><circle cx="0" cy="14.5" r="6.6"/></clipPath>';
+      s += '<circle cx="0" cy="14.5" r="6.6" fill="#16264e"/>';
+      s += moonAperture(0, 14.5, 6.6, "moon");
+      s += label(0, -24.5, "BLANCPAIN", { size: 3.4, fill: "#2a2d33", ls: 0.9, font: "Georgia,serif" });
+      // leaf-shaped rose-gold hands
+      s += handGroup("hh", handLeaf(14.5, 4.6, 3.4), "#c99257");
+      s += handGroup("mh", handLeaf(22.5, 4, 4), "#c99257");
+      s += centerCap(1.7, "url(#gRose)");
+      return s;
+    }
+  },
+
+  /* 27 — Richard Mille RM 011 Felipe Massa: tonneau carbon case, skeleton
+     architecture with visible gear trains, spline screws and chrono counters. */
+  richardmille: {
+    name: "Richard Mille RM 011 Felipe Massa",
+    cadence: "sweep",
+    vb: "-30 -41 60 82",
+    draw: function () {
+      var s = "";
+      // tonneau case
+      s += '<path d="M-23 -37 Q0 -41 23 -37 L27 0 L23 37 Q0 41 -23 37 L-27 0 Z" fill="#23262c" stroke="#0f1114" stroke-width="0.8"/>';
+      s += '<path d="M-19.5 -33.5 Q0 -37 19.5 -33.5 L23 0 L19.5 33.5 Q0 37 -19.5 33.5 L-23 0 Z" fill="#31353d"/>';
+      // spline screws on the case flange
+      [[-17, -30], [17, -30], [-19.5, 0], [19.5, 0], [-17, 30], [17, 30]].forEach(function (p) {
+        s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.5" fill="#8d949d" stroke="#15171b" stroke-width="0.3"/>';
+        s += '<path d="M' + (p[0] - 1) + " " + p[1] + "L" + (p[0] + 1) + " " + p[1] + '" stroke="#2b2f35" stroke-width="0.5"/>';
+      });
+      // skeleton openings with gear trains
+      s += '<circle cx="0" cy="-14" r="9" fill="#191c21"/>';
+      s += '<g transform="translate(0,-14)">' + tickPath(18, 7.4, 1.5, 0.7, "#7d848d") + '<circle cx="0" cy="0" r="6" fill="#4a505a"/>' +
+        '<circle cx="0" cy="0" r="1.4" fill="#b8bec6"/></g>';
+      s += '<circle cx="-12" cy="8" r="6.5" fill="#191c21"/>';
+      s += '<g transform="translate(-12,8)">' + tickPath(14, 5.4, 1.2, 0.6, "#6f7680") + '<circle cx="0" cy="0" r="4.4" fill="#3d434c"/>' +
+        '<circle cx="0" cy="0" r="1.1" fill="#b8bec6"/></g>';
+      s += '<circle cx="12" cy="8" r="6.5" fill="#191c21"/>';
+      s += '<g transform="translate(12,8)">' + tickPath(14, 5.4, 1.2, 0.6, "#6f7680") + '<circle cx="0" cy="0" r="4.4" fill="#3d434c"/>' +
+        '<circle cx="0" cy="0" r="1.1" fill="#b8bec6"/></g>';
+      // bridges
+      s += '<path d="M-20 -22 L-6 -14 L-6 -10 L-20 -18 Z" fill="#454b54"/>';
+      s += '<path d="M20 -22 L6 -14 L6 -10 L20 -18 Z" fill="#454b54"/>';
+      s += '<path d="M-4 14 L4 14 L3 30 L-3 30 Z" fill="#3a4048"/>';
+      // chrono counters (approximate placement)
+      s += subdial(0, -14, 5.2, { fill: "none", stroke: "#8b929b", sw: 0.35 });
+      s += subdial(-12, 8, 4, { fill: "none", stroke: "#8b929b", sw: 0.35 });
+      s += subdial(12, 8, 4, { fill: "none", stroke: "#8b929b", sw: 0.35 });
+      s += label(0, -25.5, "Richard Mille", { size: 3.4, fill: "#e8ebef", ls: 0.4, font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += label(0, 25, "RM 011", { size: 2.6, fill: "#d2d7dd", ls: 0.6, font: "Helvetica,Arial,sans-serif" });
+      s += crown(26.4, 6, 2.6);
+      s += pusher(24.5, -12, 3.4, 4.4);
+      s += pusher(24.5, 24, 3.4, 4.4);
+      // red chrono + white hour/minute hands
+      s += handGroup("hh", handBaton(14, 3.4, 3), "#eef1f4");
+      s += handGroup("mh", handBaton(21, 3, 3.6), "#eef1f4");
+      s += handGroup("sh", "M-0.5 7 L-0.5 -19 L0.5 -19 L0.5 7 Z", "#d42a2e");
+      s += '<circle cx="0" cy="0" r="1.7" fill="#d42a2e"/>';
+      return s;
+    }
+  },
+
+  /* 28 — TUDOR Black Bay Fifty-Eight M79030N: black dial, domed black bezel
+     with engraved 60-minute scale, gold-ringed lume markers, snowflake hands. */
+  blackbay58: {
+    name: "TUDOR Black Bay Fifty-Eight M79030N",
+    cadence: "sweep",
+    vb: "-34 -34 68 68",
+    draw: function () {
+      var s = "";
+      s += '<circle cx="0" cy="0" r="33" fill="url(#gSteel)" stroke="#4a515a" stroke-width="0.5"/>';
+      s += '<g transform="rotate(30)">' + crown(32.8, 0, 2.4, { fill: "url(#gRose)" }) + "</g>";
+      // domed black bezel with engraved scale
+      s += '<circle cx="0" cy="0" r="30.6" fill="#101216"/>';
+      s += tickPath(60, 29.8, 1.5, 0.45, "#b7bdc5", { every: 5, longLen: 2.8 });
+      s += numerals([{ t: "10", a: 60 }, { t: "20", a: 120 }, { t: "30", a: 180 }, { t: "40", a: 240 }, { t: "50", a: 300 }],
+        26.6, { size: 3.1, fill: "#c3c9d1", font: "Helvetica,Arial,sans-serif", rotate: true });
+      s += '<circle cx="0" cy="0" r="24.6" fill="#14161a" stroke="#3c4149" stroke-width="0.3"/>';
+      // gold-ringed lume batons + triangle at 12
+      s += '<path d="M-2.6 -23.4 L2.6 -23.4 L0 -18.6 Z" fill="#e4e9dd" stroke="#c9a06a" stroke-width="0.5"/>';
+      s += batons({ count: 12, skip: [0, 90], rOuter: 23, len: 5.6, w: 2.8, fill: "#c9a06a", rx: 1.4 });
+      s += batons({ count: 12, skip: [0, 90], rOuter: 22.6, len: 4.6, w: 1.7, fill: "#e4e9dd", rx: 0.9 });
+      s += label(0, -10.5, "TUDOR", { size: 4.6, fill: "#c9a06a", ls: 1.4, font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += label(0, 12.5, "BLACK BAY", { size: 2.5, fill: "#cfd3d9", ls: 0.7, font: "Helvetica,Arial,sans-serif" });
+      s += label(0, 16.2, "FIFTY-EIGHT", { size: 2.5, fill: "#cfd3d9", ls: 0.7, font: "Helvetica,Arial,sans-serif" });
+      // snowflake-style hands: stems with faceted diamonds
+      s += handGroup("hh", "M-0.9 4 L-0.9 -8 L-3.6 -8 L0 -15.8 L3.6 -8 L0.9 -8 L0.9 4 Z", "#eef1f4");
+      s += handGroup("mh", "M-0.8 5 L-0.8 -12 L-3.2 -12 L0 -23 L3.2 -12 L0.8 -12 L0.8 5 Z", "#eef1f4");
+      s += handGroup("sh", "M-0.55 7 L-0.55 -26 L0.55 -26 L0.55 7 Z", "#eef1f4");
+      s += '<circle cx="0" cy="-24.4" r="1.6" fill="#e4e9dd"/>';
+      s += centerCap(1.7, "url(#gSteel)");
+      return s;
+    }
+  },
+
+  /* 29 — Breitling Navitimer B01 Chronograph 43: slide-rule bezel, white
+     dial, bi-compax counters (30-minute at 3 with date, 12-hour at 6),
+     small seconds at 9, red central chrono hand, winged logo. */
+  navitimer: {
+    name: "Breitling Navitimer B01 Chronograph 43",
+    cadence: "sweep",
+    vb: "-34 -34 68 68",
+    draw: function () {
+      var s = "";
+      s += '<g transform="rotate(60)">' + pusher(32.2, 0, 3.6, 4.4) + "</g>";
+      s += '<g transform="rotate(-60)">' + pusher(32.2, 0, 3.6, 4.4) + "</g>";
+      s += '<g transform="rotate(30)">' + crown(32.4, 0, 2.5) + "</g>";
+      // polished bezel with slide-rule scale
+      s += '<circle cx="0" cy="0" r="33" fill="url(#gSteel)" stroke="#4a515a" stroke-width="0.5"/>';
+      s += '<circle cx="0" cy="0" r="28.8" fill="#dfe3e8"/>';
+      s += tickPath(120, 32.2, 2.2, 0.22, "#33383f", { every: 10, longLen: 3.4 });
+      s += tickPath(60, 31, 1.1, 0.14, "#585e66");
+      s += '<circle cx="0" cy="0" r="26.6" fill="url(#gDialWhite)" stroke="#9aa0a8" stroke-width="0.3"/>';
+      s += tickPath(60, 25.8, 1, 0.16, "#2e3238", { every: 5, longLen: 2.1 });
+      // counters: 30-min at 3, 12-hour at 6 (date inside), small seconds at 9
+      s += '<g transform="translate(13,0)">' + subdial(0, 0, 6.4, { fill: "#efece4", stroke: "#565d68", sw: 0.4 }) +
+        tickPath(12, 5.6, 1.2, 0.3, "#3a3f47") + "</g>";
+      s += '<g transform="translate(0,13)">' + subdial(0, 0, 6.4, { fill: "#efece4", stroke: "#565d68", sw: 0.4 }) +
+        tickPath(12, 5.6, 1.2, 0.3, "#3a3f47") + "</g>";
+      s += '<g transform="translate(-13,0)">' + subdial(0, 0, 5.6, { fill: "#efece4", stroke: "#565d68", sw: 0.4 }) +
+        tickPath(12, 4.8, 1.1, 0.28, "#3a3f47") + "</g>";
+      s += dateWindow(-3.4, 10.8, 6.8, 4.4, { size: 3.2, rx: 0.6 });
+      // black sword hands with lume, red chrono seconds
+      s += handGroup("hh", handSword(14.5, 5, 4), "#22262c");
+      s += handGroup("mh", handSword(23, 4.2, 5), "#22262c");
+      s += handGroup("sh", "M-0.5 8 L-0.5 -27.5 L0.5 -27.5 L0.5 8 Z", "#c0282e");
+      // winged logo
+      s += '<path d="M-14 -12 L-4 -12 L-6.4 -10.2 L-14 -10.2 Z M-14 -12 L-16.5 -14.6 L-12.5 -14 Z" fill="#22262c"/>';
+      s += '<path d="M14 -12 L4 -12 L6.4 -10.2 L14 -10.2 Z M14 -12 L16.5 -14.6 L12.5 -14 Z" fill="#22262c"/>';
+      s += '<path d="M-3 -13.4 L0 -16.6 L3 -13.4 Z" fill="#c0282e"/>';
+      s += label(0, -6.6, "BREITLING", { size: 3.6, fill: "#191c21", ls: 1, font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += label(0, -2.8, "1884", { size: 2.4, fill: "#4a4f57", ls: 1.2, font: "Helvetica,Arial,sans-serif" });
+      s += centerCap(1.8, "url(#gSteel)");
+      return s;
+    }
+  },
+
+  /* 30 — Zenith Chronomaster Sport 03.3100.3600/69.M3100: tricolor bezel
+     (blue, red, grey), black dial with white-ringed counters, El Primero. */
+  elprimero: {
+    name: "Zenith Chronomaster Sport 03.3100.3600/69.M3100",
+    cadence: "sweep",
+    vb: "-34 -34 68 68",
+    draw: function () {
+      var s = "";
+      s += '<g transform="rotate(60)">' + pusher(32.2, 0, 3.6, 4.4) + "</g>";
+      s += '<g transform="rotate(-60)">' + pusher(32.2, 0, 3.6, 4.4) + "</g>";
+      s += '<g transform="rotate(30)">' + crown(32.4, 0, 2.5) + "</g>";
+      s += '<circle cx="0" cy="0" r="33" fill="url(#gSteel)" stroke="#4a515a" stroke-width="0.5"/>';
+      // tricolor ceramic bezel: blue / red / grey thirds
+      s += '<path d="M0 -31.4 A31.4 31.4 0 0 1 27.2 15.7 L24.6 14.2 A28.6 28.6 0 0 0 0 -28.6 Z" fill="#1f4fa3"/>';
+      s += '<path d="M27.2 15.7 A31.4 31.4 0 0 1 -27.2 15.7 L-24.6 14.2 A28.6 28.6 0 0 0 24.6 14.2 Z" fill="#c0282e"/>';
+      s += '<path d="M-27.2 15.7 A31.4 31.4 0 0 1 0 -31.4 L0 -28.6 A28.6 28.6 0 0 0 -24.6 14.2 Z" fill="#565d68"/>';
+      s += '<circle cx="0" cy="0" r="28.4" fill="#111318"/>';
+      s += tickPath(60, 27.6, 1.1, 0.2, "#c8cdd4", { every: 5, longLen: 2.2 });
+      // counters at 3 / 6 / 9 with white rings
+      s += '<g transform="translate(13.5,0)">' + subdial(0, 0, 5.8, { fill: "#181b20", stroke: "#e8eaee", sw: 0.5 }) +
+        tickPath(12, 5, 1.1, 0.28, "#aab0b8") + "</g>";
+      s += '<g transform="translate(0,13.5)">' + subdial(0, 0, 5.8, { fill: "#181b20", stroke: "#e8eaee", sw: 0.5 }) +
+        tickPath(12, 5, 1.1, 0.28, "#aab0b8") + "</g>";
+      s += '<g transform="translate(-13.5,0)">' + subdial(0, 0, 5.8, { fill: "#181b20", stroke: "#e8eaee", sw: 0.5 }) +
+        tickPath(12, 5, 1.1, 0.28, "#aab0b8") + "</g>";
+      s += label(13.5, -3.4, "60", { size: 2.2, fill: "#c8cdd4", font: "Helvetica,Arial,sans-serif" });
+      s += label(0, 18.4, "12", { size: 2.2, fill: "#c8cdd4", font: "Helvetica,Arial,sans-serif" });
+      s += label(-13.5, -3.4, "60", { size: 2.2, fill: "#c8cdd4", font: "Helvetica,Arial,sans-serif" });
+      s += label(0, -13, "ZENITH", { size: 4.4, fill: "#f2f4f6", ls: 1.3, font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += label(0, -8.8, "EL PRIMERO", { size: 2.6, fill: "#c0282e", ls: 0.8, font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += label(0, 24.5, "CHRONOMASTER SPORT", { size: 2.2, fill: "#aab0b8", ls: 0.6, font: "Helvetica,Arial,sans-serif" });
+      // faceted white-gold hands with lume
+      s += handGroup("hh", handSword(14.5, 5, 4), "#f2f4f6", ' stroke="#c9ced4" stroke-width="0.25"');
+      s += handGroup("mh", handSword(23, 4.2, 5), "#f2f4f6", ' stroke="#c9ced4" stroke-width="0.25"');
+      s += handGroup("sh", "M-0.5 8 L-0.5 -26.5 L0.5 -26.5 L0.5 8 Z", "#c0282e");
+      s += '<g transform="rotate(180)">' + batons({ count: 1, rOuter: 22, len: 5, w: 3, fill: "#e8eaee", rx: 0.6 }) + "</g>";
+      s += batons({ count: 12, skip: [90, 180, 270], rOuter: 22, len: 5, w: 3, fill: "#e8eaee", rx: 0.6 });
+      s += centerCap(1.8, "url(#gSteel)");
+      return s;
+    }
+  },
+
+  /* 31 — Vacheron Constantin Overseas Self-Winding 4520V/210A-B128: blue
+     dial with applied cross motif, date at 3, integrated bracelet stubs. */
+  overseas: {
+    name: "Vacheron Constantin Overseas Self-Winding 4520V/210A-B128",
+    cadence: "sweep",
+    vb: "-36 -36 72 72",
+    draw: function () {
+      var s = "";
+      // integrated bracelet links above and below
+      s += '<rect x="-13" y="-35.5" width="26" height="7" rx="2" fill="url(#gSteel)" stroke="#4a515a" stroke-width="0.3"/>';
+      s += '<rect x="-13" y="28.5" width="26" height="7" rx="2" fill="url(#gSteel)" stroke="#4a515a" stroke-width="0.3"/>';
+      s += '<line x1="-4.5" y1="-35" x2="-4.5" y2="-29" stroke="#5a626c" stroke-width="0.4"/>';
+      s += '<line x1="4.5" y1="-35" x2="4.5" y2="-29" stroke="#5a626c" stroke-width="0.4"/>';
+      s += '<line x1="-4.5" y1="29" x2="-4.5" y2="35" stroke="#5a626c" stroke-width="0.4"/>';
+      s += '<line x1="4.5" y1="29" x2="4.5" y2="35" stroke="#5a626c" stroke-width="0.4"/>';
+      s += '<g transform="rotate(30)">' + crown(31.6, 0, 2.4) + "</g>";
+      // simplified Maltese-cross bezel
+      s += '<circle cx="0" cy="0" r="30" fill="url(#gSteel)" stroke="#4a515a" stroke-width="0.5"/>';
+      for (var i = 0; i < 6; i++) {
+        s += '<g transform="rotate(' + (i * 60 + 30) + ')"><path d="M0 -30 L4.4 -22.5 L0 -25 L-4.4 -22.5 Z" fill="#c6ccd3" stroke="#7d858e" stroke-width="0.3"/></g>';
+      }
+      s += '<circle cx="0" cy="0" r="23.5" fill="#12336e"/>';
+      s += tickPath(60, 22.8, 0.9, 0.14, "#c8d2e4", { every: 5, longLen: 1.8 });
+      // sunburst sheen
+      s += tickPath(90, 22.5, 22, 0.05, "#3f63a8", { opacity: 0.5 });
+      // applied batons + cross at 12, date at 3
+      s += '<g transform="translate(0,-16)"><path d="M0 -5 L3.6 0 L0 5 L-3.6 0 Z" fill="none" stroke="#e8ebef" stroke-width="1.1"/></g>';
+      s += batons({ count: 12, skip: [0, 90], rOuter: 17.5, len: 4.6, w: 2.2, fill: "#e8ebef", rx: 0.5 });
+      s += dateWindow(11.5, -3, 7.6, 6, { size: 3.6, fill: "#f4f2ec", stroke: "#8b8f96" });
+      s += label(0, -6.5, "Vacheron", { size: 3.2, fill: "#eef1f5", ls: 0.5, font: "Georgia,serif" });
+      s += label(0, -2.9, "Constantin", { size: 3.2, fill: "#eef1f5", ls: 0.5, font: "Georgia,serif" });
+      s += label(0, 12.5, "GENEVE", { size: 2.2, fill: "#b9c4d8", ls: 0.8, font: "Helvetica,Arial,sans-serif" });
+      s += handGroup("hh", handDauphine(13, 3.4, 3), "#e8ebef");
+      s += handGroup("mh", handDauphine(20, 2.8, 3.6), "#e8ebef");
+      s += handGroup("sh", "M-0.5 6 L-0.5 -21.5 L0.5 -21.5 L0.5 6 Z", "#eef1f5");
+      s += centerCap(1.6, "url(#gSteel)");
+      return s;
+    }
+  },
+
+  /* 32 — Hublot Big Bang Unico Red Magic 42: black matte tonneau case,
+     exposed H-shaped bezel screws, skeleton UNICO movement, red accents. */
+  bigbang: {
+    name: "Hublot Big Bang Unico Red Magic 42",
+    cadence: "sweep",
+    vb: "-32 -38 64 76",
+    draw: function () {
+      var s = "";
+      // tonneau case
+      s += '<path d="M-24 -34 Q0 -38 24 -34 L28 0 L24 34 Q0 38 -24 34 L-28 0 Z" fill="#141519" stroke="#060708" stroke-width="0.8"/>';
+      s += '<path d="M-20.5 -30.5 Q0 -34 20.5 -30.5 L24 0 L20.5 30.5 Q0 34 -20.5 30.5 L-24 0 Z" fill="#1d1f24"/>';
+      // H-shaped titanium screws on the bezel flange
+      [[-17, -27], [0, -31.5], [17, -27], [23.5, 0], [17, 27], [0, 31.5], [-17, 27], [-23.5, 0]].forEach(function (p) {
+        s += '<g transform="translate(' + p[0] + "," + p[1] + ')">' +
+          '<circle cx="0" cy="0" r="2" fill="#3a3e46" stroke="#0c0d10" stroke-width="0.3"/>' +
+          '<rect x="-1.5" y="-0.5" width="3" height="1" fill="#868d97"/>' +
+          '<rect x="-0.5" y="-1.5" width="1" height="3" fill="#868d97"/></g>';
+      });
+      // skeleton UNICO architecture
+      s += '<circle cx="0" cy="4" r="16" fill="#101114"/>';
+      s += '<g transform="translate(0,4)">' + tickPath(20, 14, 2.2, 0.9, "#2c2f36") + "</g>";
+      s += '<circle cx="0" cy="-8" r="6.4" fill="#17181c"/>';
+      s += '<g transform="translate(0,-8)">' + tickPath(16, 5.4, 1.4, 0.6, "#4a4f58") + '<circle cx="0" cy="0" r="3.6" fill="#26292f"/>' +
+        '<circle cx="0" cy="0" r="1" fill="#d42a2e"/></g>';
+      s += '<circle cx="-10" cy="12" r="4.6" fill="#17181c"/>';
+      s += '<g transform="translate(-10,12)">' + tickPath(12, 3.8, 1.1, 0.5, "#454a53") + "</g>";
+      s += '<circle cx="10" cy="12" r="4.6" fill="#17181c"/>';
+      s += '<g transform="translate(10,12)">' + tickPath(12, 3.8, 1.1, 0.5, "#454a53") + "</g>";
+      s += '<path d="M-18 -18 L-6 -10 L-6 -6 L-18 -14 Z" fill="#2b2e35"/>';
+      s += '<path d="M18 -18 L6 -10 L6 -6 L18 -14 Z" fill="#2b2e35"/>';
+      s += label(0, -22, "HUBLOT", { size: 4.2, fill: "#e8eaee", ls: 1.6, font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += label(0, 26.5, "UNICO", { size: 2.6, fill: "#d42a2e", ls: 1, font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += crown(27.6, 8, 3);
+      s += pusher(26, -10, 3.6, 4.6);
+      s += pusher(26, 26, 3.6, 4.6);
+      // red-accented hands
+      s += handGroup("hh", handBaton(12, 3.6, 3), "#eef0f3");
+      s += handGroup("mh", handBaton(19, 3, 3.6), "#eef0f3");
+      s += handGroup("sh", "M-0.5 6 L-0.5 -18 L0.5 -18 L0.5 6 Z", "#d42a2e");
+      s += '<circle cx="0" cy="0" r="1.6" fill="#d42a2e"/>';
+      return s;
+    }
+  },
+
+  /* 33 — Tissot PRX 40mm Powermatic 80: integrated steel bracelet,
+     silver-white dial with vertical embossing, date at 3. */
+  prx: {
+    name: "Tissot PRX 40mm Powermatic 80 T137.407.11.041.00",
+    cadence: "sweep",
+    vb: "-34 -36 68 72",
+    draw: function () {
+      var s = "";
+      // integrated bracelet: tapering links above and below
+      s += '<path d="M-14 -35 L14 -35 L12 -26 L-12 -26 Z" fill="url(#gSteel)" stroke="#565d66" stroke-width="0.3"/>';
+      s += '<path d="M-14 35 L14 35 L12 26 L-12 26 Z" fill="url(#gSteel)" stroke="#565d66" stroke-width="0.3"/>';
+      s += '<line x1="-7" y1="-34.6" x2="-6" y2="-26.4" stroke="#6a727c" stroke-width="0.4"/>';
+      s += '<line x1="0" y1="-34.6" x2="0" y2="-26.4" stroke="#6a727c" stroke-width="0.4"/>';
+      s += '<line x1="7" y1="-34.6" x2="6" y2="-26.4" stroke="#6a727c" stroke-width="0.4"/>';
+      s += '<line x1="-7" y1="34.6" x2="-6" y2="26.4" stroke="#6a727c" stroke-width="0.4"/>';
+      s += '<line x1="0" y1="34.6" x2="0" y2="26.4" stroke="#6a727c" stroke-width="0.4"/>';
+      s += '<line x1="7" y1="34.6" x2="6" y2="26.4" stroke="#6a727c" stroke-width="0.4"/>';
+      s += '<g transform="rotate(30)">' + crown(30.4, 0, 2.4) + "</g>";
+      // integrated case: rounded rect flowing into the bracelet
+      s += '<path d="M-24 -25 Q0 -29 24 -25 Q29 0 24 25 Q0 29 -24 25 Q-29 0 -24 -25 Z" fill="url(#gSteel)" stroke="#565d66" stroke-width="0.4"/>';
+      s += '<circle cx="0" cy="0" r="23.4" fill="#e8e6df"/>';
+      // vertical embossing
+      for (var i = -10; i <= 10; i++) {
+        s += '<line x1="' + (i * 2.1) + '" y1="-21.5" x2="' + (i * 2.1) + '" y2="21.5" stroke="#cfcdc4" stroke-width="0.5" opacity="0.7"/>';
+      }
+      s += tickPath(60, 22.6, 1, 0.16, "#3f434a", { every: 5, longLen: 2 });
+      s += batons({ count: 12, skip: [90], rOuter: 18.5, len: 4.4, w: 2.2, fill: "#43474e", rx: 0.5 });
+      s += label(0, -12, "TISSOT", { size: 4, fill: "#22262c", ls: 1.2, font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += label(0, -7.8, "1853", { size: 2.4, fill: "#5a5f66", ls: 1, font: "Helvetica,Arial,sans-serif" });
+      s += dateWindow(12.4, -2.8, 7, 5.6, { size: 3.4, fill: "#fbfaf6", stroke: "#8b8f96" });
+      s += handGroup("hh", handBaton(12.5, 3.6, 3), "#2e3238");
+      s += handGroup("mh", handBaton(19.5, 3, 3.6), "#2e3238");
+      s += handGroup("sh", "M-0.5 6 L-0.5 -21 L0.5 -21 L0.5 6 Z", "#c0282e");
+      s += centerCap(1.6, "#2e3238");
+      return s;
+    }
+  },
+
+  /* 34 — Hamilton Khaki Field Mechanical 38mm: matte black dial, large white
+     Arabic numerals, lume sword hands, no date. */
+  khaki: {
+    name: "Hamilton Khaki Field Mechanical 38mm H69439931",
+    cadence: "sweep",
+    vb: "-34 -34 68 68",
+    draw: function () {
+      var s = "";
+      s += '<g transform="rotate(30)">' + crown(30.6, 0, 2.6) + "</g>";
+      s += '<circle cx="0" cy="0" r="30" fill="url(#gSteel)" stroke="#4a515a" stroke-width="0.5"/>';
+      s += '<circle cx="0" cy="0" r="26.6" fill="#141519"/>';
+      s += tickPath(60, 25.8, 1.2, 0.2, "#8f959d", { every: 5, longLen: 2.4 });
+      s += hourNums(21.5, { size: 7.5, fill: "#f2f2ee", font: "Helvetica,Arial,sans-serif", weight: "600" });
+      // lume sword hands
+      s += handGroup("hh", handSword(14, 4.6, 3.6), "#f4f4f0", ' stroke="#c9c9c4" stroke-width="0.25"');
+      s += handGroup("mh", handSword(22.5, 3.8, 4.6), "#f4f4f0", ' stroke="#c9c9c4" stroke-width="0.25"');
+      s += handGroup("sh", "M-0.6 8 L-0.6 -25 L0.6 -25 L0.6 8 Z", "#f4f4f0");
+      s += '<circle cx="0" cy="-23" r="1.7" fill="#d9ecd2"/>';
+      s += label(0, -10, "HAMILTON", { size: 3.6, fill: "#e8e8e4", ls: 1.1, font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += label(0, 11.5, "KHAKI", { size: 2.8, fill: "#c9c9c4", ls: 1, font: "Helvetica,Arial,sans-serif" });
+      s += label(0, 15.2, "FIELD", { size: 2.8, fill: "#c9c9c4", ls: 1, font: "Helvetica,Arial,sans-serif" });
+      s += label(0, 19.5, "MECHANICAL", { size: 2.1, fill: "#8f959d", ls: 0.6, font: "Helvetica,Arial,sans-serif" });
+      s += centerCap(1.7, "url(#gSteel)");
+      return s;
+    }
+  },
+
+  /* 35 — Bell & Ross BR-03 Black Matte: square case with four corner screws,
+     black dial, large white Arabic numerals over an inner lume square. */
+  br03: {
+    name: "Bell & Ross BR-03 Black Matte BR03A-BL-CE/SRB",
+    cadence: "sweep",
+    vb: "-34 -34 68 68",
+    draw: function () {
+      var s = "";
+      // square case with rounded corners
+      s += '<rect x="-30" y="-30" width="60" height="60" rx="9" fill="#17181c" stroke="#08090b" stroke-width="0.8"/>';
+      s += '<rect x="-27.5" y="-27.5" width="55" height="55" rx="7.5" fill="#1d1f24"/>';
+      // four polished corner screws
+      [[-24, -24], [24, -24], [-24, 24], [24, 24]].forEach(function (p) {
+        s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.2" fill="#8d949d" stroke="#0c0d10" stroke-width="0.35"/>';
+        s += '<path d="M' + (p[0] - 1.4) + " " + p[1] + "L" + (p[0] + 1.4) + " " + p[1] + '" stroke="#23262b" stroke-width="0.7"/>';
+      });
+      s += '<g transform="rotate(30)">' + crown(30, 0, 2.8) + "</g>";
+      // dial with inner lume square
+      s += '<circle cx="0" cy="0" r="24" fill="#111216"/>';
+      s += '<rect x="-17" y="-17" width="34" height="34" rx="2" fill="none" stroke="#39543f" stroke-width="0.8" opacity="0.8"/>';
+      s += tickPath(60, 23.2, 1, 0.18, "#7f858d", { every: 5, longLen: 2 });
+      s += hourNums(18.5, { size: 8.5, fill: "#f4f4f0", font: "Helvetica,Arial,sans-serif", weight: "600" });
+      s += label(0, -10.5, "BELL & ROSS", { size: 3, fill: "#e8e8e4", ls: 0.7, font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += label(0, 12.5, "BR-03", { size: 2.6, fill: "#b9bec5", ls: 0.8, font: "Helvetica,Arial,sans-serif" });
+      // white square-tipped hands
+      s += handGroup("hh", handBaton(12.5, 4, 3), "#f4f4f0");
+      s += handGroup("mh", handBaton(20, 3.4, 3.6), "#f4f4f0");
+      s += handGroup("sh", "M-0.6 8 L-0.6 -22 L0.6 -22 L0.6 8 Z", "#f4f4f0");
+      s += '<rect x="-1.6" y="-24.5" width="3.2" height="3.2" fill="#d9ecd2"/>';
+      s += centerCap(1.8, "#8d949d");
+      return s;
+    }
+  },
+
+  /* 36 — Westclox Twin Bell Alarm Clock 70010A: chrome twin-bell alarm
+     clock, white dial, bold Arabic numerals, classic bedside silhouette. */
+  twinbell: {
+    name: "Westclox Twin Bell Alarm Clock 70010A",
+    cadence: "tick",
+    vb: "-36 -52 72 104",
+    draw: function () {
+      var s = "";
+      /* bells and hammer */
+      s += '<path d="M-30 -30 A14 14 0 0 1 -2 -30 Z" fill="url(#gSteel)" stroke="#79828d" stroke-width="0.5"/>';
+      s += '<path d="M2 -30 A14 14 0 0 1 30 -30 Z" fill="url(#gSteel)" stroke="#79828d" stroke-width="0.5"/>';
+      s += '<rect x="-21" y="-30" width="3" height="8" fill="#8a929c"/>';
+      s += '<rect x="18" y="-30" width="3" height="8" fill="#8a929c"/>';
+      s += '<rect x="-0.9" y="-44" width="1.8" height="12" fill="#6f767f"/>';
+      s += '<circle cx="0" cy="-45.5" r="2.6" fill="url(#gSteel)" stroke="#5c636c" stroke-width="0.4"/>';
+      /* feet */
+      s += '<path d="M-14 33 L-20 45 L-15 45 L-10 34 Z" fill="url(#gSteel)" stroke="#6f767f" stroke-width="0.4"/>';
+      s += '<path d="M14 33 L20 45 L15 45 L10 34 Z" fill="url(#gSteel)" stroke="#6f767f" stroke-width="0.4"/>';
+      /* case and dial */
+      s += '<circle cx="0" cy="6" r="31" fill="url(#gSteel)" stroke="#79828d" stroke-width="0.7"/>';
+      s += '<circle cx="0" cy="6" r="27.5" fill="#fbfaf6" stroke="#b9bec6" stroke-width="0.4"/>';
+      s += '<g transform="translate(0,6)">';
+      s += tickPath(60, 26.5, 1.6, 0.3, "#23262b", { every: 5, longLen: 3 });
+      s += hourNums(20.5, { size: 7, fill: "#191c20", font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += "</g>";
+      /* hands */
+      s += '<g transform="translate(0,6)">';
+      s += handGroup("hh", handBaton(12.5, 3, 3.4), "#1a1d22");
+      s += handGroup("mh", handBaton(19.5, 2.2, 4), "#1a1d22");
+      s += '<g class="sh"><path d="M-0.45 6 L-0.45 -22.5 L0.45 -22.5 L0.45 6 Z" fill="#b3121f"/>' +
+        '<circle cx="0" cy="4.4" r="1.6" fill="#b3121f"/></g>';
+      s += centerCap(1.9, "url(#gSteel)");
+      s += "</g>";
+      s += '<g transform="translate(0,6)">' + label(0, 12.5, "Westclox", { size: 3.4, fill: "#3c4046", ls: 0.4, font: "Georgia,serif" }) + "</g>";
+      return s;
+    }
+  },
+
+  /* 37 — Comtoise longcase clock: walnut case, cream dial with romans,
+     swinging pendulum and exposed brass weights. */
+  grandfather: {
+    name: "Comtoise Longcase Clock — Musée du Temps, c. 1850",
+    cadence: "tick",
+    vb: "-55 -108 110 216",
+    draw: function () {
+      var s = "";
+      /* cornice, case and base */
+      s += '<rect x="-51" y="-102" width="102" height="13" rx="2.5" fill="url(#gWoodDark)" stroke="#3c2a1a" stroke-width="0.6"/>';
+      s += '<rect x="-44" y="-89" width="88" height="192" rx="3" fill="url(#gWood)" stroke="#4a331f" stroke-width="0.6"/>';
+      s += '<rect x="-44" y="96" width="88" height="7" rx="2" fill="url(#gWoodDark)" stroke="#3c2a1a" stroke-width="0.5"/>';
+      /* dial */
+      s += '<circle cx="0" cy="-48" r="36" fill="url(#gDialCream)" stroke="#b9a25e" stroke-width="3"/>';
+      s += '<circle cx="0" cy="-48" r="36" fill="none" stroke="#7a642f" stroke-width="0.5"/>';
+      s += '<g transform="translate(0,-48)">';
+      s += tickPath(60, 33, 2.2, 0.4, "#23262b", { every: 5, longLen: 4 });
+      s += clockNums(25.5, { size: 7.2, fill: "#1c1f24" });
+      s += "</g>";
+      s += '<g transform="translate(0,-48)">';
+      s += handGroup("hh", handSpade(15, 5.4, 3.6), "#23262b");
+      s += handGroup("mh", handSpade(24, 4.2, 4.2), "#23262b");
+      s += centerCap(1.7, "#b9a25e");
+      s += "</g>";
+      /* pendulum window */
+      s += '<rect x="-22" y="-2" width="44" height="78" rx="3" fill="#241a10" stroke="#4a331f" stroke-width="0.6"/>';
+      s += '<rect x="-19" y="1" width="38" height="72" rx="2" fill="#17110a"/>';
+      s += '<g class="pend" data-pivot="0 2">';
+      s += '<rect x="-0.9" y="2" width="1.8" height="46" fill="#8a6f3d"/>';
+      s += '<circle cx="0" cy="56" r="11" fill="url(#gBrass)" stroke="#6f5827" stroke-width="0.5"/>';
+      s += "</g>";
+      /* weights */
+      s += '<rect x="-33.5" y="6" width="2.6" height="34" rx="1" fill="#8a6f3d"/>';
+      s += '<circle cx="-32.2" cy="46" r="5.4" fill="url(#gBrass)" stroke="#6f5827" stroke-width="0.4"/>';
+      s += '<rect x="30.9" y="6" width="2.6" height="34" rx="1" fill="#8a6f3d"/>';
+      s += '<circle cx="32.2" cy="46" r="5.4" fill="url(#gBrass)" stroke="#6f5827" stroke-width="0.4"/>';
+      return s;
+    }
+  },
+
+  /* 38 — Prague Orloj: gothic tower with the astronomical dial — gold
+     zodiac ring and a calendar disc that turns once a year. */
+  orloj: {
+    name: "Prague Old Town Astronomical Clock (2018-restored astrolabe)",
+    cadence: "tick",
+    vb: "-46 -96 92 192",
+    draw: function () {
+      var s = "";
+      /* tower gable and body */
+      s += '<path d="M-44 -62 L-44 -74 L-30 -74 L-30 -82 L-14 -82 L-14 -88 L0 -94 L14 -88 L14 -82 L30 -82 L30 -74 L44 -74 L44 -62 Z" fill="#343941" stroke="#23262b" stroke-width="0.6"/>';
+      s += '<rect x="-40" y="-62" width="80" height="152" fill="#3d424b" stroke="#23262b" stroke-width="0.7"/>';
+      /* astronomical dial */
+      s += '<circle cx="0" cy="-24" r="34" fill="#1c2129" stroke="#b9a25e" stroke-width="1.2"/>';
+      s += '<g transform="translate(0,-24)">';
+      s += '<circle r="29.5" fill="none" stroke="#c9a24e" stroke-width="6.5" opacity="0.95"/>';
+      var zodiac = ["\u2648", "\u2649", "\u264A", "\u264B", "\u264C", "\u264D", "\u264E", "\u264F", "\u2650", "\u2651", "\u2652", "\u2653"];
+      for (var z = 0; z < 12; z++) {
+        var za = z * 30 + 15;
+        var zp = pp(29.5, za).split(" ");
+        s += '<text x="' + zp[0] + '" y="' + zp[1] + '" text-anchor="middle" dominant-baseline="central" font-size="4.6" fill="#23262b"' +
+          ' transform="rotate(' + za + " " + zp[0] + " " + zp[1] + ')">' + zodiac[z] + "</text>";
+      }
+      /* calendar disc — one turn per year */
+      s += '<g class="spin" data-spin="365.25">';
+      s += '<circle r="22" fill="#1c3f7a"/>';
+      s += '<circle r="22" fill="none" stroke="#c9a24e" stroke-width="0.8"/>';
+      s += '<circle cx="0" cy="-13" r="3.4" fill="#e8c76a"/>';
+      s += '<path d="M-16 8 A18 18 0 0 0 16 8" fill="none" stroke="#dfe6f2" stroke-width="1" opacity="0.7"/>';
+      s += "</g>";
+      /* fixed gold pointer */
+      s += '<g transform="rotate(-38)"><path d="M-1.6 4 L0 -26 L1.6 4 Z" fill="#e8c76a"/></g>';
+      s += centerCap(2, "#c9a24e");
+      s += "</g>";
+      /* calendar strip and gothic niche panel */
+      s += '<rect x="-34" y="13" width="68" height="12" rx="2" fill="#1c3f7a" stroke="#23262b" stroke-width="0.5"/>';
+      s += label(0, 20.4, "ORDINES CALENDARIUM", { size: 3.1, fill: "#e8c76a", ls: 0.5, font: "Georgia,serif" });
+      s += '<rect x="-34" y="28" width="68" height="56" rx="2" fill="#343941" stroke="#23262b" stroke-width="0.6"/>';
+      for (var n = 0; n < 2; n++) {
+        var nx = n === 0 ? -17 : 17;
+        s += '<path d="M' + (nx - 11) + ' 80 L' + (nx - 11) + ' 46 A11 11 0 0 1 ' + (nx + 11) + ' 46 L' + (nx + 11) + ' 80 Z" fill="#20242b" stroke="#565d68" stroke-width="0.5"/>';
+        s += '<circle cx="' + nx + '" cy="56" r="4" fill="#c9a24e"/>';
+        s += '<rect x="' + (nx - 5) + '" y="60" width="10" height="16" rx="3" fill="#8a6f3d"/>';
+      }
+      return s;
+    }
+  },
+
+  /* 39 — Ulysse Nardin Marine Torpilleur: silver guilloché dial, blued
+     accents and small seconds at 6. */
+  marine: {
+    name: "Ulysse Nardin Marine Torpilleur 1182-310/42",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="53" fill="url(#gSteel)" stroke="#79828d" stroke-width="0.7"/>';
+      s += crown(53.5, 0, 4.6, { fill: "url(#gSteel)" });
+      s += '<circle r="46" fill="#ece9df" stroke="#a9a494" stroke-width="0.5"/>';
+      /* guilloché sunray */
+      s += tickPath(120, 44.5, 43, 0.14, "#8f959d", { opacity: 0.5 });
+      s += '<circle r="30" fill="none" stroke="#8f959d" stroke-width="0.3" opacity="0.6"/>';
+      s += tickPath(60, 44.5, 3.2, 0.5, "#22304f", { every: 5, longLen: 5 });
+      s += clockNums(36, { size: 6.6, fill: "#1e3a6e" });
+      /* small seconds at 6 */
+      s += '<circle cx="0" cy="24" r="9.5" fill="#e4e0d3" stroke="#a9a494" stroke-width="0.4"/>';
+      s += '<g transform="translate(0,24)">' + tickPath(12, 8.3, 1.6, 0.3, "#22304f", {}) + "</g>";
+      s += '<g class="sub" data-pivot="0 24"><path d="M-0.4 26.6 L-0.4 16.4 L0.4 16.4 L0.4 26.6 Z" fill="#1e3a6e"/></g>';
+      s += '<circle cx="0" cy="24" r="0.8" fill="#1e3a6e"/>';
+      s += label(0, -18, "ULYSSE NARDIN", { size: 3.4, fill: "#1e2b45", ls: 0.6, weight: "600", font: "Georgia,serif" });
+      s += label(0, -13, "LE LOCLE", { size: 2.2, fill: "#43506b", ls: 1.4 });
+      /* blued dauphine hands */
+      s += handGroup("hh", handDauphine(22, 3.4, 5), "#27418a");
+      s += handGroup("mh", handDauphine(34, 2.6, 6), "#27418a");
+      s += centerCap(2, "url(#gBlueSteel)");
+      s += crystalSheen(46);
+      return s;
+    }
+  },
+
+  /* 40 — Ulysse Nardin Freak X: no dial and no hands — the rotating
+     cartridge is the movement, making one turn per hour. */
+  freak: {
+    name: "Ulysse Nardin Freak X Carb 2303-270/CARB",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="54" fill="url(#gBlackMetal)" stroke="#3a4048" stroke-width="0.8"/>';
+      s += crown(54.5, 0, 4.4, { fill: "url(#gBlackMetal)" });
+      s += '<circle r="47" fill="#141619" stroke="#2c3138" stroke-width="0.6"/>';
+      /* fixed minute flange */
+      s += tickPath(60, 46, 2.6, 0.4, "#c7ccd3", { every: 5, longLen: 4.4 });
+      s += '<path d="M-2 -43.5 L0 -39.5 L2 -43.5 Z" fill="#e8c76a"/>';
+      /* rotating cartridge (driven as the hour hand) */
+      s += '<g class="hh">';
+      s += '<circle r="38" fill="url(#gSteelDark)" stroke="#4a515a" stroke-width="0.6"/>';
+      s += '<circle r="38" fill="none" stroke="#0e1013" stroke-width="0.4"/>';
+      s += '<path d="M-4 34 L-4 -6 L4 -6 L4 34 Z" fill="#20242b" opacity="0.9"/>';
+      s += '<circle cx="0" cy="-22" r="11" fill="#1a1d22" opacity="0.65"/>';
+      s += '<circle cx="0" cy="-22" r="11" fill="none" stroke="#c9a24e" stroke-width="1.4"/>';
+      s += '<path d="M-11 -22 L11 -22 M0 -33 L0 -11" stroke="#c9a24e" stroke-width="0.8" opacity="0.9"/>';
+      s += '<circle cx="0" cy="-22" r="2" fill="#c9a24e"/>';
+      s += label(0, 20, "ULYSSE NARDIN", { size: 3, fill: "#dfe6f2", ls: 0.5 });
+      s += "</g>";
+      s += centerCap(3.4, "url(#gSteel)");
+      s += crystalSheen(47);
+      return s;
+    }
+  },
+
+  /* 41 — Patek Philippe Perpetual Calendar Chronograph 5270J: day/month
+     windows below 12, twin counters, date ring and moonphase at 6. */
+  patek: {
+    name: "Patek Philippe Perpetual Calendar Chronograph 5270J-001",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="54" fill="url(#gYellow)" stroke="#8a6f3d" stroke-width="0.7"/>';
+      s += crown(54.5, 0, 4.2, { fill: "url(#gYellow)" });
+      s += pusher(47, -27, 8, 5.6, { fill: "url(#gYellow)" });
+      s += pusher(47, 27, 8, 5.6, { fill: "url(#gYellow)" });
+      s += '<circle r="47" fill="#efece2" stroke="#c9c0a8" stroke-width="0.5"/>';
+      s += tickPath(60, 45, 2, 0.35, "#23262b", { every: 5, longLen: 3.4 });
+      s += tickPath(31, 41.5, 1.6, 0.3, "#8a6f3d", {});
+      s += '<g transform="rotate(170)"><path d="M-1.6 -38.4 L0 -43.6 L1.6 -38.4 Z" fill="#b9a25e"/></g>';
+      s += batons({ count: 12, rOuter: 39.5, len: 5, w: 1.6, fill: "url(#gYellow)", skip: [] });
+      /* day and month apertures below 12 */
+      s += dayWindow(-13.4, -22, 12.4, 6.4, { size: 3.8 });
+      s += '<rect x="1" y="-22" width="12.4" height="6.4" rx="1" fill="#f7f5ef" stroke="#8b8f96" stroke-width="0.4"/>';
+      s += '<text x="7.2" y="-18.6" text-anchor="middle" dominant-baseline="central" font-size="3.6" font-family="Helvetica,Arial,sans-serif" fill="#15181d">OCT</text>';
+      /* 30-minute counter at 3 (static), small seconds at 9 */
+      s += '<circle cx="23" cy="0" r="10" fill="#e6e2d5" stroke="#23262b" stroke-width="0.5"/>';
+      s += '<g transform="translate(23,0)">' + tickPath(6, 8.8, 1.6, 0.3, "#23262b", {}) + "</g>";
+      s += '<g class="sub static" data-pivot="23 0"><path d="M22.7 2.4 L22.7 -7 L23.3 -7 L23.3 2.4 Z" fill="#23262b"/></g>';
+      s += '<circle cx="-23" cy="0" r="10" fill="#e6e2d5" stroke="#23262b" stroke-width="0.5"/>';
+      s += '<g transform="translate(-23,0)">' + tickPath(12, 8.8, 1.6, 0.3, "#23262b", {}) + "</g>";
+      s += '<g class="sub" data-pivot="-23 0"><path d="M-23.35 2.6 L-23.35 -7.4 L-22.65 -7.4 L-22.65 2.6 Z" fill="#23262b"/></g>';
+      s += '<circle cx="-23" cy="0" r="0.8" fill="#23262b"/>';
+      s += '<circle cx="23" cy="0" r="0.8" fill="#23262b"/>';
+      /* moonphase at 6 */
+      s += '<clipPath id="moonclip__U__"><circle cx="0" cy="26" r="7.4"/></clipPath>';
+      s += '<circle cx="0" cy="26" r="7.4" fill="#1c2438"/>';
+      s += moonAperture(0, 26, 7.4);
+      s += label(0, -33, "PATEK PHILIPPE", { size: 3.4, fill: "#22252a", ls: 0.5, weight: "600", font: "Georgia,serif" });
+      /* gold dauphine hands, chrono seconds at rest */
+      s += handGroup("hh", handDauphine(21, 3.6, 5.4), "#caa254");
+      s += handGroup("mh", handDauphine(33, 2.8, 6.4), "#caa254");
+      s += '<path d="M-0.45 6 L-0.45 -40 L0.45 -40 L0.45 6 Z" fill="#3a3d42"/>';
+      s += centerCap(2, "#caa254");
+      s += crystalSheen(47);
+      return s;
+    }
+  },
+
+  /* 42 — Rolex Explorer 36 124270: black dial, 3-6-9 numerals, Mercedes
+     hour, no date, smooth bezel. */
+  explorer: {
+    name: "Rolex Explorer 36 124270",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="52" fill="url(#gSteel)" stroke="#828a94" stroke-width="0.6"/>';
+      s += crown(52.5, 0, 4.2);
+      s += '<circle r="46.5" fill="#2a2e34" stroke="#565d68" stroke-width="0.4"/>';
+      s += '<circle r="44" fill="url(#gDialBlack)"/>';
+      /* 3-6-9 numerals, triangle and round lume plots */
+      s += '<path d="M-3.4 -40 L3.4 -40 L0 -32.6 Z" fill="#d9ecd2"/>';
+      s += numerals([{ t: "3", a: 90 }, { t: "6", a: 180 }, { t: "9", a: 270 }], 36.5, { size: 9.5, fill: "#d9ecd2", font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += lumeDots({ count: 12, r: 36, rDot: 2.1, fill: "#d9ecd2", skip: [0, 90, 180, 270] });
+      s += label(0, -25, "ROLEX", { size: 4.6, fill: "#eef2f8", ls: 1, weight: "700", font: "Helvetica,Arial,sans-serif" });
+      s += label(0, -20, "OYSTER PERPETUAL", { size: 2.1, fill: "#cdd4dc", ls: 0.9 });
+      s += label(0, -15.4, "EXPLORER", { size: 2.6, fill: "#eef2f8", ls: 1.6 });
+      s += label(0, 28, "SUPERLATIVE CHRONOMETER", { size: 1.7, fill: "#aeb6bf", ls: 0.3 });
+      s += label(0, 31, "OFFICIALLY CERTIFIED", { size: 1.7, fill: "#aeb6bf", ls: 0.3 });
+      /* mercedes hour, pencil minute, needle seconds */
+      s += mercedesHour("hh");
+      s += handGroup("mh", handPencil(32, 2.6, 6), "#d9ecd2");
+      s += '<g class="sh"><path d="M-0.6 8 L-0.6 -36 L0.6 -36 L0.6 8 Z" fill="#d9ecd2"/></g>';
+      s += centerCap(1.8, "#dfe6ee");
+      s += crystalSheen(44);
+      return s;
+    }
+  },
+
+  /* 43 — Cartier Santos de Cartier Large: square steel case with exposed
+     bezel screws, rail-track minutes, black romans, blue sword hands. */
+  santos: {
+    name: "Cartier Santos de Cartier Large WSSA0018",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      function screw(x, y) {
+        return '<circle cx="' + x + '" cy="' + y + '" r="1.9" fill="url(#gSteelDark)" stroke="#454c55" stroke-width="0.3"/>' +
+          '<path d="M' + (x - 1.2) + " " + y + "L" + (x + 1.2) + " " + y + '" stroke="#2c3138" stroke-width="0.5"/>';
+      }
+      s += '<rect x="-46" y="-46" width="92" height="92" rx="11" fill="url(#gSteel)" stroke="#79828d" stroke-width="0.7"/>';
+      s += '<rect x="-38" y="-38" width="76" height="76" rx="7" fill="none" stroke="#8a929c" stroke-width="0.5"/>';
+      s += screw(-33, -33); s += screw(33, -33); s += screw(-33, 33); s += screw(33, 33);
+      s += screw(0, -35.5); s += screw(0, 35.5); s += screw(-35.5, 0); s += screw(35.5, 0);
+      s += '<rect x="-32" y="-32" width="64" height="64" rx="4" fill="#f7f5ef" stroke="#b6b1a1" stroke-width="0.5"/>';
+      s += '<rect x="-28.5" y="-28.5" width="57" height="57" rx="3" fill="none" stroke="#23262b" stroke-width="0.35" opacity="0.8"/>';
+      s += tickPath(60, 30.5, 1.3, 0.22, "#3a3d42", { every: 5, longLen: 2.2 });
+      s += clockNums(23.5, { size: 6, fill: "#1a1d22" });
+      s += crown(47.5, 0, 3.6, { fill: "url(#gSteel)", cabochon: "#1f3f8f" });
+      s += label(0, -13.5, "Cartier", { size: 4.6, fill: "#1a1d22", font: "Georgia,serif" });
+      s += handGroup("hh", handSword(18, 4.6, 4.4), "#1f3f8f");
+      s += handGroup("mh", handSword(27, 3.8, 5.2), "#1f3f8f");
+      s += '<g class="sh"><path d="M-0.45 5 L-0.45 -28 L0.45 -28 L0.45 5 Z" fill="#1f3f8f"/></g>';
+      s += centerCap(1.7, "#dfe6ee");
+      s += crystalSheen(34);
+      return s;
+    }
+  },
+
+  /* 44 — IWC Big Pilot's Watch 43: oversized white Arabic numerals,
+     huge onion crown, small seconds at 6. */
+  bigpilot: {
+    name: "IWC Big Pilot's Watch 43 IW329301",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="52" fill="url(#gSteel)" stroke="#828a94" stroke-width="0.6"/>';
+      /* onion crown */
+      s += '<rect x="46" y="-2.8" width="7.5" height="5.6" rx="1.2" fill="url(#gSteel)" stroke="#454c55" stroke-width="0.3"/>';
+      s += '<circle cx="57" cy="0" r="6" fill="url(#gSteel)" stroke="#454c55" stroke-width="0.4"/>';
+      s += '<circle r="44" fill="#101215" stroke="#2c3138" stroke-width="0.6"/>';
+      s += tickPath(60, 42.5, 2, 0.4, "#c7ccd3", { every: 5, longLen: 3.6 });
+      s += hourNums(30.5, { size: 15, fill: "#eef2f8", font: "Helvetica,Arial,sans-serif", weight: "700" });
+      /* small seconds at 6 */
+      s += '<circle cx="0" cy="25" r="8" fill="#16191d" stroke="#3a4048" stroke-width="0.5"/>';
+      s += '<g transform="translate(0,25)">' + tickPath(12, 6.8, 1.4, 0.3, "#aeb5bd", {}) + "</g>";
+      s += '<g class="sub" data-pivot="0 25"><path d="M-0.35 27.5 L-0.35 18.5 L0.35 18.5 L0.35 27.5 Z" fill="#e8ede9"/></g>';
+      s += '<circle cx="0" cy="25" r="0.75" fill="#e8ede9"/>';
+      s += label(0, -24, "IWC", { size: 5, fill: "#eef2f8", ls: 1, weight: "700", font: "Helvetica,Arial,sans-serif" });
+      s += label(0, -19, "SCHAFFHAUSEN", { size: 2, fill: "#c7ccd3", ls: 1.2 });
+      s += label(0, 14.5, "BIG PILOT\u2019S WATCH", { size: 2.2, fill: "#c7ccd3", ls: 0.8 });
+      s += label(0, 38, "43", { size: 2.4, fill: "#8a929c", ls: 0.6 });
+      s += handGroup("hh", handSword(17, 5, 4), "#eef2f8");
+      s += handGroup("mh", handSword(29, 4, 5), "#eef2f8");
+      s += '<g class="sh"><path d="M-0.5 6 L-0.5 -33 L0.5 -33 L0.5 6 Z" fill="#eef2f8"/></g>';
+      s += centerCap(1.9, "#dfe6ee");
+      s += crystalSheen(44);
+      return s;
+    }
+  },
+
+  /* 45 — Blancpain Fifty Fathoms Automatique: black dial, engraved steel
+     dive bezel, broad lume batons, no date. */
+  fiftyfathoms: {
+    name: "Blancpain Fifty Fathoms Automatique 5015 1130 71S",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="54" fill="url(#gSteel)" stroke="#79828d" stroke-width="0.7"/>';
+      s += '<circle r="54" fill="none" stroke="#5c636c" stroke-width="0.4"/>';
+      /* engraved 60-minute bezel scale */
+      s += tickPath(60, 52, 2.6, 0.45, "#dfe6f2", { every: 5, longLen: 4.6 });
+      for (var bn = 10; bn <= 50; bn += 10) {
+        s += rotatedLabel(String(bn), bn * 6, 47.8, { size: 3.4, fill: "#dfe6f2", weight: "600" });
+      }
+      s += '<path d="M-2.6 -52.8 L2.6 -52.8 L0 -47.6 Z" fill="#d9ecd2"/>';
+      s += '<circle r="43" fill="url(#gDialBlack)" stroke="#2c3138" stroke-width="0.5"/>';
+      /* lume plots */
+      s += '<path d="M-3.6 -40 L3.6 -40 L0 -32 Z" fill="#d9ecd2"/>';
+      s += batons({ count: 12, rOuter: 39.5, len: 8.5, w: 4.6, fill: "#d9ecd2", rx: 1.4, skip: [0] });
+      s += lumeDots({ count: 12, r: 26.5, rDot: 1.3, fill: "#bcd6c2", skip: [0, 90, 180, 270] });
+      s += label(0, -22, "BLANCPAIN", { size: 3.6, fill: "#eef2f8", ls: 0.6, weight: "600", font: "Helvetica,Arial,sans-serif" });
+      s += label(0, -17, "FIFTY FATHOMS", { size: 2.4, fill: "#c7ccd3", ls: 1.4 });
+      s += handGroup("hh", handSword(19, 5.4, 4.4), "#d9ecd2");
+      s += handGroup("mh", handSword(31, 4.4, 5.4), "#d9ecd2");
+      s += '<g class="sh"><path d="M-0.55 7 L-0.55 -34 L0.55 -34 L0.55 7 Z" fill="#d9ecd2"/></g>';
+      s += centerCap(1.8, "#dfe6ee");
+      s += crystalSheen(43);
+      return s;
+    }
+  },
+
+  /* 46 — Breguet Type XX Chronographe: black dial, triple counters,
+     smooth bezel, chrono pushers. */
+  typexx: {
+    name: "Breguet Type XX Chronographe 2067 2067ST/92/3WU",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="52" fill="url(#gSteel)" stroke="#828a94" stroke-width="0.6"/>';
+      s += crown(53, 0, 4);
+      s += pusher(47, -27, 8, 5.6);
+      s += pusher(47, 27, 8, 5.6);
+      s += '<circle r="45" fill="url(#gDialBlack)" stroke="#2c3138" stroke-width="0.5"/>';
+      s += tickPath(60, 43.5, 1.8, 0.35, "#c7ccd3", { every: 5, longLen: 3.2 });
+      s += batons({ count: 12, rOuter: 40.5, len: 5.5, w: 2.6, fill: "#eef2f8", rx: 0.6, skip: [90, 180, 270] });
+      /* 30-minute at 3 (static), small seconds at 6, 12-hour at 9 (static) */
+      s += subdial(23, 0, 9.5, { fill: "#16191d", stroke: "#4a515a", sw: 0.5 });
+      s += '<g transform="translate(23,0)">' + tickPath(6, 8.4, 1.5, 0.3, "#aeb5bd", {}) + "</g>";
+      s += '<g class="sub static" data-pivot="23 0"><path d="M22.7 2.4 L22.7 -7 L23.3 -7 L23.3 2.4 Z" fill="#e8ede9"/></g>';
+      s += '<circle cx="23" cy="0" r="0.75" fill="#e8ede9"/>';
+      s += subdial(0, 23, 9.5, { fill: "#16191d", stroke: "#4a515a", sw: 0.5 });
+      s += '<g transform="translate(0,23)">' + tickPath(12, 8.4, 1.5, 0.3, "#aeb5bd", {}) + "</g>";
+      s += '<g class="sub" data-pivot="0 23"><path d="M-0.35 25.5 L-0.35 15.5 L0.35 15.5 L0.35 25.5 Z" fill="#e8ede9"/></g>';
+      s += '<circle cx="0" cy="23" r="0.75" fill="#e8ede9"/>';
+      s += subdial(-23, 0, 9.5, { fill: "#16191d", stroke: "#4a515a", sw: 0.5 });
+      s += '<g transform="translate(-23,0)">' + tickPath(6, 8.4, 1.5, 0.3, "#aeb5bd", {}) + "</g>";
+      s += '<g class="sub static" data-pivot="-23 0"><path d="M-23.3 2.2 L-23.3 -6.8 L-22.7 -6.8 L-22.7 2.2 Z" fill="#e8ede9"/></g>';
+      s += '<circle cx="-23" cy="0" r="0.75" fill="#e8ede9"/>';
+      s += label(0, -26, "BREGUET", { size: 3.8, fill: "#eef2f8", ls: 0.8, weight: "600", font: "Helvetica,Arial,sans-serif" });
+      s += label(0, -21.5, "TYPE XX", { size: 2, fill: "#c7ccd3", ls: 1.6 });
+      s += handGroup("hh", handSword(18, 4.8, 4.2), "#eef2f8");
+      s += handGroup("mh", handSword(30, 4, 5), "#eef2f8");
+      s += '<path d="M-0.45 6 L-0.45 -38 L0.45 -38 L0.45 6 Z" fill="#e8ede9"/>';
+      s += centerCap(1.8, "#dfe6ee");
+      s += crystalSheen(45);
+      return s;
+    }
+  },
+
+  /* 47 — Panerai Radiomir Black Seal Logo: cushion case with wire lugs,
+     sandwich dial, 3-6-9 lume numerals, bare crown. */
+  radiomir: {
+    name: "Panerai Radiomir Black Seal Logo PAM00754",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      /* wire lugs */
+      s += '<rect x="-20" y="-64" width="40" height="3.4" rx="1.7" fill="url(#gSteel)" stroke="#5c636c" stroke-width="0.3"/>';
+      s += '<rect x="-20" y="60.6" width="40" height="3.4" rx="1.7" fill="url(#gSteel)" stroke="#5c636c" stroke-width="0.3"/>';
+      s += '<rect x="-47" y="-47" width="94" height="94" rx="19" fill="url(#gSteel)" stroke="#79828d" stroke-width="0.7"/>';
+      s += crown(48.5, 0, 3.4, { fill: "url(#gSteel)" });
+      s += '<circle r="40" fill="#0e1013" stroke="#31363d" stroke-width="0.5"/>';
+      /* sandwich-dial plots */
+      s += numerals([{ t: "3", a: 90 }, { t: "6", a: 180 }, { t: "9", a: 270 }], 29.5, { size: 11, fill: "#d9ecd2", font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += batons({ count: 12, rOuter: 36, len: 5.5, w: 3, fill: "#d9ecd2", rx: 0.8, skip: [90, 180, 270] });
+      s += label(0, 22, "Panerai", { size: 4.2, fill: "#dce4dc", ls: 0.4, font: "Georgia,serif" });
+      s += handGroup("hh", handBaton(17, 3.6, 3), "#e4ece5");
+      s += handGroup("mh", handBaton(27, 3, 3.6), "#e4ece5");
+      s += '<g class="sh"><path d="M-0.5 6 L-0.5 -30 L0.5 -30 L0.5 6 Z" fill="#e4ece5"/></g>';
+      s += centerCap(1.8, "#3a4048");
+      s += crystalSheen(40);
+      return s;
+    }
+  },
+
+  /* 48 — TAG Heuer Carrera Chronograph: black dial, bi-compax layout
+     (small seconds at 6, 30-minute counter at 3). */
+  carrera: {
+    name: "TAG Heuer Carrera Chronograph CBN2011.BA0642",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="52" fill="url(#gSteel)" stroke="#828a94" stroke-width="0.6"/>';
+      s += crown(53, 0, 4.2);
+      s += pusher(47, -27, 8, 5.6);
+      s += pusher(47, 27, 8, 5.6);
+      s += '<circle r="45" fill="url(#gDialBlack)" stroke="#2c3138" stroke-width="0.5"/>';
+      s += tickPath(60, 43.5, 1.8, 0.35, "#c7ccd3", { every: 5, longLen: 3.2 });
+      s += batons({ count: 12, rOuter: 40.5, len: 6, w: 3, fill: "#dfe6ee", rx: 0.7, skip: [90, 180] });
+      /* 30-minute counter at 3 (static) */
+      s += subdial(23, 0, 9.5, { fill: "#16191d", stroke: "#4a515a", sw: 0.5 });
+      s += '<g transform="translate(23,0)">' + tickPath(6, 8.4, 1.5, 0.3, "#aeb5bd", {}) + "</g>";
+      s += '<g class="sub static" data-pivot="23 0"><path d="M22.7 2.4 L22.7 -7 L23.3 -7 L23.3 2.4 Z" fill="#e8ede9"/></g>';
+      s += '<circle cx="23" cy="0" r="0.75" fill="#e8ede9"/>';
+      /* running small seconds at 6 */
+      s += subdial(0, 23, 9.5, { fill: "#16191d", stroke: "#4a515a", sw: 0.5 });
+      s += '<g transform="translate(0,23)">' + tickPath(12, 8.4, 1.5, 0.3, "#aeb5bd", {}) + "</g>";
+      s += '<g class="sub" data-pivot="0 23"><path d="M-0.35 25.5 L-0.35 15.5 L0.35 15.5 L0.35 25.5 Z" fill="#e8ede9"/></g>';
+      s += '<circle cx="0" cy="23" r="0.75" fill="#e8ede9"/>';
+      s += label(0, -25, "TAG HEUER", { size: 3.2, fill: "#eef2f8", ls: 0.5, weight: "700", font: "Helvetica,Arial,sans-serif" });
+      s += label(0, -20.5, "CARRERA", { size: 2, fill: "#c7ccd3", ls: 1.8 });
+      s += handGroup("hh", handBaton(18, 4.2, 4), "#dfe6ee");
+      s += handGroup("mh", handBaton(30, 3.6, 4.6), "#dfe6ee");
+      s += '<path d="M-0.45 6 L-0.45 -39 L0.45 -39 L0.45 6 Z" fill="#cdd4dc"/>';
+      s += centerCap(1.8, "#dfe6ee");
+      s += crystalSheen(45);
+      return s;
+    }
+  },
+
+  /* 49 — Omega Speedmaster "Silver Snoopy Award" 50th Anniversary:
+     step dial, tachymeter bezel, tri-compax. Snoopy art is on the
+     caseback, not the dial. */
+  snoopy: {
+    name: "Omega Speedmaster \"Silver Snoopy Award\" 50th Anniversary 310.32.42.50.02.001",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="53" fill="url(#gSteel)" stroke="#828a94" stroke-width="0.6"/>';
+      /* tachymeter bezel */
+      s += '<circle r="47" fill="#3a3d42" stroke="#565d68" stroke-width="0.5"/>';
+      s += tickPath(120, 46, 2.6, 0.26, "#9aa1ab", { every: 5, longLen: 4.4 });
+      s += '<circle r="45" fill="#c6c4bd"/>';
+      /* step dial */
+      s += '<circle r="37" fill="#d2d0c9" stroke="#a5a39c" stroke-width="0.4"/>';
+      s += batons({ count: 12, rOuter: 41, len: 5.5, w: 2.8, fill: "#33373d", rx: 0.7, skip: [90, 180, 270] });
+      /* tri-compax: 30-min at 3 (static), seconds at 6, 12-hour at 9 (static) */
+      s += subdial(23, 0, 9.5, { fill: "#bdbbb4", stroke: "#8f8d86", sw: 0.4 });
+      s += '<g transform="translate(23,0)">' + tickPath(6, 8.4, 1.4, 0.28, "#565d68", {}) + "</g>";
+      s += '<g class="sub static" data-pivot="23 0"><path d="M22.7 2.4 L22.7 -7 L23.3 -7 L23.3 2.4 Z" fill="#2b2e33"/></g>';
+      s += subdial(0, 23, 9.5, { fill: "#bdbbb4", stroke: "#8f8d86", sw: 0.4 });
+      s += '<g transform="translate(0,23)">' + tickPath(12, 8.4, 1.4, 0.28, "#565d68", {}) + "</g>";
+      s += '<g class="sub" data-pivot="0 23"><path d="M-0.35 25.5 L-0.35 15.5 L0.35 15.5 L0.35 25.5 Z" fill="#2b2e33"/></g>';
+      s += subdial(-23, 0, 9.5, { fill: "#bdbbb4", stroke: "#8f8d86", sw: 0.4 });
+      s += '<g transform="translate(-23,0)">' + tickPath(6, 8.4, 1.4, 0.28, "#565d68", {}) + "</g>";
+      s += '<g class="sub static" data-pivot="-23 0"><path d="M-23.3 2.2 L-23.3 -6.8 L-22.7 -6.8 L-22.7 2.2 Z" fill="#2b2e33"/></g>';
+      s += label(0, -27, "OMEGA", { size: 3.4, fill: "#2b2e33", ls: 0.6, weight: "700", font: "Helvetica,Arial,sans-serif" });
+      s += label(0, -22, "Speedmaster", { size: 3.4, fill: "#2b2e33", font: "Georgia,serif" });
+      s += handGroup("hh", handBaton(18, 4, 4), "#2b2e33");
+      s += handGroup("mh", handBaton(30, 3.4, 4.6), "#2b2e33");
+      s += '<path d="M-0.5 7 L-0.5 -39 L0.5 -39 L0.5 7 Z" fill="#2b2e33"/>';
+      s += centerCap(1.8, "#3a3f45");
+      s += crystalSheen(45);
+      return s;
+    }
+  },
+
+  /* 50 — Rolex Milgauss 116400GV "Z-Blue": black dial, blue Z-shaped
+     seconds hand, green sapphire crystal tint, no date. */
+  milgauss: {
+    name: "Rolex Milgauss 116400GV-0002 \"Z-Blue\"",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="52" fill="url(#gSteel)" stroke="#828a94" stroke-width="0.6"/>';
+      s += crown(52.5, 0, 4.2);
+      s += '<circle r="44" fill="url(#gDialBlack)"/>';
+      /* faint green sapphire tint */
+      s += '<circle r="44" fill="#3fae7a" opacity="0.05"/>';
+      s += '<circle r="44.4" fill="none" stroke="#3fae7a" stroke-width="2.2" opacity="0.2"/>';
+      /* triangle and round lume plots */
+      s += '<path d="M-3 -40 L3 -40 L0 -33 Z" fill="#d9ecd2"/>';
+      s += lumeDots({ count: 12, r: 36.5, rDot: 2.2, fill: "#d9ecd2", skip: [0] });
+      s += label(0, -25, "ROLEX", { size: 4.2, fill: "#eef2f8", ls: 1, weight: "700", font: "Helvetica,Arial,sans-serif" });
+      s += label(0, -20.4, "OYSTER PERPETUAL", { size: 2, fill: "#cdd4dc", ls: 0.8 });
+      s += label(0, -16, "MILGAUSS", { size: 2.6, fill: "#7fb2e8", ls: 1.4 });
+      /* blue Z-shaped seconds hand */
+      s += handGroup("hh", handSword(19, 4.4, 4.2), "#d9ecd2");
+      s += handGroup("mh", handSword(31, 3.6, 5), "#d9ecd2");
+      s += '<g class="sh">' +
+        '<path d="M-6 -27 L6 -27 L-5 -8 L6 -8" fill="none" stroke="#2f5fe0" stroke-width="1.5"/>' +
+        '<path d="M-0.7 10 L-0.7 -8 L0.7 -8 L0.7 10 Z" fill="#2f5fe0"/>' +
+        "</g>";
+      s += centerCap(1.8, "#dfe6ee");
+      s += crystalSheen(44);
+      return s;
+    }
+  },
+
+  /* 51 — Rolex Yacht-Master II 126680: Ring Command bezel, date at 3,
+     regatta countdown register at 6, extra-long central chrono hand. */
+  yachtmaster2: {
+    name: "Rolex Yacht-Master II 126680",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="54" fill="url(#gRose)" stroke="#9a6a52" stroke-width="0.6"/>';
+      /* Ring Command bezel */
+      s += tickPath(90, 53, 2.4, 0.4, "#8a5a46", { opacity: 0.55 });
+      s += '<circle r="49.5" fill="none" stroke="#8a5a46" stroke-width="0.8" opacity="0.7"/>';
+      s += '<circle r="47" fill="none" stroke="#8a5a46" stroke-width="0.8" opacity="0.7"/>';
+      s += crown(54.5, 0, 4.4);
+      s += '<circle r="44" fill="url(#gDialBlack)"/>';
+      s += '<path d="M-3.4 -40 L3.4 -40 L0 -32.6 Z" fill="#d9ecd2"/>';
+      s += batons({ count: 12, rOuter: 39.5, len: 7, w: 3.8, fill: "#d9ecd2", rx: 1, skip: [0, 90, 180] });
+      s += dateWindow(27, -3.4, 8.6, 6.8, { size: 4.8 });
+      /* regatta countdown register at 6 (static) */
+      s += subdial(0, 23, 10.5, { fill: "#16191d", stroke: "#4a515a", sw: 0.5 });
+      s += '<g transform="translate(0,23)">' + tickPath(10, 9.2, 1.6, 0.3, "#aeb5bd", {}) + "</g>";
+      s += '<path d="M-1.5 12.9 L1.5 12.9 L0 15.8 Z" fill="#d21f2c"/>';
+      s += '<g class="sub static" data-pivot="0 23"><path d="M-0.4 25.4 L-0.4 15.4 L0.4 15.4 L0.4 25.4 Z" fill="#e8ede9"/></g>';
+      s += '<circle cx="0" cy="23" r="0.75" fill="#e8ede9"/>';
+      s += label(0, -24, "ROLEX", { size: 3.8, fill: "#eef2f8", ls: 1, weight: "700", font: "Helvetica,Arial,sans-serif" });
+      s += label(0, -19.4, "YACHT-MASTER II", { size: 2, fill: "#cdd4dc", ls: 1.2 });
+      s += label(0, 37, "REGATTA TIMER", { size: 1.6, fill: "#aeb5bd", ls: 0.5 });
+      s += mercedesHour("hh");
+      s += handGroup("mh", handSword(31, 3.8, 5), "#d9ecd2");
+      /* extra-long central chrono hand (static) */
+      s += '<path d="M-0.7 6 L-0.7 -43 L0.7 -43 L0.7 6 Z" fill="#e8ede9"/>';
+      s += centerCap(1.9, "#dfe6ee");
+      s += crystalSheen(44);
+      return s;
+    }
+  },
+
+  /* 52 — Jorg Gray JGC6500 "Secret Service Edition": black dial with
+     sub-dials at 6, 9 and 12 plus a date window at 3. */
+  jorggray: {
+    name: "Jorg Gray JGC6500 Secret Service Edition",
+    cadence: "tick",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="52" fill="url(#gSteelDark)" stroke="#565d68" stroke-width="0.6"/>';
+      s += crown(53, 0, 4);
+      s += pusher(47, -27, 8, 5.6);
+      s += pusher(47, 27, 8, 5.6);
+      s += '<circle r="44" fill="url(#gDialBlack)" stroke="#2c3138" stroke-width="0.5"/>';
+      s += tickPath(60, 42.5, 1.7, 0.32, "#aeb5bd", { every: 5, longLen: 3 });
+      s += batons({ count: 12, rOuter: 39.5, len: 5.5, w: 3, fill: "#d9ecd2", rx: 0.8, skip: [0, 90, 180, 270] });
+      s += dateWindow(27.5, -3.2, 8, 6.4, { size: 4.4 });
+      /* sub-dial at 12 (static) */
+      s += subdial(0, -22, 8.5, { fill: "#16191d", stroke: "#4a515a", sw: 0.5 });
+      s += '<g transform="translate(0,-22)">' + tickPath(6, 7.4, 1.4, 0.28, "#aeb5bd", {}) + "</g>";
+      s += '<g class="sub static" data-pivot="0 -22"><path d="M-0.35 -19.8 L-0.35 -28.4 L0.35 -28.4 L0.35 -19.8 Z" fill="#e8ede9"/></g>';
+      /* sub-dial at 9 (static) */
+      s += subdial(-22, 0, 8.5, { fill: "#16191d", stroke: "#4a515a", sw: 0.5 });
+      s += '<g transform="translate(-22,0)">' + tickPath(6, 7.4, 1.4, 0.28, "#aeb5bd", {}) + "</g>";
+      s += '<g class="sub static" data-pivot="-22 0"><path d="M-22.3 2 L-22.3 -6.4 L-21.7 -6.4 L-21.7 2 Z" fill="#e8ede9"/></g>';
+      /* running small seconds at 6 */
+      s += subdial(0, 22, 8.5, { fill: "#16191d", stroke: "#4a515a", sw: 0.5 });
+      s += '<g transform="translate(0,22)">' + tickPath(12, 7.4, 1.4, 0.28, "#aeb5bd", {}) + "</g>";
+      s += '<g class="sub" data-pivot="0 22"><path d="M-0.35 24.2 L-0.35 15 L0.35 15 L0.35 24.2 Z" fill="#e8ede9"/></g>';
+      s += label(0, -33, "JORG GRAY", { size: 2.2, fill: "#c7ccd3", ls: 1, weight: "600" });
+      s += label(0, 35, "JGC6500", { size: 1.7, fill: "#8a929c", ls: 0.6 });
+      s += handGroup("hh", handSword(18, 4.6, 4.2), "#d9ecd2");
+      s += handGroup("mh", handSword(30, 3.8, 4.8), "#d9ecd2");
+      s += '<path d="M-0.45 6 L-0.45 -38 L0.45 -38 L0.45 6 Z" fill="#cdd4dc"/>';
+      s += centerCap(1.8, "#dfe6ee");
+      s += crystalSheen(44);
+      return s;
+    }
+  },
+
+  /* 53 — Rolex Cosmograph Daytona 116595RBOW: black dial with rainbow
+     baguette bezel and red COSMOGRAPH DAYTONA text. */
+  rainbow: {
+    name: "Rolex Cosmograph Daytona 116595RBOW-0001",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      var cols = ["#c8102e", "#d64545", "#e8632c", "#ef8433", "#f2a02e", "#f6c145", "#f4d03f", "#e9d55a", "#8fbf5f", "#6fae52", "#3f9e6e", "#2e8f7a", "#3f8efc", "#2f6fd8", "#5a5fc2", "#7a4bb2"];
+      function wedge(r0, r1, a0, a1, fill) {
+        var A = pp(r1, a0), B = pp(r1, a1), C = pp(r0, a1), D = pp(r0, a0);
+        return '<path d="M' + A + " A" + r1 + " " + r1 + " 0 0 1 " + B + " L" + C + " A" + r0 + " " + r0 + " 0 0 0 " + D + ' Z" fill="' + fill + '"/>';
+      }
+      s += '<circle r="54" fill="url(#gRose)" stroke="#9a6a52" stroke-width="0.6"/>';
+      /* rainbow baguette bezel */
+      for (var wi = 0; wi < 16; wi += 1) {
+        s += wedge(46.5, 53, wi * 22.5 + 0.9, (wi + 1) * 22.5 - 0.9, cols[wi]);
+      }
+      s += '<circle r="46.5" fill="none" stroke="#b98a68" stroke-width="0.8"/>';
+      s += crown(54.5, 0, 4.2);
+      s += pusher(48, -27, 8, 5.6);
+      s += pusher(48, 27, 8, 5.6);
+      s += '<circle r="44" fill="url(#gDialBlack)" stroke="#2c3138" stroke-width="0.5"/>';
+      s += '<path d="M-3.2 -40 L3.2 -40 L0 -33 Z" fill="#d9ecd2"/>';
+      s += batons({ count: 12, rOuter: 39.5, len: 6, w: 3, fill: "#d9ecd2", rx: 0.8, skip: [0, 90, 180, 270] });
+      /* tri-compax: 30-min at 3 (static), seconds at 6, 12-hour at 9 (static) */
+      s += subdial(23, 0, 9.5, { fill: "#16191d", stroke: "#4a515a", sw: 0.5 });
+      s += '<g transform="translate(23,0)">' + tickPath(6, 8.4, 1.5, 0.3, "#aeb5bd", {}) + "</g>";
+      s += '<g class="sub static" data-pivot="23 0"><path d="M22.7 2.4 L22.7 -7 L23.3 -7 L23.3 2.4 Z" fill="#e8ede9"/></g>';
+      s += subdial(0, 23, 9.5, { fill: "#16191d", stroke: "#4a515a", sw: 0.5 });
+      s += '<g transform="translate(0,23)">' + tickPath(12, 8.4, 1.5, 0.3, "#aeb5bd", {}) + "</g>";
+      s += '<g class="sub" data-pivot="0 23"><path d="M-0.35 25.5 L-0.35 15.5 L0.35 15.5 L0.35 25.5 Z" fill="#e8ede9"/></g>';
+      s += subdial(-23, 0, 9.5, { fill: "#16191d", stroke: "#4a515a", sw: 0.5 });
+      s += '<g transform="translate(-23,0)">' + tickPath(6, 8.4, 1.5, 0.3, "#aeb5bd", {}) + "</g>";
+      s += '<g class="sub static" data-pivot="-23 0"><path d="M-23.3 2.2 L-23.3 -6.8 L-22.7 -6.8 L-22.7 2.2 Z" fill="#e8ede9"/></g>';
+      s += label(0, -26, "ROLEX", { size: 3.6, fill: "#eef2f8", ls: 1, weight: "700", font: "Helvetica,Arial,sans-serif" });
+      s += label(0, -21.6, "OYSTER PERPETUAL", { size: 1.9, fill: "#cdd4dc", ls: 0.7 });
+      s += label(0, 15, "COSMOGRAPH DAYTONA", { size: 1.9, fill: "#e04545", ls: 0.4 });
+      s += handGroup("hh", handBaton(18, 4.4, 4), "#dfa87e");
+      s += handGroup("mh", handBaton(30, 3.8, 4.6), "#dfa87e");
+      s += '<path d="M-0.6 7 L-0.6 -40 L0.6 -40 L0.6 7 Z" fill="#e8ede9"/>';
+      s += centerCap(1.9, "#dfe6ee");
+      s += crystalSheen(44);
+      return s;
+    }
+  },
+
+  /* 54 — Norfolk Southern Railroad Pocket Watch (1994): rail-track dial
+     with five-minute Arabic numerals, sub-seconds at 6, spade hands. */
+  railroad: {
+    name: "Norfolk Southern Railroad Pocket Watch (1994)",
+    cadence: "tick",
+    vb: "-52 -58 104 122",
+    draw: function () {
+      var s = "";
+      /* bow and pendant at 12 */
+      s += '<circle cx="0" cy="-46" r="7.5" fill="none" stroke="#9aa1ab" stroke-width="3"/>';
+      s += '<rect x="-4" y="-42" width="8" height="7" rx="1.5" fill="url(#gSteel)" stroke="#5c636c" stroke-width="0.3"/>';
+      s += '<circle cx="0" cy="-36.5" r="4.2" fill="url(#gSteel)" stroke="#5c636c" stroke-width="0.4"/>';
+      /* case */
+      s += '<circle cx="0" cy="12" r="46" fill="url(#gSteel)" stroke="#79828d" stroke-width="0.7"/>';
+      s += '<circle cx="0" cy="12" r="41" fill="#e9e6dc" stroke="#b6b1a1" stroke-width="0.5"/>';
+      s += '<g transform="translate(0,12)">';
+      /* rail-track minute ring with five-minute numerals */
+      s += '<circle r="36" fill="none" stroke="#33373d" stroke-width="0.45"/>';
+      s += '<circle r="32.6" fill="none" stroke="#33373d" stroke-width="0.45"/>';
+      var mins = [];
+      for (var m = 5; m <= 60; m += 5) { mins.push({ t: (m < 10 ? "0" : "") + m, a: m * 6 }); }
+      s += numerals(mins, 34.3, { size: 3.6, fill: "#23262b", font: "Helvetica,Arial,sans-serif" });
+      /* sub-seconds at 6 */
+      s += '<circle cx="0" cy="20" r="7.6" fill="#f4f2ea" stroke="#c9c4b4" stroke-width="0.5"/>';
+      s += '<g transform="translate(0,20)">' + tickPath(12, 6.6, 1.3, 0.28, "#4a4d52", {}) + "</g>";
+      s += label(0, -16, "Norfolk Southern", { size: 3.2, fill: "#23262b", font: "Georgia,serif" });
+      s += handGroup("hh", handSpade(20, 4, 4), "#1a1d22");
+      s += handGroup("mh", handSpade(30, 3.2, 4.6), "#1a1d22");
+      s += centerCap(1.6, "#33373d");
+      s += "</g>";
+      s += '<g class="sub" data-pivot="0 32"><path d="M-0.35 34.4 L-0.35 25.6 L0.35 25.6 L0.35 34.4 Z" fill="#23262b"/></g>';
+      return s;
+    }
+  },
+
+  /* 55 — NOMOS Glashütte Metro date power reserve 1101: minimalist
+     silver-white dial, thin batons, small seconds at 9, date at 6. */
+  nomosmetro: {
+    name: "NOMOS Glashütte Metro date power reserve 1101",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="52" fill="url(#gSteel)" stroke="#828a94" stroke-width="0.6"/>';
+      s += crown(52.5, 0, 3.6);
+      s += '<circle r="47" fill="#eceae4" stroke="#c9c4b4" stroke-width="0.5"/>';
+      s += tickPath(60, 45.5, 1.3, 0.22, "#3a3d42", { every: 5, longLen: 2.4 });
+      s += batons({ count: 12, rOuter: 42.5, len: 4.6, w: 1.2, fill: "#23262b", rx: 0.3, skip: [270] });
+      /* power-reserve arc below 12 */
+      s += '<path d="M' + pp(36, -32) + " A36 36 0 0 1 " + pp(36, 32) + '" fill="none" stroke="#8a8578" stroke-width="0.7"/>';
+      /* small seconds at 9 */
+      s += '<circle cx="-23" cy="0" r="9" fill="#e4e2da" stroke="#b6b1a1" stroke-width="0.5"/>';
+      s += '<g transform="translate(-23,0)">' + tickPath(12, 7.8, 1.4, 0.28, "#4a4d52", {}) + "</g>";
+      s += '<g class="sub" data-pivot="-23 0"><path d="M-23.35 2.4 L-23.35 -6.6 L-22.65 -6.6 L-22.65 2.4 Z" fill="#23262b"/></g>';
+      s += '<circle cx="-23" cy="0" r="0.7" fill="#23262b"/>';
+      /* date aperture at 6 */
+      s += dateWindow(-4.2, 30, 8.4, 5.8, { size: 4, fill: "#f7f5ef" });
+      s += label(0, -14, "NOMOS", { size: 3.6, fill: "#23262b", ls: 0.8, weight: "600", font: "Helvetica,Arial,sans-serif" });
+      s += label(0, -9.6, "Glash\u00fctte", { size: 2.2, fill: "#4a4d52", ls: 0.6 });
+      s += handGroup("hh", handPencil(16, 1.8, 3), "#23262b");
+      s += handGroup("mh", handPencil(28, 1.5, 3.4), "#23262b");
+      s += centerCap(1.3, "#3a3d42");
+      s += crystalSheen(47);
+      return s;
+    }
+  },
+
+  /* 56 — Grand Central Terminal Information Booth Clock (1913): bronze
+     bezel, opalescent dial, roman numerals, hour and minute only. */
+  grandcentral: {
+    name: "Grand Central Terminal Information Booth Clock (1913)",
+    cadence: "tick",
+    vb: "-50 -60 100 138",
+    draw: function () {
+      var s = "";
+      /* pedestal */
+      s += '<rect x="-6" y="28" width="12" height="36" fill="#5c4526"/>';
+      s += '<rect x="-16" y="62" width="32" height="6" rx="1" fill="#5c4526"/>';
+      s += '<rect x="-23" y="68" width="46" height="5" rx="1.5" fill="#4a381e"/>';
+      /* bronze bezel and opalescent dial */
+      s += '<circle cx="0" cy="-12" r="43.5" fill="url(#gBrass)" stroke="#6e5230" stroke-width="0.7"/>';
+      s += '<circle cx="0" cy="-12" r="40" fill="#f4f1e6" stroke="#d8d2c0" stroke-width="0.5"/>';
+      s += '<g transform="translate(0,-12)">';
+      s += tickPath(60, 37.5, 1.8, 0.35, "#3a3d42", { every: 5, longLen: 3 });
+      s += clockNums(30.5, { size: 6.5, fill: "#1a1d22" });
+      s += handGroup("hh", handSpade(19, 4, 4), "#1a1d22");
+      s += handGroup("mh", handSpade(30, 3.2, 4.6), "#1a1d22");
+      s += centerCap(1.7, "#33373d");
+      s += "</g>";
+      return s;
+    }
+  },
+
+  /* 57 — Howard Miller Chateau 610-520: wood case with arched pediment,
+     cream roman dial, brass pendulum and weights. */
+  howardmiller: {
+    name: "Howard Miller Chateau 610-520 Grandfather Clock",
+    cadence: "tick",
+    vb: "-48 -110 96 212",
+    draw: function () {
+      var s = "";
+      /* arched pediment with finial */
+      s += '<circle cx="0" cy="-104" r="3" fill="url(#gBrass)"/>';
+      s += '<path d="M-34 -76 A34 26 0 0 1 34 -76 Z" fill="url(#gWood)"/>';
+      s += '<rect x="-42" y="-78" width="84" height="8" rx="1" fill="url(#gWoodDark)"/>';
+      /* case */
+      s += '<rect x="-38" y="-70" width="76" height="158" fill="url(#gWood)" stroke="#4a381e" stroke-width="0.6"/>';
+      /* dial */
+      s += '<circle cx="0" cy="-40" r="31" fill="url(#gDialCream)" stroke="#b9a25e" stroke-width="2.4"/>';
+      s += '<g transform="translate(0,-40)">';
+      s += tickPath(60, 26.5, 1.6, 0.3, "#4a4d52", { every: 5, longLen: 2.8 });
+      s += clockNums(21, { size: 6, fill: "#2b2e33" });
+      s += handGroup("hh", handSpade(16, 3.4, 3.4), "#6e5230");
+      s += handGroup("mh", handSpade(24, 2.8, 4), "#6e5230");
+      s += centerCap(1.4, "#8a6f3d");
+      s += label(0, 13, "Howard Miller", { size: 2.6, fill: "#4a4d52", font: "Georgia,serif" });
+      s += "</g>";
+      /* pendulum window */
+      s += '<rect x="-18" y="-2" width="36" height="66" rx="2" fill="#241a10"/>';
+      s += '<g class="pend" data-pivot="0 -2"><rect x="-0.8" y="-2" width="1.6" height="50" fill="#8a6f3d"/><circle cx="0" cy="50" r="9.5" fill="url(#gBrass)" stroke="#6e5230" stroke-width="0.5"/></g>';
+      /* weights */
+      s += '<path d="M-30 -2 L-30 26 M30 -2 L30 26" stroke="#3a2c1a" stroke-width="0.7"/>';
+      s += '<rect x="-33.5" y="26" width="7" height="18" rx="2" fill="url(#gBrass)"/>';
+      s += '<rect x="26.5" y="26" width="7" height="18" rx="2" fill="url(#gBrass)"/>';
+      /* plinth */
+      s += '<rect x="-44" y="88" width="88" height="10" rx="1" fill="url(#gWoodDark)"/>';
+      return s;
+    }
+  },
+
+  /* 58 — Ingersoll Mickey Mouse (1933): Mickey-head case, white enamel
+     dial, Mickey figure whose arms serve as the hour and minute hands,
+     with a rotating seconds disc between the legs. */
+  mickey: {
+    name: "Ingersoll Mickey Mouse (1933)",
+    cadence: "tick",
+    vb: "-54 -48 108 112",
+    draw: function () {
+      var s = "";
+      /* Mickey-head silhouette */
+      s += '<circle cx="-34" cy="-24" r="16" fill="#2b2e33" stroke="#454c55" stroke-width="0.6"/>';
+      s += '<circle cx="34" cy="-24" r="16" fill="#2b2e33" stroke="#454c55" stroke-width="0.6"/>';
+      s += '<circle cx="0" cy="10" r="42" fill="#2b2e33" stroke="#454c55" stroke-width="0.6"/>';
+      s += '<circle cx="0" cy="10" r="34" fill="url(#gDialWhite)" stroke="#c9c4b4" stroke-width="0.5"/>';
+      s += '<g transform="translate(0,10)">';
+      s += tickPath(60, 32.5, 1.4, 0.25, "#3a3d42", { every: 5, longLen: 2.4 });
+      /* Mickey figure */
+      s += '<circle cx="-6.5" cy="-19" r="3.4" fill="#1a1d22"/><circle cx="6.5" cy="-19" r="3.4" fill="#1a1d22"/>';
+      s += '<circle cx="0" cy="-12" r="7" fill="#1a1d22"/>';
+      s += '<rect x="-4.5" y="-6" width="9" height="12" rx="4" fill="#1a1d22"/>';
+      s += '<rect x="-5" y="0" width="10" height="5" rx="2" fill="#c0392b"/>';
+      s += '<rect x="-4.2" y="6" width="3" height="6" rx="1.4" fill="#1a1d22"/><rect x="1.2" y="6" width="3" height="6" rx="1.4" fill="#1a1d22"/>';
+      /* rotating seconds disc below the legs */
+      s += '<g class="sub" data-pivot="0 15.5"><circle cx="0" cy="15.5" r="3.4" fill="#f7f5ef" stroke="#8b8f96" stroke-width="0.4"/><path d="M-0.3 18.3 L-0.3 13.1 L0.3 13.1 L0.3 18.3 Z" fill="#c0392b"/></g>';
+      /* arms as hands, rotating from the shoulders */
+      s += '<g transform="translate(-4.5,-4)"><g class="hh"><path d="M0 0 C-3 5 -6 8 -8 12" fill="none" stroke="#1a1d22" stroke-width="2.6" stroke-linecap="round"/><circle cx="-8" cy="12" r="2.1" fill="#f7f5ef" stroke="#8b8f96" stroke-width="0.3"/></g></g>';
+      s += '<g transform="translate(4.5,-4)"><g class="mh"><path d="M0 0 C3 5 6 8 8 12" fill="none" stroke="#1a1d22" stroke-width="2.6" stroke-linecap="round"/><circle cx="8" cy="12" r="2.1" fill="#f7f5ef" stroke="#8b8f96" stroke-width="0.3"/></g></g>';
+      s += label(0, -26, "Mickey Mouse", { size: 4.2, fill: "#1a1d22", font: "Georgia,serif" });
+      s += label(0, 27, "Ingersoll", { size: 2.8, fill: "#4a4d52", font: "Georgia,serif" });
+      s += "</g>";
+      return s;
+    }
+  },
+
+  /* 59 — Hamilton Khaki Field King Auto: black dial with large white
+     Arabic numerals, arrow hands and a date window at 3. */
+  kingkhaki: {
+    name: "Hamilton Khaki Field King Auto H64455533",
+    cadence: "sweep",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="52" fill="url(#gSteel)" stroke="#828a94" stroke-width="0.6"/>';
+      s += crown(52.5, 0, 4);
+      s += '<circle r="44" fill="#14161a" stroke="#2c3138" stroke-width="0.5"/>';
+      s += tickPath(60, 42.5, 1.8, 0.35, "#c7ccd3", { every: 5, longLen: 3.2 });
+      /* Arabic numerals, 3 omitted for the date window */
+      var angs = [0, 30, 60, 120, 150, 180, 210, 240, 270, 300, 330];
+      var nums = ["12", "1", "2", "4", "5", "6", "7", "8", "9", "10", "11"];
+      var hrs = [];
+      for (var hi = 0; hi < angs.length; hi += 1) { hrs.push({ t: nums[hi], a: angs[hi] }); }
+      s += numerals(hrs, 32, { size: 10, fill: "#eef2f8", font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += dateWindow(27, -3.4, 8.6, 6.8, { size: 4.8 });
+      s += label(0, -20, "HAMILTON", { size: 3, fill: "#eef2f8", ls: 0.8, weight: "700", font: "Helvetica,Arial,sans-serif" });
+      s += label(0, -15.8, "KHAKI FIELD AUTO", { size: 1.8, fill: "#aeb5bd", ls: 1 });
+      s += handGroup("hh", handArrow(17, 3.6, 3.6, 6.4), "#e8ede9");
+      s += handGroup("mh", handArrow(29, 3, 4.4, 5.2), "#e8ede9");
+      s += '<g class="sh"><path d="M-0.5 7 L-0.5 -35 L0.5 -35 L0.5 7 Z" fill="#e8ede9"/></g>';
+      s += centerCap(1.7, "#dfe6ee");
+      s += crystalSheen(44);
+      return s;
+    }
+  },
+
+  /* 60 — CASIO MQ-24-7B2LL: black dial with slim white stick markers
+     and a fine seconds hand. */
+  casiomq24: {
+    name: "CASIO MQ-24-7B2LL",
+    cadence: "tick",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="52" fill="url(#gSteel)" stroke="#828a94" stroke-width="0.6"/>';
+      s += crown(52.5, 0, 3);
+      s += '<circle r="44" fill="#14161a" stroke="#2c3138" stroke-width="0.5"/>';
+      s += tickPath(60, 42.5, 1.6, 0.3, "#c7ccd3", { every: 5, longLen: 2.8 });
+      s += batons({ count: 12, rOuter: 38, len: 7.5, w: 1.6, fill: "#eef2f8", rx: 0.4, skip: [] });
+      s += label(0, -18, "CASIO", { size: 4.4, fill: "#eef2f8", ls: 1.2, weight: "700", font: "Helvetica,Arial,sans-serif" });
+      s += label(0, 22, "WATER RESIST", { size: 2, fill: "#aeb5bd", ls: 0.8 });
+      s += label(0, 26.5, "MQ-24", { size: 1.8, fill: "#7d848d", ls: 0.6 });
+      s += handGroup("hh", handPencil(18, 2.2, 3), "#e8ede9");
+      s += handGroup("mh", handPencil(31, 1.8, 3.4), "#e8ede9");
+      s += '<g class="sh"><path d="M-0.4 8 L-0.4 -37 L0.4 -37 L0.4 8 Z" fill="#e8ede9"/><circle cy="-30" r="1.2" fill="#14161a"/></g>';
+      s += centerCap(1.5, "#dfe6ee");
+      s += crystalSheen(44);
+      return s;
+    }
+  },
+
+  /* 61 — Fossil Big Tic JR-7845: gold-tone rectangular case, oversized
+     Arabic numerals, minimalist analog dial. */
+  bigtic: {
+    name: "Fossil Big Tic JR-7845",
+    cadence: "tick",
+    vb: "-48 -66 96 138",
+    draw: function () {
+      var s = "";
+      /* rectangular gold case with lugs */
+      s += '<rect x="-30" y="-62" width="60" height="8" rx="3" fill="url(#gGold)"/>';
+      s += '<rect x="-30" y="54" width="60" height="8" rx="3" fill="url(#gGold)"/>';
+      s += '<rect x="-38" y="-58" width="76" height="116" rx="11" fill="url(#gGold)" stroke="#8a6f3d" stroke-width="0.7"/>';
+      s += '<rect x="-31" y="-50" width="62" height="100" rx="6" fill="#f4f1e6" stroke="#d8d2c0" stroke-width="0.5"/>';
+      /* slim minute ticks at the cardinal points */
+      s += '<path d="M0 -46 L0 -41 M0 46 L0 41 M-27 0 L-22 0 M27 0 L22 0" stroke="#3a3d42" stroke-width="1"/>';
+      /* oversized Arabic numerals */
+      var big = [{ t: "12", a: 0, r: 38 }, { t: "3", a: 90, r: 22 }, { t: "6", a: 180, r: 38 }, { t: "9", a: 270, r: 22 }];
+      s += numerals(big, 0, { size: 13, fill: "#1a1d22", font: "Helvetica,Arial,sans-serif", weight: "700" });
+      s += handGroup("hh", handPencil(16, 2.4, 3.4), "#1a1d22");
+      s += handGroup("mh", handPencil(27, 2, 3.8), "#1a1d22");
+      s += centerCap(1.6, "#33373d");
+      return s;
+    }
+  },
+
+  /* 62 — Timex Easy Reader Day Date T20041 (INDIGLO): white dial with
+     large bold Arabic numerals, day and date windows, needle seconds. */
+  timexindiglo: {
+    name: "Timex Easy Reader Day Date T20041 (INDIGLO)",
+    cadence: "tick",
+    vb: "-66 -66 132 132",
+    draw: function () {
+      var s = "";
+      s += '<circle r="52" fill="url(#gSteel)" stroke="#828a94" stroke-width="0.6"/>';
+      s += crown(52.5, 0, 3.8);
+      s += '<circle r="44" fill="#f7f5ef" stroke="#d8d2c0" stroke-width="0.5"/>';
+      s += tickPath(60, 42.5, 1.4, 0.28, "#3a3d42", { every: 5, longLen: 2.6 });
+      s += hourNums(33, { size: 9.5, fill: "#1a1d22", font: "Helvetica,Arial,sans-serif", weight: "700" });
+      /* day at 3, date at 9 */
+      s += dayWindow(24.5, -3.3, 10.5, 6.6, { size: 3.6, fill: "#ffffff" });
+      s += dateWindow(-35, -3.3, 10.5, 6.6, { size: 4, fill: "#ffffff" });
+      s += label(0, -18, "TIMEX", { size: 4.2, fill: "#1a1d22", ls: 1, weight: "700", font: "Helvetica,Arial,sans-serif" });
+      s += label(0, 36.5, "INDIGLO", { size: 2, fill: "#4a4d52", ls: 0.8, weight: "600" });
+      s += handGroup("hh", handPencil(19, 2.4, 3.4), "#1a1d22");
+      s += handGroup("mh", handPencil(32, 2, 3.8), "#1a1d22");
+      s += '<g class="sh"><path d="M-0.45 9 L-0.45 -37 L0.45 -37 L0.45 9 Z" fill="#b3261e"/><circle cy="-2" r="2" fill="#b3261e"/></g>';
+      s += centerCap(1.4, "#33373d");
+      s += crystalSheen(44);
+      return s;
+    }
+  }
+};
+
+/* ============================== app logic =============================== */
+
+var FACE_KEYS = Object.keys(FACES);
+var UID = 0;
+var cards = [];
+
+var ICON_SHUFFLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 7l3-0M21 7l-3-3M21 17l-3 3"/></svg>';
+var ICON_REMOVE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+function pickUniqueFace(avoid) {
+  var pool = FACE_KEYS.filter(function (k) { return avoid.indexOf(k) === -1; });
+  var src = pool.length ? pool : FACE_KEYS;
+  return src[Math.floor(Math.random() * src.length)];
+}
+
+function currentFaces() {
+  return cards.map(function (c) { return c.faceKey; });
+}
+
+function renderCard(city, faceKey) {
+  var face = FACES[faceKey];
+  var uid = "u" + (++UID);
+  var markup = face.draw().split("__U__").join(uid);
+  var card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML =
+    '<div class="card-head"><div class="who">' +
+    "<h2>" + city.n + "</h2>" +
+    '<div class="zone">' + city.tz + "</div>" +
+    '</div><div class="card-actions">' +
+    '<button type="button" class="icon-btn act-shuffle" aria-label="Shuffle the face on the ' + city.n + ' clock" title="Shuffle this face">' + ICON_SHUFFLE + "</button>" +
+    '<button type="button" class="icon-btn act-remove" aria-label="Remove the ' + city.n + ' clock" title="Remove this clock">' + ICON_REMOVE + "</button>" +
+    "</div></div>" +
+    '<div class="facebox"><svg viewBox="' + face.vb + '" role="img" aria-label="' + city.n + " clock showing a " + face.name + '" preserveAspectRatio="xMidYMid meet">' + markup + "</svg></div>" +
+    '<p class="facename">' + face.name + "</p>";
+  var svg = card.querySelector(".facebox svg");
+  var entry = {
+    city: city, faceKey: faceKey, face: face, node: card,
+    hh: svg.querySelector(".hh"), mh: svg.querySelector(".mh"), sh: svg.querySelector(".sh"),
+    gmt: svg.querySelector(".gmt"), moon: svg.querySelector(".moon"),
+    dd: svg.querySelectorAll(".dd"), dow: svg.querySelectorAll(".dow"),
+    lcd: svg.querySelectorAll(".lcd"), spin: svg.querySelectorAll(".spin"),
+    pend: svg.querySelector(".pend"), sub: svg.querySelectorAll(".sub")
+  };
+  card.querySelector(".act-shuffle").addEventListener("click", function () {
+    var avoid = currentFaces();
+    var idx = cards.indexOf(entry);
+    if (idx !== -1) avoid.splice(idx, 1);
+    var next = pickUniqueFace(avoid);
+    swapFace(entry, next);
+  });
+  card.querySelector(".act-remove").addEventListener("click", function () {
+    removeCard(entry);
+  });
+  return entry;
+}
+
+function swapFace(entry, faceKey) {
+  var fresh = renderCard(entry.city, faceKey);
+  entry.node.replaceWith(fresh.node);
+  var i = cards.indexOf(entry);
+  if (i !== -1) cards[i] = fresh;
+}
+
+function removeCard(entry) {
+  entry.node.remove();
+  cards = cards.filter(function (c) { return c !== entry; });
+  if (!cards.length) showEmpty();
+}
+
+function showEmpty() {
+  var grid = document.getElementById("clocks");
+  if (!grid.querySelector(".empty")) {
+    var div = document.createElement("div");
+    div.className = "empty";
+    div.textContent = "No clocks yet — add a city above to start.";
+    grid.appendChild(div);
+  }
+}
+
+function addCity(city) {
+  var existing = cards.some(function (c) { return c.city.tz === city.tz; });
+  if (existing || cards.length >= MAX_CARDS) return false;
+  var empty = document.querySelector(".empty");
+  if (empty) empty.remove();
+  var avoid = currentFaces();
+  var entry = renderCard(city, pickUniqueFace(avoid));
+  cards.push(entry);
+  resort();
+  return true;
+}
+
+function resort() {
+  var grid = document.getElementById("clocks");
+  var ordered = cards.slice().sort(westToEast);
+  ordered.forEach(function (c) { grid.appendChild(c.node); });
+}
+
+function shuffleAll() {
+  var assigned = [];
+  cards.forEach(function (c) {
+    var next = pickUniqueFace(assigned);
+    assigned.push(next);
+    swapFace(c, next);
+  });
+}
+
+/* live update loop */
+function frame() {
+  var ms = Date.now();
+  for (var i = 0; i < cards.length; i++) {
+    var c = cards[i];
+    var z = zoned(c.city.tz, ms);
+    var cad = c.face.cadence;
+    if (c.hh) c.hh.setAttribute("transform", "rotate(" + hourAngle(z).toFixed(3) + ")");
+    if (c.mh) c.mh.setAttribute("transform", "rotate(" + minuteAngle(z).toFixed(3) + ")");
+    var sA = secondAngle(cad, z, ms);
+    if (c.sh) c.sh.setAttribute("transform", "rotate(" + sA.toFixed(3) + ")");
+    if (c.gmt) c.gmt.setAttribute("transform", "rotate(" + ((z.h + z.mi / 60) * 15).toFixed(3) + ")");
+    if (c.moon) {
+      var piv = (c.moon.getAttribute("data-pivot") || "0 0").split(" ");
+      c.moon.setAttribute("transform", "rotate(" + moonPhaseAngle(ms).toFixed(2) + " " + piv[0] + " " + piv[1] + ")");
+    }
+    for (var d = 0; d < c.dd.length; d++) {
+      var txt = String(z.da);
+      if (c.dd[d].textContent !== txt) c.dd[d].textContent = txt;
+    }
+    for (var w = 0; w < c.dow.length; w++) {
+      var wt = WEEKDAYS_SHORT[z.wd];
+      if (c.dow.length > 2) wt = WEEKDAYS[z.wd];
+      if (c.dow[w].textContent !== wt) c.dow[w].textContent = wt;
+    }
+    for (var l = 0; l < c.lcd.length; l++) {
+      var node = c.lcd[l];
+      var kind = node.getAttribute("data-lcd");
+      var val = "";
+      if (kind === "hms") {
+        var h12 = z.h % 12 === 0 ? 12 : z.h % 12;
+        val = pad(h12) + ":" + pad(z.mi) + ":" + pad(z.s);
+      } else if (kind === "hm") {
+        var h12b = z.h % 12 === 0 ? 12 : z.h % 12;
+        val = pad(h12b) + ":" + pad(z.mi);
+      } else if (kind === "ap") val = z.h < 12 ? "AM" : "PM";
+      else if (kind === "date") val = z.mo + "." + pad(z.da);
+      else if (kind === "dow") val = WEEKDAYS_SHORT[z.wd];
+      else if (kind === "sec") val = pad(z.s);
+      else if (kind === "dtens") val = z.da >= 10 ? String(Math.floor(z.da / 10)) : " ";
+      else if (kind === "dones") val = String(z.da % 10);
+      if (node.textContent !== val) node.textContent = val;
+    }
+    for (var sp = 0; sp < c.spin.length; sp++) {
+      var el = c.spin[sp];
+      var period = parseFloat(el.getAttribute("data-spin"));
+      var days = (ms - Date.UTC(2000, 0, 1)) / 86400000;
+      el.setAttribute("transform", "rotate(" + ((days / period) * 360 % 360).toFixed(3) + (el.getAttribute("data-pivot") ? " " + el.getAttribute("data-pivot") : "") + ")");
+    }
+    if (c.pend) {
+      var ang = 5.5 * Math.sin((ms % 2000) / 2000 * Math.PI * 2);
+      c.pend.setAttribute("transform", "rotate(" + ang.toFixed(2) + " " + (c.pend.getAttribute("data-pivot") || "0 0") + ")");
+    }
+    for (var sb = 0; sb < c.sub.length; sb++) {
+      var sh = c.sub[sb];
+      if (sh.classList.contains("static")) continue;
+      var pv = (sh.getAttribute("data-pivot") || "0 0").split(" ");
+      sh.setAttribute("transform", "rotate(" + sA.toFixed(3) + " " + pv[0] + " " + pv[1] + ")");
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+function pad(v) { return v < 10 ? "0" + v : String(v); }
+
+/* boot */
+function boot() {
+  var list = document.getElementById("city-options");
+  CITIES.forEach(function (c) {
+    var opt = document.createElement("option");
+    opt.value = c.n;
+    list.appendChild(opt);
+  });
+
+  document.getElementById("add-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var input = document.getElementById("city-input");
+    var q = input.value.trim().toLowerCase();
+    if (!q) return;
+    var match = CITIES.find(function (c) {
+      return c.n.toLowerCase() === q || c.tz.toLowerCase() === q;
+    }) || CITIES.find(function (c) { return c.n.toLowerCase().indexOf(q) === 0; }) ||
+      CITIES.find(function (c) { return c.n.toLowerCase().indexOf(q) !== -1; });
+    if (match && addCity(match)) {
+      input.value = "";
+    } else {
+      input.setAttribute("aria-invalid", "true");
+      setTimeout(function () { input.removeAttribute("aria-invalid"); }, 1200);
+    }
+  });
+
+  document.getElementById("shuffle-all").addEventListener("click", shuffleAll);
+
+  DEFAULT_CITIES.forEach(function (name) {
+    var city = CITIES.find(function (c) { return c.n === name; });
+    if (city) {
+      var entry = renderCard(city, pickUniqueFace(currentFaces()));
+      cards.push(entry);
+    }
+  });
+  resort();
+  requestAnimationFrame(frame);
+}
+
+boot();
+</script>
+</body>
+</html>
