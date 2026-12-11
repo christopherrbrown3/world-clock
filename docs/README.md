@@ -4,6 +4,8 @@ Use this index to find the right project guide.
 
 ## Project Guides
 
+- [GPT 6.3 Astra reference notes](gpt-6.3-astra-reference-notes.md) cover all 62 drawings, timekeeping, SVG export and visual limitations.
+
 - [Qwen 4 Reference Notes](qwen-4-reference-notes.md): implementation overview, reference coverage, approximations, and rendered screenshots.
 - [Inkling 2 Mini Reference Notes](inkling-2-mini-reference-notes.md): implementation overview, approximations, and rendered screenshots.
 - [Gemini 4 Neon Reference Notes](gemini-4-neon-reference-notes.md): reference coverage, horological details, intentional approximations, and validation for the from-scratch rendition.

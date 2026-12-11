@@ -8,6 +8,13 @@
   },
   "snapshots": [
     {
+      "id": "gpt-6.3-astra",
+      "label": "GPT 6.3 Astra",
+      "file": "versions/gpt-6.3-astra.html",
+      "snapshotDate": "2026-12-11",
+      "notes": "Independent OpenAI GPT 6.3 Astra rendition with 62 live SVG timepieces, city clocks, searchable collection, zoom, chronographs, countdown and individual working SVG downloads."
+    },
+    {
       "id": "qwen-4",
       "label": "Qwen 4",
       "file": "versions/qwen-4.html",
