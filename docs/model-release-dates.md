@@ -1,5 +1,7 @@
 # Model release dates
 
+OpenAI released GPT 6.3 Astra on **December 11, 2026**, as recorded in the [launch announcement](https://openai.com/index/introducing-gpt-6-3-astra/) and the dated [system card](https://deploymentsafety.openai.com/gpt-6-3-astra). The project captured the rendition on December 11, 2026.
+
 Qwen 4’s release date, **December 4, 2026**, was verified against the [Qwen/Qwen4-35B-A3B model page](https://huggingface.co/Qwen/Qwen4-35B-A3B) on Hugging Face, which is dated December 4, 2026. The rendition was captured on **December 7, 2026**, the snapshot date recorded separately in `versions.json`.
 
 Inkling 2 Mini’s directory date, **November 20, 2026**, was supplied by the maintainer; no public vendor release source was provided, so it is not an externally verified launch date. The rendition snapshot was captured on November 24, 2026, and that date is recorded separately in `versions.json`.

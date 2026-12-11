@@ -1,0 +1,4832 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>World Clock · OpenAI GPT 6.3 Astra</title>
+    <meta
+      name="description"
+      content="Explore 62 working watches and clocks in SVG. Build a personal board of city clocks and inspect each timepiece in detail."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23212320'/%3E%3Cpath d='M20 6v14l10 6' stroke='%23fffaf2' stroke-width='3' fill='none'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23ff5820'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1c1e1c;
+        --quiet: #686965;
+        --rule: #deded9;
+        --accent: #d33e0c;
+        --page: #fcfcfa;
+        --soft: #efefeb;
+        --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+        font:
+          15px/1.35 -apple-system,
+          BlinkMacSystemFont,
+          'Helvetica Neue',
+          Arial,
+          sans-serif;
+        color: var(--ink);
+        background: var(--page);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      html:has(dialog[open]) {
+        overflow: hidden;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button,
+      a,
+      input,
+      select {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      button {
+        border: 0;
+        background: none;
+        padding: 0;
+        display: inline-flex;
+        gap: 9px;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 550;
+        min-height: 44px;
+        min-width: 44px;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.49;
+      }
+      :focus-visible {
+        outline: 3px solid #e75625;
+        outline-offset: 3px;
+      }
+      svg {
+        display: block;
+      }
+      .icon {
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.75;
+        flex-shrink: 0;
+      }
+      .inner {
+        width: min(1420px, 91%);
+        margin: auto;
+      }
+      header {
+        border-bottom: 1px solid var(--rule);
+      }
+      header .inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        height: 84px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 24px;
+        letter-spacing: -1.15px;
+        font-weight: 650;
+        white-space: nowrap;
+      }
+      .brand svg {
+        width: 36px;
+        height: 36px;
+      }
+      nav {
+        height: 100%;
+        display: flex;
+        gap: 32px;
+      }
+      nav button {
+        position: relative;
+        font-size: 15px;
+        color: var(--quiet);
+        font-weight: 500;
+        gap: 9px;
+        letter-spacing: -0.25px;
+      }
+      nav button[aria-pressed='true'],
+      nav button:hover {
+        color: var(--ink);
+      }
+      nav button[aria-pressed='true']::after {
+        content: '';
+        position: absolute;
+        height: 2.5px;
+        background: #f14e1b;
+        bottom: -1px;
+        inset-inline: 0;
+      }
+      nav button[aria-pressed='true'] {
+        font-weight: 620;
+      }
+      .total {
+        font-size: 11px;
+        padding: 2px 6px;
+        background: var(--soft);
+        color: #575a56;
+        border-radius: 6px;
+      }
+      .local {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+        color: var(--quiet);
+        font-size: 13px;
+      }
+      .local::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #e8511a;
+      }
+      .local time {
+        font: 500 15px var(--mono);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.4px;
+        color: var(--ink);
+      }
+      .toolbar,
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .toolbar {
+        padding: 35px 0 24px;
+      }
+      h1,
+      h2 {
+        font-weight: 550;
+        letter-spacing: -0.048em;
+        line-height: 1.14;
+      }
+      h1 {
+        font-size: clamp(32px, 2.8vw, 43px);
+      }
+      h2 {
+        font-size: 28px;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .btn,
+      select,
+      .search {
+        background: var(--page);
+        border: 1px solid #d5d6d2;
+        border-radius: 11px;
+        min-height: 44px;
+        font-size: 14px;
+        letter-spacing: -0.14px;
+      }
+      .btn,
+      select {
+        padding: 0 17px;
+        font-weight: 550;
+      }
+      .btn:hover,
+      select:hover {
+        background: #f2f2ee;
+        border-color: #b8b9b5;
+      }
+      .btn.primary {
+        background: var(--accent);
+        border-color: transparent;
+        color: white;
+      }
+      .btn.primary:hover {
+        background: #b83106;
+      }
+      .btn.dark {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+      }
+      .btn.dark:hover {
+        background: #393b37;
+      }
+      #format {
+        font: 500 13px var(--mono);
+        margin-right: 3px;
+        border: 1px solid var(--rule);
+        border-radius: 11px;
+        color: var(--ink);
+        min-width: 62px;
+      }
+      #format:hover {
+        background: var(--soft);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .tile,
+      .studio {
+        background: radial-gradient(ellipse at 48% 38%, #f8f8f6 0%, #f0f0ed 57%, #eaeae6 100%);
+      }
+      .tile {
+        border-radius: 19px;
+        padding: 23px 24px 20px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        box-shadow: inset 0 0 0 1px #23241609;
+      }
+      .cityhead {
+        align-items: start;
+        gap: 5px;
+      }
+      .city {
+        font-size: clamp(20px, 1.72vw, 27px);
+        font-weight: 550;
+        letter-spacing: -0.045em;
+        line-height: 1.18;
+        overflow-wrap: anywhere;
+      }
+      .city .icon {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        margin-left: 8px;
+        vertical-align: 0.03em;
+        stroke-width: 1.9;
+      }
+      .icon-sun {
+        color: #dd590e;
+      }
+      .icon-night {
+        color: #515e78;
+      }
+      .clocktime {
+        font-size: clamp(24px, 2vw, 32px);
+        line-height: 1.02;
+        letter-spacing: -0.06em;
+        font-weight: 500;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .clocktime small {
+        font-size: 0.61em;
+        letter-spacing: -0.035em;
+        color: var(--quiet);
+        margin-left: 3px;
+      }
+      .clocktime .ampm {
+        font-size: 0.46em;
+        font-weight: 550;
+        text-transform: uppercase;
+        letter-spacing: 0;
+      }
+      .subrow {
+        margin-top: 6px;
+        font-size: 13px;
+        color: var(--quiet);
+        font-variant-numeric: tabular-nums;
+      }
+      .offset {
+        font-size: 12px;
+        letter-spacing: 0.01em;
+      }
+      .art {
+        width: 100%;
+        position: relative;
+        height: clamp(280px, 24vw, 376px);
+        margin: 14px 0;
+        min-width: 0;
+        border-radius: 8px;
+      }
+      .art svg[data-face],
+      .studio svg[data-face] {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        filter: drop-shadow(1px 3px 2px #241d161f) drop-shadow(2px 10px 9px #21191130);
+      }
+      .art svg[data-face] {
+        transition: transform 0.35s cubic-bezier(0.15, 0.6, 0.35, 1);
+      }
+      .model {
+        font-size: 17px;
+        letter-spacing: -0.029em;
+        line-height: 1.28;
+        font-weight: 550;
+        overflow-wrap: anywhere;
+      }
+      .maker {
+        font-size: 10.5px;
+        letter-spacing: 0.115em;
+        text-transform: uppercase;
+        color: #666861;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .foot {
+        margin-top: auto;
+        min-height: 46px;
+      }
+      .foot .actions {
+        gap: 0;
+        margin-right: -10px;
+      }
+      .square {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .square:hover,
+      .square[aria-pressed='true'] {
+        background: #191e1910;
+      }
+      .foot .square {
+        color: #53554f;
+      }
+      .foot .square .icon {
+        width: 18px;
+      }
+      .expand {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background: #fffc;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      @media (hover: hover) {
+        .art:hover svg[data-face] {
+          transform: scale(1.037);
+        }
+        .art:hover .expand {
+          opacity: 1;
+        }
+      }
+      .art:focus-visible .expand {
+        opacity: 1;
+      }
+      .library {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .library .tile {
+        padding: 18px;
+      }
+      .library .art {
+        height: clamp(210px, 19vw, 300px);
+        margin: 0 0 17px;
+      }
+      .library .maker,
+      .library .model {
+        text-align: center;
+      }
+      .library .model {
+        font-size: 16px;
+      }
+      .library .foot {
+        display: block;
+      }
+      .search {
+        display: flex;
+        align-items: center;
+        padding: 0 12px;
+        gap: 10px;
+        color: var(--quiet);
+      }
+      .search:focus-within {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      .search input {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+        border: 0;
+        outline: none;
+        font-size: 15px;
+        background: none;
+        color: var(--ink);
+        height: 42px;
+      }
+      #filters .search {
+        width: clamp(200px, 24vw, 350px);
+      }
+      .empty {
+        padding: 72px 18px;
+        text-align: center;
+        border: 1px dashed #c4c5bf;
+        border-radius: 18px;
+        grid-column: 1/-1;
+        color: var(--quiet);
+      }
+      .empty .btn {
+        margin: 20px auto 0;
+      }
+      #note {
+        font-size: 14px;
+        color: var(--quiet);
+        margin: -6px 0 23px;
+      }
+      #note button {
+        min-height: 44px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        margin-left: 12px;
+      }
+      footer {
+        border-top: 1px solid var(--rule);
+        margin: 39px 0 0;
+        padding: 20px 0 30px;
+        color: var(--quiet);
+        font-size: 13px;
+      }
+      footer a {
+        color: inherit;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        text-decoration: none;
+      }
+      footer a:hover {
+        color: var(--ink);
+      }
+      footer .icon {
+        width: 15px;
+      }
+      dialog {
+        padding: 0;
+        width: min(460px, calc(100% - 30px));
+        border: 0;
+        background: var(--page);
+        color: var(--ink);
+        border-radius: 21px;
+        max-height: 92dvh;
+        box-shadow: 0 24px 100px #15151338;
+        overscroll-behavior: contain;
+      }
+      dialog::backdrop {
+        background: #15171666;
+        backdrop-filter: blur(6px);
+      }
+      .modalBody {
+        padding: 21px 26px 26px;
+      }
+      .modalBody .row {
+        margin: 0 -8px 20px 0;
+      }
+      #places {
+        display: flex;
+        flex-direction: column;
+        height: min(43vh, 395px);
+        overflow: auto;
+        margin-top: 14px;
+      }
+      #places button,
+      .choice {
+        flex-shrink: 0;
+        text-align: left;
+        justify-content: space-between;
+        min-height: 58px;
+        border-bottom: 1px solid var(--rule);
+        font-size: 16px;
+        width: 100%;
+        gap: 12px;
+        padding: 5px 6px;
+      }
+      #places button:hover,
+      .choice:hover {
+        background: var(--soft);
+      }
+      #places button:focus-visible,
+      .choice:focus-visible {
+        outline-offset: -3px;
+      }
+      #places .offset {
+        color: var(--quiet);
+        margin-left: auto;
+      }
+      .choice {
+        justify-content: start;
+        font-size: 15px;
+      }
+      .choice.danger {
+        color: #b33612;
+      }
+      #viewer {
+        width: min(1120px, 94vw);
+        max-width: 96vw;
+      }
+      .focusView {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 375px;
+      }
+      .studio {
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        position: relative;
+        min-width: 0;
+        min-height: 490px;
+      }
+      .picture {
+        height: clamp(440px, 75vh, 772px);
+        width: 100%;
+        padding: 23px;
+        cursor: zoom-in;
+        touch-action: pan-y;
+      }
+      .picture.zoom {
+        touch-action: none;
+        cursor: grab;
+      }
+      .picture.zoom:active {
+        cursor: grabbing;
+      }
+      .zoomcontrols {
+        position: absolute;
+        left: 16px;
+        bottom: 16px;
+        background: #fff;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+      }
+      .zoomcontrols .square {
+        border-radius: 12px;
+      }
+      #zoomValue {
+        font: 13px var(--mono);
+      }
+      #viewer .side {
+        padding: 18px 26px 27px;
+        display: flex;
+        flex-direction: column;
+        gap: 19px;
+        min-width: 0;
+      }
+      #viewer .side > .row {
+        margin: 0 -9px;
+      }
+      #viewer .actions {
+        gap: 5px;
+      }
+      #viewer .side h2 {
+        margin-top: 9px;
+        font-size: 32px;
+      }
+      #viewer .maker {
+        color: var(--accent);
+        font-size: 12px;
+      }
+      #viewer .subrow {
+        line-height: 1.5;
+      }
+      #viewer select {
+        max-width: 100%;
+        width: 100%;
+        text-overflow: ellipsis;
+      }
+      .reading {
+        padding: 16px 0;
+        border-top: 1px solid var(--rule);
+      }
+      .reading .clocktime {
+        margin: 16px 0 9px;
+        font-size: 34px;
+      }
+      #instrument {
+        margin-bottom: 8px;
+      }
+      #instrument .row {
+        margin-bottom: 10px;
+      }
+      #instrument .btn {
+        flex: 1;
+      }
+      #instrument select {
+        width: auto;
+      }
+      #instrument time {
+        font: 500 17px var(--mono);
+      }
+      #assign {
+        margin-top: auto;
+      }
+      #assign:disabled {
+        background: var(--soft);
+        color: #565954;
+        opacity: 1;
+      }
+      #save {
+        min-height: 44px;
+        color: var(--quiet);
+        margin-top: -12px;
+      }
+      #save:hover {
+        color: var(--ink);
+      }
+      #toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: white;
+        background: #202220;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px #0002;
+        padding: 14px 20px;
+        max-width: 95%;
+        width: max-content;
+        z-index: 2;
+        font-size: 14px;
+      }
+      #toast:empty {
+        display: none;
+      }
+      @media (max-width: 1110px) {
+        .inner {
+          width: 94%;
+        }
+        .grid {
+          gap: 14px;
+        }
+        .tile {
+          padding: 18px;
+        }
+        .library {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .city .icon {
+          width: 16px;
+          height: 16px;
+          margin-left: 5px;
+        }
+        .local {
+          font-size: 12px;
+        }
+        .focusView {
+          grid-template-columns: minmax(0, 1fr) 335px;
+        }
+        .art {
+          height: 26vw;
+        }
+      }
+      @media (max-width: 930px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .art {
+          height: 38vw;
+        }
+        .library .art {
+          height: 31vw;
+        }
+        .local span {
+          display: none;
+        }
+        .brand {
+          font-size: 21px;
+        }
+        nav {
+          gap: 20px;
+        }
+        .toolbar {
+          padding: 27px 0 21px;
+        }
+      }
+      @media (max-width: 760px) {
+        header .inner {
+          height: auto;
+          grid-template-columns: 1fr auto;
+          grid-template-rows: 67px 49px;
+        }
+        nav {
+          grid-row: 2;
+          grid-column: 1/-1;
+          justify-content: center;
+          gap: 34px;
+        }
+        .local time {
+          font-size: 13px;
+        }
+        .brand svg {
+          width: 31px;
+          height: 31px;
+        }
+        .brand {
+          gap: 8px;
+        }
+        .toolbar {
+          flex-wrap: wrap;
+          gap: 18px;
+        }
+        h1 {
+          font-size: 29px;
+        }
+        #format {
+          margin: 0;
+          width: 44px;
+          min-width: 44px;
+        }
+        .actions {
+          gap: 6px;
+        }
+        .btn,
+        select {
+          padding: 0 12px;
+          font-size: 13px;
+        }
+        #filters {
+          width: 100%;
+        }
+        #filters .search {
+          flex: 1;
+          width: 0;
+        }
+        #filters select {
+          max-width: 45%;
+        }
+        .search input {
+          font-size: 16px;
+        }
+        .tile {
+          padding: 15px;
+        }
+        .art {
+          height: 41vw;
+        }
+        .model {
+          font-size: 16px;
+        }
+        .focusView {
+          display: block;
+        }
+        .studio {
+          min-height: 0;
+        }
+        .picture {
+          height: clamp(270px, 42svh, 450px);
+          padding: 13px;
+        }
+        #viewer .side {
+          padding: 10px 20px 20px;
+          gap: 12px;
+        }
+        #viewer .side h2 {
+          font-size: 25px;
+          margin: 3px 0;
+        }
+        .reading {
+          padding: 12px 0 2px;
+        }
+        #viewer .side > .row {
+          margin-top: 0;
+        }
+        .zoomcontrols {
+          left: 9px;
+          bottom: 9px;
+        }
+        .reading .clocktime {
+          font-size: 26px;
+        }
+        #closeView {
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          background: #fff;
+          z-index: 2;
+        }
+        footer {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 635px) {
+        .inner {
+          width: calc(100% - 32px);
+          max-width: 490px;
+        }
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 16px;
+        }
+        .toolbar {
+          padding: 23px 0 17px;
+          gap: 12px;
+        }
+        .toolbar h1 {
+          font-size: 26px;
+        }
+        #boardActions {
+          width: 100%;
+          justify-content: end;
+          gap: 9px;
+        }
+        #boardActions #format {
+          margin-right: auto;
+          width: 55px;
+        }
+        #boardActions .btn {
+          padding: 0 14px;
+          flex: 1;
+          white-space: nowrap;
+        }
+        .tile {
+          padding: 19px 20px 16px;
+        }
+        .city {
+          font-size: 23px;
+        }
+        .clocktime {
+          font-size: 27px;
+        }
+        .art {
+          height: clamp(275px, 77vw, 358px);
+          margin: 9px 0;
+        }
+        .library {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+        .library .tile {
+          padding: 13px 8px;
+          border-radius: 13px;
+        }
+        .library .art {
+          height: 42vw;
+          max-height: 233px;
+          margin: 0 0 8px;
+        }
+        .library .maker {
+          font-size: 9px;
+        }
+        .library .model {
+          font-size: 14px;
+        }
+        .library .foot {
+          margin: 0;
+        }
+        .expand {
+          display: none;
+        }
+        .modalBody {
+          padding: 18px 18px 22px;
+        }
+        .local {
+          gap: 6px;
+        }
+        .brand {
+          font-size: 20px;
+        }
+        footer.row {
+          flex-direction: column;
+          gap: 0;
+        }
+        footer {
+          margin: 22px 0 0;
+        }
+      }
+      @media (max-width: 375px) {
+        .city {
+          font-size: 19px;
+        }
+        .city .icon {
+          display: none;
+        }
+        .clocktime {
+          font-size: 23px;
+        }
+        .tile {
+          padding-inline: 14px;
+        }
+        #boardActions {
+          gap: 4px;
+        }
+        #boardActions .btn {
+          padding: 0 8px;
+          font-size: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="inner">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="20" cy="20" r="18" />
+            <ellipse cx="20" cy="20" rx="9" ry="18" />
+            <path d="M2 20H38M5 10Q20 16 35 10M5 30Q20 24 35 30" stroke-width="1.55" />
+            <path d="M20 20L31 6" stroke="#e44712" stroke-width="3.2" />
+            <circle cx="20" cy="20" r="3.2" fill="#e44712" stroke="none" /></svg
+          >World Clock
+        </div>
+        <nav aria-label="Views">
+          <button id="citiesTab" aria-pressed="true" data-icon="clock">Clocks</button>
+          <button id="libraryTab" aria-pressed="false" data-icon="grid">
+            Collection <span class="total">62</span>
+          </button>
+        </nav>
+        <div class="local"><span>Local time</span><time id="local"></time></div>
+      </div>
+    </header>
+    <main class="inner">
+      <div class="toolbar">
+        <h1 id="title">City clocks</h1>
+        <div class="actions" id="boardActions">
+          <button id="format" title="Switch time format" aria-label="Switch to 12-hour time">24 h</button>
+          <button id="shuffle" class="btn" data-icon="shuffle">Shuffle all</button>
+          <button id="add" class="btn primary" data-icon="add">Add city</button>
+        </div>
+        <div class="actions" id="filters" hidden>
+          <label class="search" data-icon="search"
+            ><input type="search" id="query" placeholder="Search watches" aria-label="Search the collection"
+          /></label>
+          <select id="type" aria-label="Type of timepiece">
+            <option>All timepieces</option>
+            <option>Wristwatches</option>
+            <option>Clocks</option>
+            <option>Chronographs</option>
+            <option>Digital</option>
+          </select>
+        </div>
+      </div>
+      <div id="note" hidden></div>
+      <section id="grid" class="grid" aria-labelledby="title"></section>
+      <footer class="row">
+        <span>OpenAI GPT 6.3 Astra &nbsp;·&nbsp; 62 timepieces</span
+        ><a href="../index.html" data-icon="arrow">All renditions</a>
+      </footer>
+    </main>
+    <dialog id="picker" aria-labelledby="pickerTitle">
+      <div class="modalBody">
+        <div class="row">
+          <h2 id="pickerTitle">Add city</h2>
+          <button class="square" aria-label="Close" data-close data-icon="close"></button>
+        </div>
+        <label class="search" data-icon="search"
+          ><input
+            autofocus
+            type="search"
+            id="cityQuery"
+            aria-label="Find a city or time zone"
+            placeholder="Search cities or time zones"
+        /></label>
+        <div id="places"></div>
+      </div>
+    </dialog>
+    <dialog id="options" aria-labelledby="cityTitle">
+      <div class="modalBody">
+        <div class="row">
+          <h2 id="cityTitle"></h2>
+          <button class="square" data-icon="close" data-close aria-label="Close"></button>
+        </div>
+        <button class="choice" id="choose" data-icon="grid">Choose a timepiece</button>
+        <button class="choice" id="view" data-icon="expand">Inspect timepiece</button>
+        <button class="choice danger" id="remove" data-icon="remove">Remove city</button>
+      </div>
+    </dialog>
+    <dialog id="viewer" aria-labelledby="watchName">
+      <div class="focusView">
+        <div class="studio">
+          <div class="picture" id="picture"></div>
+          <div class="zoomcontrols">
+            <button id="minus" class="square" aria-label="Zoom out" data-icon="minus"></button>
+            <button id="zoomValue" aria-label="Reset zoom">1×</button>
+            <button id="plus" class="square" aria-label="Zoom in" data-icon="add"></button>
+          </div>
+        </div>
+        <div class="side">
+          <div class="row">
+            <div class="actions">
+              <button id="prev" class="square" data-icon="prev" aria-label="Previous timepiece"></button
+              ><button id="next" class="square" data-icon="next" aria-label="Next timepiece"></button>
+            </div>
+            <button class="square" id="closeView" data-close aria-label="Close" data-icon="close" autofocus></button>
+          </div>
+          <div>
+            <p class="maker" id="maker"></p>
+            <h2 id="watchName"></h2>
+            <div class="subrow" id="ref"></div>
+          </div>
+          <div class="reading">
+            <select id="zone" aria-label="Display time in city"></select>
+            <div class="clocktime" id="zoneTime"></div>
+            <p class="subrow" id="date"></p>
+          </div>
+          <div id="instrument" hidden>
+            <div class="row"><span id="timerName"></span><time id="elapsed"></time></div>
+            <div class="actions">
+              <select id="duration" aria-label="Countdown duration"></select
+              ><button id="run" class="btn dark">Start</button><button id="reset" class="btn">Reset</button>
+            </div>
+          </div>
+          <button id="light" class="btn" data-icon="sun" aria-pressed="false">Backlight</button>
+          <button class="btn primary" id="assign"></button>
+          <button id="save" data-icon="save">Save SVG</button>
+        </div>
+      </div>
+    </dialog>
+    <div role="status" id="toast"></div>
+    <script>
+      'use strict';
+      // Drawing coordinates are measured from the arbor. Positive angles run clockwise from twelve.
+      const ink = '#17191c',
+        milk = '#fffef6',
+        lume = '#ecf5e8',
+        ivory = '#faebc8',
+        cobalt = '#103e81',
+        red = '#db3428';
+      const serif = 'Times New Roman,serif',
+        sans = 'Helvetica Neue,Arial,sans-serif',
+        cond = 'Arial Narrow,Arial,sans-serif';
+      const steel = '@steel',
+        gold = '@gold',
+        rose = '@rose',
+        jet = '@jet',
+        bright = '@bright',
+        paper = '@paper',
+        navy = '@navy';
+      const repeat = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+      const num = (v) => Math.round(v * 100) / 100;
+      const point = (a, r) => [num(r * Math.sin((a * Math.PI) / 180)), num(-r * Math.cos((a * Math.PI) / 180))];
+      const paint = (s) => (s?.[0] === '@' ? `url(#${s.slice(1)})` : s);
+      const style = (f, s, w) => `fill="${paint(f)}"` + (s ? ` stroke="${paint(s)}" stroke-width="${w ?? 1}"` : '');
+      const c = (x, y, r, f, s, w) => `<circle cx="${x}" cy="${y}" r="${r}" ${style(f, s, w)}/>`;
+      const disc = (r, ...a) => c(0, 0, r, ...a);
+      const rect = (x, y, w, h, f, rx = 0, s, sw) =>
+        `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" ${style(f, s, sw)}/>`;
+      const box = (x, y, w, h, ...a) => rect(x - w / 2, y - h / 2, w, h, ...a);
+      const path = (d, f = 'none', s, w) => `<path d="${d}" ${style(f, s, w)}/>`;
+      const line = (x, y, u, v, s, w) => path(`M${x} ${y}L${u} ${v}`, 'none', s, w);
+      const group = (body, attrs = '') => `<g ${attrs}>${body}</g>`;
+      const trans = (t, b) => group(b, `transform="${t}"`);
+      const at = (x, y, b, scale = 1) => trans(`translate(${x} ${y}) scale(${scale})`, b);
+      const rot = (a, b) => trans(`rotate(${num(a)})`, b);
+      const fade = (opacity, b) => group(b, `opacity="${opacity}"`);
+      const both = (b) => b + trans('scale(-1 1)', b);
+      const ends = (b) => b + trans('scale(1 -1)', b.replaceAll('strap', 'strapBottom'));
+      const escapeHtml = (s) =>
+        String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+      function label(x, y, v, size, f = ink, weight = 500, font = sans, width = 0, extra = '') {
+        const fit = width ? ` textLength="${width}" lengthAdjust="spacingAndGlyphs"` : '';
+        return `<text x="${x}" y="${num(y + size * 0.343)}" font-family="${font}" font-size="${size}" font-weight="${weight}" text-anchor="middle" ${style(f)}${fit} ${extra}>${escapeHtml(v)}</text>`;
+      }
+      const words = (y, v, ...a) => label(0, y, v, ...a);
+      const script = (y, v, h, f, w) => words(y, v, h, f, 600, serif, w, 'font-style="italic"');
+      const live = (name, x, y, s, f = ink, w = 600, family = sans, width) =>
+        label(x, y, '', s, f, w, family, width, `data-value="${name}"`);
+      function move(name, body, x = 0, y = 0) {
+        // A small offset silhouette under the two main hands keeps shadows clear of subdial markings.
+        if ((name === 'hour' || name === 'minute') && !body.includes('data-turn')) {
+          const shadow = body.replace(/(fill|stroke)="(?!none)[^"]+"/g, '$1="#080b10"');
+          body = fade(0.23, at(0.85, 1.25, shadow)) + body;
+        }
+        return group(body, `class="hand ${name}" data-turn="${name}" data-pivot="${x} ${y}"`);
+      }
+      function arc(r, start, stop, color, w = 1) {
+        return path(
+          `M${point(start, r)}A${r} ${r} 0 ${Math.abs(stop - start) > 180 ? 1 : 0} ${stop > start ? 1 : 0} ${point(stop, r)}`,
+          'none',
+          color,
+          w
+        );
+      }
+      function scaleMarks(r, n = 60, len = 4, w = 1, color = milk, every = 5, big = len, bw = w, skip = []) {
+        let a = '',
+          b = '';
+        for (let i = 0; i < n; i++) {
+          if (skip.includes(i)) continue;
+          const major = i % every === 0,
+            angle = (i * 360) / n;
+          const mark = `M${point(angle, r)}L${point(angle, r - (major ? big : len))}`;
+          if (major) b += mark;
+          else a += mark;
+        }
+        return path(a, 'none', color, w) + path(b, 'none', color, bw);
+      }
+      const hourRing = (fn, skip = []) => repeat(12, (i) => (skip.includes(i || 12) ? '' : rot(30 * i, fn(i || 12))));
+      const roman = ['', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+      function numbers(r, size, color, omit = [], family = sans, weight = 500, ratio = 0.56) {
+        return repeat(12, (i) => {
+          const v = i || 12;
+          return omit.includes(v)
+            ? ''
+            : label(...point(30 * i, r), v, size, color, weight, family, size * ratio * (v >= 10 ? 1.82 : 1));
+        });
+      }
+      function romans(r, s, f, omit = [], wide = 0.94) {
+        return hourRing(
+          (i) =>
+            words(
+              -r,
+              roman[i],
+              s,
+              f,
+              600,
+              serif,
+              s * wide * (0.35 * roman[i].length + (/[VX]/.test(roman[i]) ? 0.48 : 0))
+            ),
+          omit
+        );
+      }
+      function gradient(id, stops, attrs = '', tag = 'linearGradient') {
+        return (
+          `<${tag} id="${id}" ${attrs}>` +
+          stops
+            .split(' ')
+            .map((v, i, a) => {
+              const [color, t, alpha = 1] = v.split('/');
+              return `<stop offset="${t ?? num(i / (a.length - 1))}" stop-color="#${color}" stop-opacity="${alpha}"/>`;
+            })
+            .join('') +
+          `</${tag}>`
+        );
+      }
+      const vertical = 'x2="0" y2="1"',
+        diagonal = 'x2="0.84" y2="1"';
+      const radial = (id, s, attrs) => gradient(id, s, attrs, 'radialGradient');
+      const tile = (id, w, h, b, angle = 0) =>
+        `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${w}" height="${h}" patternTransform="rotate(${angle})">${b}</pattern>`;
+      function clipped(id, shape, body) {
+        return `<defs><clipPath id="${id}">${shape}</clipPath></defs>` + group(body, `clip-path="url(#${id})"`);
+      }
+      // Vary line lengths and brightness in a small repeat to keep metal grain independent of zoom.
+      function grain(id, angle, rough = false) {
+        let seed = 554;
+        const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        return tile(
+          id,
+          44,
+          34,
+          repeat(10, (i) => {
+            const lines = repeat(rough ? 18 : 12, () => {
+              const x = num(rand() * 44),
+                y = num(rand() * 34);
+              return 'M' + x + ' ' + y + 'l' + num(rand() * (rough ? 7 : 30)) + ' ' + (rough ? num(rand() * 2 - 1) : 0);
+            });
+            return fade(
+              num(0.025 + rand() * (rough ? 0.13 : 0.11)),
+              path(lines, 'none', i % 2 ? 'white' : 'black', num(0.12 + rand() * 0.48))
+            );
+          }),
+          angle
+        );
+      }
+      const finishes =
+        gradient(
+          'steel',
+          '23242a 95979b/.065 ffffff/.14 d7d8d6/.22 676b72/.36 e7e5e2/.49 ffffff/.56 a3a5a7/.72 45464a/.85 faf9f7/.94 87888a',
+          diagonal
+        ) +
+        gradient(
+          'mirror',
+          '202126 94959b/.08 ffffff/.16 515257/.25 18191b/.31 b8b9bb/.46 ffffff/.55 eeeff0/.67 78797d/.83 23262a/.86 949699/.95 fffeff',
+          'x1=".08" y1="0" x2=".89" y2=".34"'
+        ) +
+        gradient('bright', '5f6367 ffffff e6e7e7 b0b1b1 f8f9fa 858789', diagonal) +
+        gradient('side', '292a2d c7c9cb ffffff bfc1c4 44474e 858789 ffffff c1c1bf 353638') +
+        gradient('brush', '6f7275 c4c5c6/.08 faf9f8/.29 d6d7d9/.45 b2b4b7/.82 8c8d8d') +
+        gradient('link', '3e3e41 c6c8ca/.09 f1f2f3/.24 c6c7c8/.44 9c9ea1/.74 535459/.97 1f2021', vertical) +
+        gradient(
+          'polish',
+          '242529 55575c/.09 ffffff/.22 dadce0/.42 55575c/.57 16171a/.67 696b6d/.8 e4e3e3/.96 727479',
+          vertical
+        ) +
+        gradient(
+          'gold',
+          '63350c d29143/.08 fff5ba/.19 ffdf8b/.28 9c5c1e/.39 ffe7a3/.55 fffacb/.63 cf9235/.78 693808/.9 fbc672',
+          diagonal
+        ) +
+        gradient('gilt', '76410d ffd775 fffbd1 f3bc58 a35513 7c430d ffe28b fff8c2 c67c20') +
+        gradient(
+          'rose',
+          '612c1b c27454/.1 ffe4cc/.24 9d5f45/.39 ffccac/.55 fff1df/.66 b77258/.86 803b26/.94 f4ae84',
+          diagonal
+        ) +
+        gradient('jet', '0a0b0c 4a4b50/.17 26272a/.31 111214/.5 060609/.75 393b3f/.91 121318', diagonal) +
+        gradient('ceramic', '0b0c0e 292a2e/.2 0d0d0e/.4 020304/.67 1a1a1c/.89 070809', diagonal) +
+        gradient('blueSteel', '07101f 1356a5 091839 03122b 3167bc', diagonal) +
+        gradient('paper', 'dedacf fffdf5/.28 fcfbf5/.57 e5e3db', diagonal) +
+        gradient(
+          'shine',
+          'ffffff/0/.23 ffffff/.28/.07 ffffff/.44/0 ffffff/.68/0 c5e5ff/.81/.06 ffffff/1/.16',
+          diagonal
+        ) +
+        radial('recess', '101016/0/0 121418/.86/0 11111c/.96/.14 0c0d12/1/.6') +
+        radial('lens', '9ac1df/0/0 ffffff/.72/0 e1f7ff/.96/.14 ffffff/1/.7') +
+        radial('navy', '34628c 163b5f 091829') +
+        radial('azure', '2772ae 0b4989 042655') +
+        radial('black', '23262c 101216 050608') +
+        radial('mint', '66957c 426b55 1a3d2f') +
+        radial('ruby', 'ff7863 d11313 82070c 390506') +
+        radial('opal', 'fff7d7 ffdb89 b67332') +
+        gradient('edging', '000000/0/.35 ffffff/.06/.12 ffffff/.24/.02 171921/.81/.11 000000/.93/.25 ffffff/1/.4') +
+        gradient(
+          'leather',
+          '080503/0/.65 110b09/.07/.2 ddbda2/.15/.14 f2cbb4/.28/.025 0e0b08/.74/.14 25140e/.93/.49 f3e0c8/1/.15'
+        ) +
+        gradient(
+          'lug',
+          '46494c 8f9296/.07 f2f2f2/.13 cbccd0/.24 686b71/.4 33353a/.49 8f9196/.62 dfe0e2/.83 b8babd',
+          vertical
+        ) +
+        gradient(
+          'facet',
+          '14151a 37383e/.08 fdfdfd/.2 d6d7da/.32 7b7c80/.53 3d3e43/.79 25262b/.84 95969b/.96 e9e9ec',
+          diagonal
+        ) +
+        gradient('roseLink', '5e3424 dd9572/.08 fce2d5/.3 e8b499/.52 ae674a/.89 553424', vertical) +
+        grain('silk', 90) +
+        grain('grain', 0);
+      const metals = Object.fromEntries(
+        [...finishes.matchAll(/<(linearGradient|radialGradient|pattern) id="(.*?)".*?<\/\1>/gs)].map((m) => [
+          m[2],
+          m[0]
+        ])
+      );
+      const patterns = {
+        waffle: tile(
+          'waffle',
+          8,
+          8,
+          rect(0, 0, 8, 8, '#081526') +
+            rect(0.4, 0.5, 6.7, 6.6, '#345175', 0.5) +
+            path('M.6 7V.6H7L6 1.7H1.5V6Z', '#6284a7') +
+            path('M7 .7V7H.5L2 5.8H6V2Z', '#142f51') +
+            rect(1.7, 1.7, 4, 4, '@navy')
+        ),
+        rib: tile(
+          'rib',
+          12,
+          8,
+          rect(0, 0, 12, 8, '#132132') +
+            rect(0, 0.8, 12, 6.6, '#36577a') +
+            rect(0, 1, 12, 0.75, '#6582a2') +
+            rect(0, 6, 12, 1.6, '#091c34')
+        ),
+        wave: tile(
+          'wave',
+          48,
+          7,
+          path('M0 4Q12 -2 24 4T48 4', 'none', '#010f23', 1.6) + path('M0 5Q12 -1 24 5T48 5', 'none', '#57839c', 0.65)
+        ),
+        hatch: tile('hatch', 4, 4, path('M0 0L4 4M4 0L0 4', 'none', '#3b3832', 0.27)),
+        snow: grain('snow', 116, true)
+      };
+      function sunburst(r) {
+        return repeat(144, (i) => {
+          const v = Math.cos(((i + 12) * Math.PI) / 36);
+          const d = point(2.8, r);
+          return rot(
+            i * 2.5,
+            fade(num(0.19 * v * v), path(`M0 0V-${r}A${r} ${r} 0 0 1 ${d}Z`, v > 0 ? 'white' : 'black'))
+          );
+        });
+      }
+      function dial(r, color, texture) {
+        return (
+          disc(r, color) +
+          (texture === 'sun' ? sunburst(r) : texture ? disc(r, '@' + texture) : '') +
+          disc(r, '@recess')
+        );
+      }
+      const glass = (r) => disc(r, '@shine') + disc(r, '@lens', 'rgba(255,255,255,.48)', 0.65);
+      function screw(x, y, r = 3, a = -45, metal = bright) {
+        return at(
+          x,
+          y,
+          rot(
+            a,
+            disc(r + 0.75, '#363639', bright, 0.5) +
+              disc(r, metal) +
+              box(0, 0, r * 1.9, r * 0.34, '#232427', 0.4) +
+              line(-r * 0.88, r * 0.18, r * 0.88, r * 0.18, milk, 0.22)
+          )
+        );
+      }
+      function crown(x, y = 0, w = 17, h = 35, metal = steel) {
+        return at(
+          x,
+          y,
+          box(-w * 0.4, 0, w, h * 0.8, metal, 2, ink, 0.6) +
+            box(0, 0, w, h, metal === steel ? '@polish' : metal, 3, ink, 0.8) +
+            repeat(9, (i) =>
+              box(-0.3, ((i - 4) * h) / 10, w - 1, h * 0.059, metal === steel ? '@side' : metal, 1, '#131419', 0.38)
+            ) +
+            box(w * 0.46, 0, w * 0.15, h * 0.79, metal, 1.6, '#191a1c', 0.45)
+        );
+      }
+      function pushers(x = 128, y = 56, m = steel, angle = 20, w = 20, h = 27) {
+        return ends(
+          at(
+            x,
+            -y,
+            rot(
+              -angle,
+              box(-10, 0, w + 8, h * 0.72, m, 1, ink, 0.6) +
+                box(2, 0, w * 0.72, h, m === steel ? '@polish' : m, 2, ink, 0.7) +
+                box(5, 0, 2, h - 1, bright, 0.5)
+            )
+          )
+        );
+      }
+      function bracelet(type = 'oyster', width = 126, m = steel) {
+        const jub = type === 'jubilee',
+          royal = type === 'oak',
+          n = jub ? 6 : 4,
+          step = jub ? 13 : 20;
+        const link = (x, y, w, h, polished = false) =>
+          box(
+            x,
+            y,
+            w,
+            h,
+            m === steel ? (polished ? '@polish' : '@link') : m === rose ? '@roseLink' : m,
+            1.8,
+            '#39383a',
+            0.65
+          ) +
+          box(x, y, w - 1, h - 1, polished ? '@shine' : '@silk', 1.4) +
+          box(x, y, w, h, '@edging', 1.8);
+        return ends(
+          repeat(n, (i) => {
+            const y = -168 + i * step,
+              w = width * Math.min(1, 0.91 + (0.2 * i) / (n - 1));
+            let body = box(0, y, w, step, ink, 1);
+            if (royal)
+              return body + link(0, y, w, step - 1) + both(link(w * 0.25, y - step * 0.36, w * 0.127, step * 0.86));
+            if (type === 'prx' || type === 'vc')
+              return body + link(0, y, w, step - 1) + link(0, y - step * 0.4, w * 0.39, step * 0.59, true);
+            if (type === 'naut')
+              return body + link(0, y, w, step - 1) + link(0, y - step * 0.24, w * 0.44, step * 0.81, true);
+            const side = jub ? w * 0.24 : w * 0.293;
+            body += both(link((w - side) / 2, y, side, step));
+            const count = jub ? 3 : type === 'omega' ? 5 : 1,
+              size = (w - 2 * side) / count;
+            return (
+              body +
+              repeat(count, (j) =>
+                link(
+                  (j - (count - 1) / 2) * size,
+                  y - step * 0.32,
+                  size,
+                  step,
+                  jub || type === 'polished' || (type === 'omega' && j % 2)
+                )
+              )
+            );
+          })
+        );
+      }
+      function strap(color = '#2b211e', w = 126, kind = 'leather') {
+        const hide = kind === 'leather',
+          rubber = kind === 'rubber';
+        return ends(
+          box(0, -133, w, 92, color, 5, '#171514', 1) +
+            clipped(
+              'strap',
+              box(0, -133, w - 2, 91, 'black', 5),
+              fade(0.32, box(0, -133, w, 92, '@jet')) +
+                box(0, -133, w, 92, '@grain') +
+                box(0, -133, w, 92, '@leather') +
+                both(path(`M${w / 2 - 2} -90V-182`, 'none', '#fff3', 2.1)) +
+                (rubber
+                  ? repeat(5, (i) => box(0, -116 - 13 * i, w - 20, 3, '#0005', 1))
+                  : both(
+                      `<path d="M${w / 2 - 6} -116V-180" stroke="#dec7a6" stroke-opacity=".72" stroke-width="1.15" stroke-dasharray="6 3"/>`
+                    ) +
+                    (hide
+                      ? fade(
+                          0.44,
+                          repeat(3, (j) =>
+                            at(
+                              -w / 2 + 10,
+                              -174 + j * 22,
+                              repeat(4, (i) =>
+                                box(
+                                  i * 32 + (j % 2 ? 1 : 16),
+                                  0,
+                                  30 + ((i + j) % 2),
+                                  21,
+                                  '@leather',
+                                  4 + ((i + j) % 3),
+                                  '#0e0b0b',
+                                  1.1
+                                )
+                              )
+                            )
+                          )
+                        )
+                      : box(0, -133, w, 90, '@hatch')))
+            )
+        );
+      }
+      function lugs(m = steel, width = 62, long = 152) {
+        const d = `M${width - 1} -114L${width - 1} -${long}H${width + 19}Q88 -114 110 -62L91 -28Z`;
+        return ends(
+          both(
+            path(d, m === steel ? '@lug' : m, ink, 0.6) +
+              path(d, '@silk') +
+              path(`M${width + 14} -${long}L${width + 19} -${long}Q88 -114 110 -62Q85 -94 ${width + 14} -${long}`, m) +
+              path(`M${width + 1} -${long - 2}L${width + 1} -110`, 'none', '#1119', 1.3)
+          )
+        );
+      }
+      function roundCase(r = 111, m = steel, b = 126) {
+        return (
+          disc(b, '@mirror', '#292a2c', 1) +
+          disc(b - 1, m) +
+          disc(b - 3, m === steel ? '@facet' : m) +
+          disc(b - 5, m === steel ? '@facet' : m) +
+          disc(r + 4, '#15171c', m, 0.85) +
+          disc(r + 3, m) +
+          disc(r + 1, '#1e1e1f')
+        );
+      }
+      function watch(color, r = 111, band = '', m = steel, texture, hardware = '') {
+        return (
+          (band || strap()) + lugs(m) + hardware + crown(131, 0, 16, 32, m) + roundCase(r, m) + dial(r, color, texture)
+        );
+      }
+      function flutes(r, depth, n, m) {
+        return repeat(n, (i) =>
+          rot(
+            (i * 360) / n,
+            path(
+              `M0 -${r}L${num((Math.PI * r) / n)} -${r}L0 -${r - depth}L-${num((Math.PI * r) / n)} -${r - depth}Z`,
+              i % n < 0.5 * n ? '#fff9' : '#0009'
+            ) + line(0, -r, 0, -r + depth, m, 0.65)
+          )
+        );
+      }
+      function baton(r, h, w, m = steel, core = lume) {
+        return (
+          box(0.8, -r + h / 2 + 0.8, w + 1, h + 1, '#0006', 0.8) +
+          box(0, -r + h / 2, w, h, m, 0.6, '#4445', 0.45) +
+          (core ? box(0, -r + h / 2, w * 0.63, h - 3, core, 0.4) : line(0, -r + 1, 0, -r + h - 1, bright, w * 0.27))
+        );
+      }
+      const batons = (r, h, w, m, core, skip) => hourRing(() => baton(r, h, w, m, core), skip);
+      function windowDate(x, y, w = 20, h = 14, bg = paper, f = ink, name = 'day', size = h * 0.78, frame = steel) {
+        return (
+          box(x, y, w + 3, h + 3, frame, 1, '#242527', 0.6) +
+          box(x, y, w, h, bg, 0.4, ink, 0.75) +
+          line(x - w / 2, y - h / 2 + 0.8, x + w / 2, y - h / 2 + 0.8, '#0004', 1.4) +
+          live(name, x, y + 0.3, size, f, 600, cond)
+        );
+      }
+      function cyclops(x) {
+        return (
+          windowDate(x, 0, 24, 17, '#fcfbf5', ink, 'day', 15, jet) +
+          box(x, 0, 34, 25, '@lens', 7, '#eee9', 0.8) +
+          box(x, 0, 34, 25, '@shine', 7) +
+          path(`M${x - 15} 6V-4Q${x - 15} -10 ${x - 9} -10H${x + 8}`, 'none', '#fff9', 1.4)
+        );
+      }
+      function cap(r = 4, m = steel) {
+        return disc(r + 0.7, '#18191c') + disc(r, m) + disc(r * 0.59, '@mirror') + disc(r * 0.32, ink, bright, 0.4);
+      }
+      function blade(len, w, m, mode = 'sword', fill = lume) {
+        const a = w / 2;
+        if (mode === 'leaf')
+          return (
+            path(`M0 6Q-${w} -${len * 0.23} 0 -${len}Q${w} -${len * 0.23} 0 6Z`, m, ink, 0.3) +
+            path(`M0 6Q${w} -${len * 0.23} 0 -${len}Z`, '#fff3')
+          );
+        if (mode === 'dauphine')
+          return path(`M0 8L-${a} 0 0 -${len} ${a} 0Z`, m, ink, 0.55) + path(`M0 8L${a} 0 0 -${len}Z`, '#0007');
+        if (mode === 'stick') return rect(-a, -len, w, len + 8, m, 0.55);
+        const pointLen = mode === 'baton' ? 2 : mode === 'spade' ? len * 0.3 : w * 1.55;
+        const h = len - pointLen,
+          flat = mode === 'baton' || mode === 'syringe',
+          foot = flat ? a : w * 0.21;
+        let d = `M-${foot} 5V0L-${a} -${h}L0 -${len}L${a} -${h}L${foot} 0V5Z`;
+        if (mode === 'syringe') d = `M-${a} 5V-${len - 10}H-1L0 -${len}L1 -${len - 10}H${a}V5Z`;
+        return (
+          path(d, m, '#101011', 0.55) +
+          (fill
+            ? path(
+                `M-${foot * 0.65} -12L-${a * 0.67} -${h - 2}L0 -${flat ? h - 1 : len - 5}L${a * 0.67} -${h - 2}L${foot * 0.65} -12Z`,
+                fill
+              )
+            : '')
+        );
+      }
+      function needle(len, color, width = 1.3, tail = 22) {
+        return (
+          path(`M0 -${len}L${width * 0.57} -8V${tail}H-${width * 0.57}V-8Z`, color) +
+          line(0, -len, 0, -6, color, width * 0.51)
+        );
+      }
+      function timeHands(h, m, s, pin = cap()) {
+        return move('hour', h) + move('minute', m) + (s ? move('second', s) : '') + pin;
+      }
+      function hands(len, metal = steel, mode = 'sword', fill = lume, sec = ink, w = 11) {
+        return timeHands(
+          blade(len * 0.68, w, metal, mode, fill),
+          blade(len, w * 0.68, metal, mode, fill),
+          sec && needle(len + 2, sec),
+          cap(4, metal)
+        );
+      }
+      function register(x, y, r, role, bg, f, hand = f, max = 60, count = 4, rim = steel) {
+        const inner =
+          disc(r + 1, rim) +
+          disc(r, bg) +
+          fade(
+            0.17,
+            repeat(12, (i) => disc(((i + 1) * r) / 13, 'none', f, 0.3))
+          ) +
+          scaleMarks(r - 1.1, max, max === 60 ? 2 : 2.5, 0.47, f, 5, 4, 0.83) +
+          repeat(count, (i) =>
+            label(
+              ...point((i * 360) / count, r * 0.67),
+              i ? Math.round((i * max) / count) : max,
+              r * 0.24,
+              f,
+              500,
+              cond
+            )
+          ) +
+          move(role, needle(r * 0.87, hand, 1.4, r * 0.23)) +
+          cap(1.9);
+        return at(x, y, inner);
+      }
+      const swiss = (y, f = milk) =>
+        label(-11, y, 'SWISS', 3.35, f, 500, sans, 11) + label(11, y, 'MADE', 3.35, f, 500, sans, 10);
+
+      // Rotating bezels, tool watches and Oyster cases
+      function coronet(x, y, w, f) {
+        return at(
+          x,
+          y,
+          repeat(5, (i) => c(i * 4 - 8, Math.abs(2 - i) * 1.8 - 6, 1.12, f)) +
+            path('M-8 -2.5L-4 1 -4 -4 -1 0 0 -6 1 0 4 -4 4 1 8 -2.5 4.1 5Q0 8 -4.1 5Z', f) +
+            `<ellipse cy="4.6" rx="3.4" ry=".95" fill="#1119"/>`,
+          w / 18
+        );
+      }
+      function rolex(y, f = milk, sub = 'OYSTER PERPETUAL DATE', size = 1) {
+        return at(
+          0,
+          y,
+          coronet(0, -10.2, 11.4, f) +
+            words(0, 'ROLEX', 9.3, f, 700, serif, 35) +
+            words(7.2, sub, 4.6, f, 600, sans, sub.length * 2.9),
+          size
+        );
+      }
+      const certified = (y, f) =>
+        words(y, 'SUPERLATIVE CHRONOMETER', 4.25, f, 500, sans, 61) +
+        words(y + 5.6, 'OFFICIALLY CERTIFIED', 4.25, f, 500, sans, 49);
+      const guards = (m = steel) => ends(path('M100 -70Q120 -33 139 -28L139 -18H112Z', m, ink, 0.75));
+      function diverBase(key, m = steel) {
+        const isSeiko = key === 'seiko5',
+          omega = key === 'seamaster',
+          noGuard = ['blackbay58', 'fiftyfathoms'].includes(key);
+        let band = bracelet(omega ? 'omega' : key === 'gmt' ? 'jubilee' : 'oyster');
+        return (
+          band +
+          lugs(m) +
+          rot(isSeiko ? 26 : 0, (noGuard ? '' : guards(m)) + crown(136, 0, 17, 36, m)) +
+          (omega ? rot(-58, at(0, -131, rot(-90, crown(0, 0, 15, 22)))) : '') +
+          disc(128.5, '@mirror', ink, 1) +
+          flutes(128, 6, omega ? 12 : 120, m) +
+          disc(124.5, '@ceramic', bright, 1) +
+          disc(101.5, m) +
+          disc(99, '@mirror') +
+          disc(96.5, '#363639', ink, 1)
+        );
+      }
+      function rehaut(color = '#cac8c3') {
+        return (
+          repeat(10, (i) => rot(36 * i, words(-98, 'R O L E X', 2.95, color, 500, sans, 22))) +
+          disc(96, 'none', bright, 0.55)
+        );
+      }
+      function diveScale(key, fg) {
+        const bb = key === 'blackbay58',
+          seiko = key === 'seiko5',
+          omega = key === 'seamaster',
+          fifty = key === 'fiftyfathoms';
+        const triangle =
+          path('M-10 -122H10L0 -105Z', bb ? '#c32426' : fifty ? lume : fg) +
+          c(0, -116, bb ? 3.6 : 4.6, lume, steel, 1.4);
+        if (key === 'gmt') {
+          return (
+            arc(112.9, -90, 90, '#233460', 21.6) +
+            arc(112.9, 90, 270, '#9b1c30', 21.6) +
+            hourRing(
+              (i) =>
+                rot(15, c(0, -113, 3, fg)) +
+                (i === 12 ? path('M-11 -122H11L0 -104Z', fg) : words(-113, i * 2, 18, fg, 500, sans, i >= 5 ? 21 : 12))
+            )
+          );
+        }
+        let out = omega || seiko ? disc(113, 'none', navy, 21.6) : '';
+        out += triangle;
+        for (let i = 1; i < 60; i++) {
+          let mark = '';
+          if (i % (fifty ? 15 : 10) === 0) {
+            mark = words(-113, i, fifty ? 17 : 15, fg, omega ? 400 : 500, cond, omega ? 22 : 17);
+          } else if (i % 5 === 0) mark = box(0, -113, bb ? 3.7 : 3, 14, fg);
+          else if (omega || (i <= (seiko ? 20 : 15) && !fifty))
+            mark = omega && i > 15 ? c(0, -112, 1.5, fg) : box(0, -117, 1.6, 9, fg);
+          out += rot(6 * i, mark);
+        }
+        return out + disc(113, 'none', '@shine', 20);
+      }
+      function divePlots(r, m = steel, f = lume, omit = [3], omega = false) {
+        return hourRing((i) => {
+          if (i === 12)
+            return omega
+              ? both(box(5.4, -r, 9, 22, f, 0.4, m, 1.5))
+              : path(`M-10 -${r + 10}H10L0 -${r - 14}Z`, f, m, 2.2);
+          return i % 3
+            ? c(0.8, -r + 0.9, 9, '#0005') + c(0, -r, 7.3, f, m, 2.2)
+            : box(0, -r + 1, 8.8, 19, f, 0.45, m, 2);
+        }, omit);
+      }
+      function mercedes(len = 89, gmt = false, sec = bright) {
+        const h =
+          path('M-3 5V-45L0 -64L3 -45V5Z', steel, ink, 0.55) +
+          box(0, -23, 3.4, 27, lume) +
+          c(0, -46, 9.9, lume, steel, 2.4) +
+          path('M0 -55V-46L-8 -41M0 -46L8 -41', 'none', '#626769', 1.6) +
+          path('M-3 -56L0 -65 3 -56Z', bright);
+        const minute =
+          path(`M-2 5L-4 -${len - 10}L0 -${len}L4 -${len - 10}L2 5Z`, steel, ink, 0.5) +
+          box(0, -len / 2 - 2, 3.7, len - 25, lume);
+        return (
+          (gmt ? move('utc', needle(76, red, 2.8, 3) + path('M0 -92L-9 -75H9Z', milk, steel, 1.8)) : '') +
+          timeHands(
+            h,
+            minute,
+            sec && needle(len + 2, sec, 1.7, 30) + c(0, -len * 0.71, 4.6, lume, steel, 1.3) + c(0, 29, 2.6, steel)
+          )
+        );
+      }
+      function rolexDiver(key) {
+        const gmt = key === 'gmt';
+        return (
+          diverBase(key) +
+          diveScale(key, '#f1eee4') +
+          rehaut() +
+          dial(95, '#07080a') +
+          scaleMarks(94, 60, 5, 0.84, milk, 5, 6, 1.5) +
+          divePlots(77) +
+          rolex(-44) +
+          words(37, gmt ? 'GMT-MASTER II' : 'SUBMARINER', 5.25, milk, 600, sans, 43) +
+          (gmt ? '' : words(44, '1000ft = 300m', 5.3, milk, 500, sans, 40)) +
+          certified(gmt ? 45 : 51, milk) +
+          swiss(86) +
+          cyclops(74) +
+          mercedes(91, gmt) +
+          glass(96)
+        );
+      }
+      function oyster(key) {
+        const dj = key === 'datejust',
+          green = key === 'milgauss',
+          ex = key === 'explorer';
+        const r = dj ? 103 : 108;
+        return (
+          bracelet(dj ? 'jubilee' : green ? 'polished' : 'oyster') +
+          lugs() +
+          crown(132) +
+          roundCase(r + 2) +
+          (dj ? flutes(125, 17, 116, bright) : '') +
+          (green ? disc(110, 'none', '#3fbb73', 4) : '') +
+          dial(r, dj ? '@mint' : green ? '@azure' : '#111216', ex ? null : 'sun') +
+          scaleMarks(r - 1, 60, 4, 0.78, milk, 5, 7, 1.3) +
+          (ex
+            ? numbers(78, 30, milk, [1, 2, 4, 5, 7, 8, 10, 11, 12], sans, 600, 0.8) +
+              path('M-12 -94H12L0 -68Z', lume, steel, 2.5)
+            : coronet(0, -81, 21, bright)) +
+          batons(r - 12, 22, dj ? 7 : 9, steel, lume, ex ? [12, 3, 6, 9] : dj ? [12, 3] : [12]) +
+          (green
+            ? hourRing((i) => words(-101, i * 5, 5, '#fe7b22', 600, sans, 6)) + batons(95, 5, 9, '#ff8c15', null, [12])
+            : '') +
+          (ex
+            ? rolex(-45, milk, 'OYSTER PERPETUAL') + words(-31, 'EXPLORER', 5, milk, 600)
+            : words(-56, 'ROLEX', 11, milk, 700, serif, 44) +
+              words(-47, 'OYSTER PERPETUAL', 5.6, milk, 600) +
+              words(-39, dj ? 'DATEJUST' : 'MILGAUSS', 6, dj ? milk : '#ff8517', 700)) +
+          certified(46, milk) +
+          swiss(r - 9) +
+          (dj ? cyclops(79) : '') +
+          (ex
+            ? mercedes(101)
+            : timeHands(
+                blade(63, 10, steel, 'baton'),
+                blade(96, 7, steel, 'baton'),
+                green ? path('M0 19V-49L-7 -44L3 -67L-4 -63L0 -99', 'none', '#ff7316', 2.2) : needle(97, bright, 1.55)
+              )) +
+          glass(r)
+        );
+      }
+      function tudor() {
+        const gilt = '#e8c891';
+        const snow = (w) => rot(45, box(0, 0, w, w, ivory, 0.4, gold, w / 6));
+        return (
+          diverBase('blackbay58') +
+          diveScale('blackbay58', gilt) +
+          dial(95, '#111111') +
+          scaleMarks(94, 60, 5, 0.78, gilt, 5, 8, 1.5) +
+          divePlots(74, gold, ivory, []) +
+          path('M-4 -55Q0 -54 4 -55V-51Q4 -47 0 -45Q-4 -47 -4 -51ZM-3 -53H3M0 -53V-48', 'none', gilt, 0.9) +
+          words(-40, 'TUDOR', 8, gilt, 700, serif, 34) +
+          words(-33, 'GENEVE', 4.5, gilt, 600) +
+          words(38, '200m:660ft', 5.4, gilt, 600) +
+          words(46, 'CHRONOMETER', 4.6, gilt, 500) +
+          words(52, 'OFFICIALLY CERTIFIED', 4.4, gilt) +
+          swiss(85, gilt) +
+          timeHands(
+            box(0, -25, 8, 54, ivory, 0.3, gold, 2) + at(0, -47, snow(18)),
+            blade(89, 8, gold, 'baton', ivory),
+            needle(92, gilt, 1.7) + at(0, -53, snow(6))
+          ) +
+          glass(95)
+        );
+      }
+      function omegaLogo(y, f) {
+        return words(y, 'Ω', 11, f, 600, serif) + words(y + 8, 'OMEGA', 7.5, f, 600, sans, 31);
+      }
+      function seamaster() {
+        const skeleton = (length, w) =>
+          path(`M-2 4L-${w} -${length - 13}L0 -${length}L${w} -${length - 13}L2 4Z`, '#28405a88', bright, 2.2) +
+          c(0, -length + 13, w * 0.76, milk, steel, 1);
+        return (
+          diverBase('seamaster') +
+          diveScale('seamaster', milk) +
+          dial(95, '#0d3251', 'wave') +
+          scaleMarks(94, 60, 4, 0.72, milk, 5, 7, 1.4) +
+          divePlots(77, bright, lume, [6], true) +
+          omegaLogo(-52, milk) +
+          script(-35, 'Seamaster', 7, '#f34c39', 40) +
+          words(-28, 'PROFESSIONAL', 4.2, milk) +
+          words(32, 'CO-AXIAL', 4.5, milk) +
+          words(38, 'MASTER CHRONOMETER', 4.35, milk) +
+          words(45, '300m / 1000ft', 5, milk) +
+          windowDate(0, 66, 14, 15, '#102e45', milk, 'day', 11, navy) +
+          box(0, 82, 9, 6, lume) +
+          swiss(86) +
+          timeHands(
+            skeleton(64, 7.8),
+            skeleton(92, 5.3),
+            needle(91, bright) + line(0, -64, 0, -92, red, 1.75) + c(0, -69, 4.5, lume, red, 1.5)
+          ) +
+          glass(95)
+        );
+      }
+      function seiko5() {
+        return (
+          diverBase('seiko5') +
+          diveScale('seiko5', milk) +
+          dial(96, navy, 'sun') +
+          scaleMarks(95, 60, 7, 1, milk) +
+          hourRing(
+            (i) =>
+              i === 12
+                ? path('M-16 -85Q0 -89 16 -85Q10 -65 0 -65Q-10 -65 -16 -85Z', ivory, steel, 1.5)
+                : i % 3
+                  ? c(0, -75, 8.3, lume, steel, 1.8)
+                  : box(0, -75, 13, 21, lume, 5, steel, 1.5),
+            [3]
+          ) +
+          words(-46, 'SEIKO', 10, bright, 700, serif, 35) +
+          path('M-8 -39H10L6 -35H-5V-33H8L1 -25L-7 -28L-9 -32L0 -29L3 -31H-8Z', bright) +
+          script(44, 'Automatic', 8, milk, 37) +
+          windowDate(68, 0, 42, 13, paper, ink, 'weekDate', 9.3) +
+          timeHands(
+            box(0, -27, 11, 62, lume, 4, steel, 2.5),
+            box(0, -34, 7, 70, lume, 1, steel, 2) + path('M0 -92L-10 -68H10Z', lume, steel, 2),
+            needle(93, milk, 1.6, 36) + c(0, 32, 5, lume, steel, 1)
+          ) +
+          glass(96)
+        );
+      }
+      function fathoms() {
+        return (
+          diverBase('fiftyfathoms') +
+          diveScale('fiftyfathoms', lume) +
+          disc(113, 'none', '@shine', 21) +
+          dial(96, '@black') +
+          disc(65, '#07080a', '#2d2e30', 0.85) +
+          scaleMarks(94, 60, 4, 1, milk) +
+          numbers(77, 20, lume, [1, 2, 4, 5, 7, 8, 10, 11], sans, 600) +
+          hourRing(() => path('M-6 -87H6L2 -65H-2Z', lume, steel, 1.3), [3, 6, 9, 12]) +
+          words(-44, 'BLANCPAIN', 8, milk, 600, serif, 57) +
+          words(-35, 'JB  1735', 5, milk, 600, serif) +
+          script(32, 'Fifty Fathoms', 8, milk, 51) +
+          words(42, '300 m / 1000 ft', 4.7, milk) +
+          words(49, 'AUTOMATIC', 4.8, milk) +
+          rot(-45, windowDate(0, 72, 15, 11, ink, milk, 'day', 8, jet)) +
+          swiss(87) +
+          timeHands(
+            blade(61, 16, steel, 'sword'),
+            blade(91, 10, steel, 'sword'),
+            needle(91, milk) + path('M-3 -61H3L0 -93Z', red)
+          ) +
+          glass(96)
+        );
+      }
+
+      // Integrated bracelets and shaped bezels
+      function polygon(n, r, shift = 0) {
+        return 'M' + repeat(n, (i) => (i ? 'L' : '') + point(((i + shift) * 360) / n, r)) + 'Z';
+      }
+      function integrated(m = steel) {
+        const shape = 'M-84 -146H84L124 -44V44L84 146H-84L-124 44V-44Z';
+        return path(shape, m, ink, 1) + trans('scale(.966 .981)', path(shape, '@brush') + path(shape, '@silk'));
+      }
+      function royalOak() {
+        const bezel = polygon(8, 134, 0.5);
+        return (
+          bracelet('oak', 158) +
+          integrated() +
+          box(126, 0, 11, 20, jet) +
+          crown(134, 0, 17, 31) +
+          path(bezel, '@mirror', '#28292e', 3) +
+          trans('scale(.953)', path(bezel, '@brush', bright, 0.8) + path(bezel, '@silk')) +
+          repeat(8, (i) =>
+            rot(
+              i * 45 + 22.5,
+              at(
+                0,
+                -114,
+                path(polygon(6, 6.5), '#393a3f', bright, 0.9) +
+                  path(polygon(6, 5.8), bright) +
+                  line(-5, 0, 5, 0, '#191919', 1.2)
+              )
+            )
+          ) +
+          disc(100, steel, ink, 0.9) +
+          disc(97, '#121a23') +
+          dial(95, navy, 'waffle') +
+          disc(90, 'none', '#0b192f', 9) +
+          scaleMarks(93, 60, 4, 1, milk, 5, 8, 1.5) +
+          batons(84, 24, 6, bright, lume, [3, 12]) +
+          both(at(4.1, 0, baton(89, 25, 6.8, bright, lume))) +
+          box(0, -42, 83, 10, '#132740') +
+          words(-42, 'AUDEMARS PIGUET', 7.5, milk, 600, serif, 80) +
+          windowDate(76, 0, 15, 14, '#132740', milk, 'day', 11, navy) +
+          swiss(82) +
+          timeHands(
+            blade(61, 9, steel, 'baton'),
+            blade(88, 6, steel, 'baton'),
+            needle(92, bright, 1.6, 27) + box(0, 20, 3, 18, steel, 1)
+          ) +
+          glass(96)
+        );
+      }
+      function porthole(r) {
+        return `M0 -${r}Q${r * 0.66} -${r} ${r * 0.85} -${r * 0.65} Q${r * 1.14} 0 ${r * 0.85} ${r * 0.65} Q${r * 0.66} ${r} 0 ${r} Q-${r * 0.66} ${r} -${r * 0.85} ${r * 0.65} Q-${r * 1.14} 0 -${r * 0.85} -${r * 0.65} Q-${r * 0.66} -${r} 0 -${r}Z`;
+      }
+      function nautilus() {
+        return (
+          bracelet('naut', 141) +
+          ends(path('M-95 -92L-79 -135H79L95 -92Z', steel, ink, 0.9)) +
+          both(
+            box(119, 0, 39, 101, '@side', 17, ink, 0.8) +
+              box(128, 0, 18, 96, '@brush', 7) +
+              box(128, 0, 18, 96, '@silk', 7)
+          ) +
+          crown(140, 0, 14, 28) +
+          path(porthole(126), '@mirror', ink, 0.8) +
+          path(porthole(118), '@brush', bright, 1.3) +
+          path(porthole(118), '@silk') +
+          path(porthole(103), steel, ink, 0.75) +
+          path(porthole(100), '#0a1223') +
+          path(porthole(97), '@rib') +
+          fade(0.56, path(porthole(97), navy)) +
+          path(porthole(97), '@recess') +
+          repeat(60, (i) =>
+            c(...point(6 * i, 90 + 4 * Math.sin((i * Math.PI) / 15) ** 2), i % 5 ? 0.83 : 1.4, bright)
+          ) +
+          hourRing((i) => baton(i % 3 ? 87 : 84, 24, 7.7, steel, lume), [3, 12]) +
+          both(at(4.6, 0, baton(85, 24, 8, steel))) +
+          words(-44, 'PATEK PHILIPPE', 8, milk, 600, serif, 62) +
+          words(-36, 'GENEVE', 5.3, milk, 600, serif, 25) +
+          windowDate(79, 0, 17, 14, paper, ink, 'day', 11) +
+          swiss(83) +
+          hands(88, steel, 'baton', lume, bright, 10) +
+          path(porthole(98), '@shine')
+        );
+      }
+      function prx() {
+        return (
+          bracelet('prx', 164) +
+          integrated() +
+          crown(131, 0, 12, 27) +
+          roundCase(109) +
+          dial(109, navy, 'waffle') +
+          fade(0.33, disc(109, navy)) +
+          disc(104, 'none', '#0b1a29', 10) +
+          scaleMarks(108, 60, 5, 0.8, milk, 5, 8, 1.1) +
+          batons(99, 24, 5.1, steel, lume, [3, 12]) +
+          both(at(3.5, 0, baton(99, 24, 5.1, steel))) +
+          words(-59, 'TISSOT', 11, milk, 600, sans, 44) +
+          words(-49, '1853', 7, milk, 600) +
+          words(45, 'PRX', 10, milk, 500, sans, 23) +
+          words(56, 'POWERMATIC 80', 5.8, milk, 500, sans, 58) +
+          swiss(99) +
+          windowDate(85, 0, 17, 14) +
+          hands(98, steel, 'baton', lume, bright, 9) +
+          glass(109)
+        );
+      }
+      function overseas() {
+        const cross = repeat(4, (i) => rot(i * 90, path('M0 0L-2.8 -6L0 -5L2.8 -6Z', bright)));
+        return (
+          bracelet('vc', 163) +
+          integrated() +
+          guards() +
+          crown(134, 0, 18, 30) +
+          roundCase(102) +
+          repeat(6, (i) =>
+            rot(
+              i * 60,
+              path(
+                'M-49 -111L-46 -120Q0 -138 46 -120L49 -111L37 -105L32 -111Q0 -120 -32 -111L-37 -105Z',
+                '@mirror',
+                bright,
+                0.7
+              )
+            )
+          ) +
+          dial(104, '@azure', 'sun') +
+          disc(96, 'none', '#0b2d56', 15) +
+          disc(89, 'none', bright, 0.7) +
+          scaleMarks(102, 60, 4, 0.72, milk, 5, 4, 1.3) +
+          hourRing((i) => words(-95, 5 * i, 5.8, milk, 500, cond, 7.5)) +
+          batons(86, 17, 6, steel, lume, [3, 12]) +
+          box(0, -80, 12, 12, steel) +
+          at(0, -61, cross) +
+          words(-50, 'VACHERON CONSTANTIN', 6.5, milk, 600, serif, 81) +
+          words(-42, 'GENEVE', 4.5, milk) +
+          windowDate(75, 0, 18, 14) +
+          hands(90, steel, 'baton', lume, bright, 9) +
+          swiss(82) +
+          glass(104)
+        );
+      }
+      function calatrava() {
+        return (
+          watch('#d99e81', 110, strap('#3d271e')) +
+          disc(110, '@shine') +
+          fade(0.38, disc(110, '@grain')) +
+          repeat(60, (i) => c(...point(i * 6, 102), i % 5 ? 0.96 : 1.7, ink)) +
+          hourRing((i) => path('M-4 -95H4L1 -71H-1Z', jet, steel, 0.65) + path('M0 -95H4L1 -71H0Z', '#ffffff55'), [3]) +
+          words(-50, 'PATEK PHILIPPE', 8, ink, 600, serif, 66) +
+          words(-41, 'GENEVE', 6, ink, 600, serif, 30) +
+          windowDate(84, 0, 19, 15, paper, ink, 'day', 11, jet) +
+          swiss(96, ink) +
+          hands(97, jet, 'dauphine', null, ink, 12) +
+          glass(110)
+        );
+      }
+      function snowflake() {
+        return (
+          watch('#f6f5f1', 108, bracelet(), steel, 'snow') +
+          rot(11, disc(108, '@snow')) +
+          scaleMarks(105, 60, 5, 0.87, ink, 5, 7, 1.45) +
+          batons(99, 23, 5.6, steel, null, [3, 12]) +
+          both(at(4, 0, baton(99, 24, 6.6, steel, null))) +
+          words(-64, 'GS', 12, ink, 700, serif, 16) +
+          words(-52, 'Grand Seiko', 10, ink, 700, serif, 59) +
+          words(49, 'SPRING DRIVE', 5.5, cobalt, 600, sans, 44) +
+          at(
+            -31,
+            17,
+            path('M0 0L-33 -5A34 34 0 0 0 -8 33Z', '#dddcd9', bright, 1) +
+              arc(32, 192, 278, ink, 0.6) +
+              repeat(7, (i) => rot(192 + 14 * i, line(0, -31, 0, -28, ink, 0.6))) +
+              move('reserve', needle(33, ink, 1, 2)) +
+              cap(1.7)
+          ) +
+          windowDate(83, 0, 18, 13) +
+          words(98, 'JAPAN   9R65', 3.3, ink) +
+          hands(103, bright, 'dauphine', null, '#08528d', 14) +
+          glass(108)
+        );
+      }
+
+      // A tangent rail around a rectangular dial. Markers follow its perimeter rather than a circular track.
+      function rail(w, h, f) {
+        return (
+          box(0, 0, w, h, 'none', 1, f, 0.9) +
+          box(0, 0, w - 8, h - 8, 'none', 0.6, f, 0.9) +
+          ends(
+            repeat(16, (i) =>
+              line((i / 15 - 0.5) * (w - 2), -h / 2, (i / 15 - 0.5) * (w - 8), 4 - h / 2, f, i % 5 ? 0.54 : 1.65)
+            )
+          ) +
+          both(
+            repeat(14, (i) =>
+              line(
+                -w / 2,
+                ((i + 1) / 15 - 0.5) * (h - 2),
+                4 - w / 2,
+                ((i + 1) / 15 - 0.5) * (h - 8),
+                f,
+                (i + 1) % 5 ? 0.54 : 1.65
+              )
+            )
+          )
+        );
+      }
+      function cartier(key) {
+        const tank = key === 'tank',
+          w = tank ? 152 : 178,
+          h = tank ? 208 : 184;
+        const bands = tank
+          ? strap('#592d20', 151)
+          : ends(
+              repeat(3, (i) =>
+                at(
+                  0,
+                  -168 + 20 * i,
+                  box(0, 0, 156, 22, '@link', 3, ink, 0.75) +
+                    box(0, 0, 154, 21, '@silk', 2) +
+                    both(screw(56, 0, 4.5, 25))
+                )
+              )
+            );
+        const body = tank
+          ? box(0, 0, 165, 239, gold, 4, ink, 0.9) +
+            box(0, 0, 151, 217, '@gilt', 2) +
+            both(
+              box(88, 0, 24, 288, '@gilt', 5, '#6d4312', 1) +
+                box(88, 0, 23, 285, '@shine', 5) +
+                ends(path('M78 -132H99V-139Q99 -144 94 -144H81Q78 -144 78 -138Z', gold))
+            ) +
+            crown(108, 0, 17, 23, gold) +
+            at(116, 0, path('M0 -9Q21 0 0 9Z', '@blueSteel', gold, 1))
+          : box(0, 0, 238, 255, '@brush', 39, ink, 1) +
+            box(0, 0, 238, 255, '@silk', 39) +
+            at(122, 0, guardsSmall() + crown(2, 0, 15, 22) + c(10, 0, 5.5, '@blueSteel')) +
+            box(0, 0, 222, 252, '@mirror', 32, bright, 2) +
+            box(0, 0, 216, 247, '@shine', 30) +
+            ends(both(screw(62, 108, 5) + screw(100, 58, 5, 45)));
+        const ww = w / 2 - 16,
+          hh = h / 2 - 16;
+        const dialNums = [
+          [0, -1, 0],
+          [0.626, -0.975, 28],
+          [0.94, -0.53, 60],
+          [1, 0, 90],
+          [0.94, 0.53, 120],
+          [0.626, 0.975, 154],
+          [0, 1, 180],
+          [-0.626, 0.975, 206],
+          [-0.94, 0.53, 240],
+          [-1, 0, 270],
+          [-0.94, -0.53, 300],
+          [-0.626, -0.975, 332]
+        ];
+        return (
+          bands +
+          body +
+          box(0, 0, w + 4, h + 4, ink, tank ? 0 : 19) +
+          box(0, 0, w, h, paper, tank ? 0 : 17) +
+          box(0, 0, w, h, '@grain', tank ? 0 : 17) +
+          rail(w - 64, h - 65, ink) +
+          dialNums
+            .map(([x, y, a], i) =>
+              !tank && i === 6
+                ? windowDate(0, 76, 18, 14, paper, ink, 'day', 11, paper)
+                : at(
+                    x * ww,
+                    y * hh,
+                    trans(
+                      `skewX(${[0, -23, 0, 0, 0, 23, 0, -23, 0, 0, 0, 23][i]}) skewY(${[0, 0, -20, 0, 20, 0, 0, 0, -20, 0, 20, 0][i]}) rotate(${90 * Math.round(a / 90)})`,
+                      words(
+                        0,
+                        roman[i || 12],
+                        tank ? 27 : 26,
+                        ink,
+                        700,
+                        serif,
+                        [33, 9, 17, 22, 26, 22, 26, 27, 29, 26, 24, 23][i]
+                      )
+                    )
+                  )
+            )
+            .join('') +
+          words(-h * 0.232, 'CARTIER', tank ? 12 : 14, ink, 600, serif, w * 0.48) +
+          swiss(h * 0.24, ink) +
+          timeHands(
+            blade(47, 12, '@blueSteel', 'sword', null),
+            blade(73, 8, '@blueSteel', 'sword', null),
+            tank ? null : needle(76, '#14336c'),
+            cap(4, '@blueSteel')
+          ) +
+          box(0, 0, w, h, '@shine', tank ? 0 : 17)
+        );
+      }
+      function guardsSmall() {
+        return ends(path('M-13 -42L5 -22L6 -12H-16Z', steel, ink, 0.7));
+      }
+      function reverso() {
+        return (
+          strap('#241c17', 124) +
+          crown(92, 0, 19, 32) +
+          box(0, 0, 168, 298, '@side', 9, ink, 1) +
+          ends(repeat(3, (i) => box(0, -140 + i * 8, 166, 8, '@link', 1, '#222', 0.8))) +
+          box(0, 0, 165, 240, '@mirror', 2) +
+          box(0, 0, 148, 218, ink, 2) +
+          box(0, 0, 143, 213, paper, 1) +
+          box(0, 0, 97, 162, '@hatch') +
+          rail(97, 162, '#30302f') +
+          repeat(12, (i) => {
+            const [x, y] = [
+              [0, -93],
+              [43, -93],
+              [61, -56],
+              [61, 0],
+              [61, 54],
+              [43, 93],
+              [0, 93],
+              [-43, 93],
+              [-61, 54],
+              [-61, 0],
+              [-61, -56],
+              [-43, -93]
+            ][i];
+            return label(x, y, i || 12, 20, ink, 600, sans, i === 0 || i > 10 ? 22 : i === 10 ? 17 : 12);
+          }) +
+          words(-63, 'JL', 11, ink, 600, serif) +
+          words(-51, 'Jaeger-LeCoultre', 9, ink, 700, serif, 79) +
+          register(0, 53, 23, 'second', paper, ink, cobalt, 60, 4) +
+          hands(67, '@blueSteel', 'sword', null, null, 10) +
+          box(0, 0, 145, 215, '@shine')
+        );
+      }
+
+      // Elapsed-time instruments
+      function tachymeter(r, f, omega = false) {
+        const values = [
+          60, 65, 70, 75, 80, 85, 90, 95, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 225, 250, 275, 300,
+          350, 400, 500
+        ];
+        const marks = values
+          .map((n) =>
+            rot(
+              21600 / n,
+              words(-r, n, omega ? 7.7 : 8.5, f, 600, cond, n < 100 ? 9 : 13) +
+                path(`M-1.4 -${r - 6}h2.8L0 -${r - 8.4}Z`, f)
+            )
+          )
+          .join('');
+        return (
+          marks +
+          rot(21, words(-r, omega ? 'TACHYMÈTRE' : 'UNITS PER HOUR', 6, f, 600, sans, 42)) +
+          repeat(60, (i) => rot(21600 / (60 + i), line(0, -r + 6, 0, -r + 8, f, 0.55)))
+        );
+      }
+      function chronoHand(len, f = red, role = 'chrono', shape = 'line') {
+        return (
+          move(
+            role,
+            needle(len, f, 1.14, 30) +
+              (shape === 'arrow' ? path(`M0 -${len + 1}l-3.6 17h7.2Z`, f, '#252525', 0.4) : '') +
+              box(0, 22, 2.3, 18, f, 0.8)
+          ) + cap(2.9, steel)
+        );
+      }
+      function racingCase(band, m = steel) {
+        return (
+          band +
+          lugs(m) +
+          pushers(123, 55, m, 23, 24, 24) +
+          guards(m) +
+          crown(134, 0, 17, 34, m) +
+          disc(127, '@mirror', ink, 1) +
+          disc(125, m) +
+          disc(122, '@ceramic', ink, 0.86) +
+          disc(104, m) +
+          disc(101, jet)
+        );
+      }
+      function astronaut() {
+        const blue = '#142644';
+        const suit =
+          path('M-7 3L-2 -3L4 -2L10 4L6 12L1 16L-6 13Z', milk, blue, 0.65) +
+          path('M2 4Q7 1 10 6L14 9L6 14L4 12Q8 11 8 8Z', milk, blue, 0.6) +
+          path('M9 5L7 10M11 6L9 11M13 8L10 12M0 12L2 15', 'none', blue, 0.5) +
+          box(-5, 8, 9, 11, milk, 1, blue, 0.55) +
+          box(-5, 6, 5, 3, blue) +
+          line(-7, 9, -3, 9, blue, 0.6);
+        const helmet =
+          path('M-11 -3C-17 -9 -6 -18 3 -15C14 -13 16 -1 6 -1L-6 -1Z', milk, blue, 0.6) +
+          path('M-10 -5Q-12 -13 1 -14M4 -13Q14 -10 11 -5M-10 -6Q-10 -2 -5 -2', 'none', blue, 0.5) +
+          path('M-5 -2Q-8 -7 -5 -10Q-2 -13 2 -10Q2 -7 6 -8C11 -9 10 -4 6 -4Q2 -4 1 -2L1 1H-4Z', milk, blue, 0.57) +
+          path('M-5 -9Q-12 -9 -7 -4Q-4 -3 -5 -9ZM-2 -5Q0 -3 2 -5', 'none', blue, 0.68) +
+          c(1, -9, 0.58, blue) +
+          c(9, -8, 1.1, blue) +
+          box(-1, 0, 7, 1.2, blue);
+        return at(
+          -49,
+          0,
+          disc(23.7, '#102650', navy, 0.6) +
+            [...'50ᵀᴴ ANNIVERSARY']
+              .map((letter, i) => rot(-54 + i * 7.1, words(-20.4, letter, 3.1, milk, 500, cond)))
+              .join('') +
+            repeat(12, (i) => rot(30 * i, line(0, -22, 0, -19, milk, 0.67))) +
+            repeat(6, (i) => c(...point(i * 47 + 49, 16), 0.59, milk)) +
+            suit +
+            helmet +
+            move('second', needle(20, bright, 1.15, 4)) +
+            cap(1.3)
+        );
+      }
+      function speedmaster(key) {
+        const snoop = key === 'snoopy',
+          bg = snoop ? '#f1efe7' : '#101113',
+          f = snoop ? '#112750' : milk;
+        const sub = snoop ? '#0d2852' : '#0d0e10';
+        return (
+          racingCase(snoop ? strap('#153059', 124, 'canvas') : bracelet('omega')) +
+          (snoop ? disc(113, 'none', sub, 18) : '') +
+          tachymeter(115, milk, true) +
+          dial(100, bg) +
+          scaleMarks(98, 180, 4, 0.55, f, 3, 7, 1) +
+          scaleMarks(98, 12, 11, 1.45, f) +
+          batons(90, 15, 3.6, f, null, [3, 6, 9, 12]) +
+          box(0, -81, 5, 19, f, 0.25) +
+          both(c(5, -73, 1.4, f)) +
+          omegaLogo(-57, f) +
+          script(-40, 'Speedmaster', 8.4, f, 48) +
+          words(-32, 'PROFESSIONAL', 4.7, f, 600, sans, 43) +
+          (snoop ? astronaut() : register(-49, 0, 24, 'second', sub, milk, bright, 60, 4, jet)) +
+          register(0, 48, 24, 'elapsedHours', sub, milk, bright, 12, 4, jet) +
+          register(49, 0, 24, 'elapsedMins', sub, milk, bright, 30, 3, jet) +
+          swiss(87, f) +
+          hands(89, f, 'baton', snoop ? lume : milk, null, 6) +
+          chronoHand(94, f, 'chrono', 'arrow') +
+          glass(100)
+        );
+      }
+      function gem(i, n, r, w, h) {
+        const hue = ((360 * i) / n + 346) % 360;
+        const color = (l) => `hsl(${hue} 79% ${l}%)`;
+        const white = 25 + Math.abs(Math.sin(i * 4.3)) * 61;
+        return rot(
+          (i * 360) / n,
+          at(
+            0,
+            -r,
+            trans(
+              `scale(${w / 20} ${h / 20})`,
+              box(0, 0, 20, 20, color(24), 1, rose, 1) +
+                path('M-9 -9H9L5 -6H-5ZM9 9L5 6V-6L9 -9Z', color(white)) +
+                path('M-9 -9L-5 -6V6L-9 9ZM-9 9L-5 6H5L9 9Z', color(94 - white * 0.63)) +
+                box(0, 0, 10, 12, color(38), 0, color(68), 0.6) +
+                path('M-5 -6L0 4L5 -6L3 4L-2 6Z', color(white * 0.66)) +
+                path('M-7 4L-1 -4L6 -5L2 1Z', '#fff3') +
+                path('M-8 -8L-5 -6M8 -8L5 -6M-8 8L-5 6M8 8L5 6', 'none', '#fff9', 0.7) +
+                box(-7, 0, 0.65, 13, '#ffffffa0')
+            )
+          )
+        );
+      }
+      function diamond(x, y) {
+        return at(
+          x,
+          y,
+          disc(3.3, rose) +
+            repeat(8, (i) =>
+              rot(i * 45, path('M0 0L-1.1 -2.8H1.1Z', ['#8f8691', '#fff', '#605d65', '#eee7e0'][i % 4]))
+            ) +
+            disc(1.2, bright)
+        );
+      }
+      function daytona(key) {
+        const rainbow = key === 'rainbow',
+          m = rainbow ? rose : steel,
+          bg = rainbow ? '#090909' : '#f8f7f1',
+          f = rainbow ? '#f4c3a9' : ink;
+        const rings = (x, y, role, max) =>
+          at(
+            x,
+            y,
+            disc(25, m) +
+              disc(24, rainbow ? rose : '#18191d') +
+              disc(17, rainbow ? rose : bg) +
+              scaleMarks(24, max, 1.7, 0.5, rainbow ? ink : milk, 5, 3.5, 0.85) +
+              repeat(3, (i) =>
+                label(...point(i * 120, 20.5), i ? (max / 3) * i : max, 4.5, rainbow ? ink : milk, 500, cond)
+              ) +
+              move(role, needle(20, m, 1.7, 5)) +
+              cap(2)
+          );
+        return (
+          racingCase(bracelet('polished', 126, m), m) +
+          (rainbow
+            ? repeat(36, (i) => gem(i, 36, 113, 18.9, 20)) +
+              ends(
+                both(
+                  repeat(
+                    7,
+                    (i) =>
+                      diamond(74, -145 + i * 6) + diamond(67.5, -145 + i * 6) + (i > 2 ? diamond(80, -145 + i * 6) : '')
+                  )
+                )
+              )
+            : tachymeter(115, '#f9f5e8')) +
+          dial(99, bg) +
+          scaleMarks(98, 240, 3, 0.47, f, 4, 5.8, 0.65) +
+          scaleMarks(98, 12, 9, 1.4, f) +
+          (rainbow ? repeat(11, (i) => gem(i + 1, 12, 83, 6, 14)) : batons(88, 14, 6, m, lume, [12])) +
+          coronet(0, -81, 17, m) +
+          words(-66, 'ROLEX', 8, f, 700, serif, 33) +
+          words(-59, 'OYSTER PERPETUAL', 4.4, f, 600) +
+          certified(-53, f) +
+          words(-41, 'COSMOGRAPH', 4.2, f, 600) +
+          rings(-48, -6, 'elapsedHours', 12) +
+          rings(48, -6, 'elapsedMins', 30) +
+          rings(0, 48, 'second', 60) +
+          words(18, 'DAYTONA', 5.4, '#cf3423', 700, sans, 29) +
+          swiss(90, f) +
+          hands(88, m, 'baton', rainbow ? lume : '#484747', null, 8) +
+          chronoHand(94, rainbow ? '#e4ab8d' : ink) +
+          glass(99)
+        );
+      }
+      function zenith() {
+        return (
+          racingCase(bracelet('polished')) +
+          repeat(10, (i) =>
+            rot(
+              i * 36,
+              words(-114, i || 10, 12, milk, 600, cond) +
+                repeat(9, (j) =>
+                  rot((j + 1) * 3.6, line(0, -119, 0, j === 4 ? -109 : -114, milk, j === 4 ? 1.4 : 0.75))
+                )
+            )
+          ) +
+          dial(100, '#f9f9f8') +
+          scaleMarks(98, 100, 4, 0.74, ink, 5, 7, 1.1) +
+          batons(89, 18, 6, steel, lume, [3, 6, 9]) +
+          path('M0 -67L2 -61H8L3 -57L5 -51L0 -55L-5 -51L-3 -57L-8 -61H-2Z', steel, ink, 0.5) +
+          words(-44, 'ZENITH', 8, ink, 600, sans, 38) +
+          script(-34, 'El Primero', 7.2, ink, 41) +
+          register(-48, 0, 25, 'second', '#a2a5ab', milk, ink) +
+          register(48, 0, 25, 'chrono', '#314871', milk, milk) +
+          register(0, 44, 25, 'elapsed60', '#4a4c52', milk, milk, 60, 4) +
+          rot(-45, windowDate(0, 81, 15, 11, paper, ink, 'day', 8.5)) +
+          swiss(94, ink) +
+          hands(88, steel, 'baton', milk, null, 9) +
+          chronoHand(97, red, 'tenth') +
+          glass(100)
+        );
+      }
+      function wings(y) {
+        return at(
+          0,
+          y,
+          both(path('M0 -2Q6 -8 23 -5L13 0H6L0 4Z', gold) + path('M0 -3L20 -5M0 -1L16 -2', 'none', ink, 0.6)) +
+            disc(4, ink, gold, 1) +
+            words(0, 'B', 6, ivory, 600, serif)
+        );
+      }
+      function slideRule() {
+        return repeat(90, (i) => {
+          const angle = 360 * Math.log10((10 + i) / 10);
+          const mark = i < 10 || (i < 20 && i % 2 === 0) || i % 5 === 0;
+          const out = mark ? words(-115, i + 10, 5.6, i ? ink : red, 600, sans, 6.9) : '';
+          const inside = mark ? words(-96, i + 10, 5.1, i ? milk : red, 500, sans, 6.4) : '';
+          return rot(
+            angle,
+            out +
+              repeat(i < 20 ? 5 : 2, (j) =>
+                rot(360 * Math.log10(1 + j / (i < 20 ? 5 : 2) / (10 + i)), line(0, -105, 0, j ? -109 : -111, ink, 0.51))
+              ) +
+              rot(11, inside + line(0, -105, 0, mark ? -100 : -102, milk, 0.51))
+          );
+        });
+      }
+      function navitimer() {
+        return (
+          strap('#19191a') +
+          lugs() +
+          crown(133) +
+          pushers(128, 52) +
+          disc(127, '@mirror', ink, 1) +
+          flutes(126, 8, 102, bright) +
+          disc(120, paper, ink, 1) +
+          dial(105, '#0c0d10') +
+          slideRule() +
+          scaleMarks(91, 60, 3, 0.5, milk, 5, 5, 1.2) +
+          batons(87, 18, 4.8, steel, lume, [3, 6, 9]) +
+          wings(-52) +
+          words(-42, 'BREITLING', 6.4, milk, 600, sans, 42) +
+          words(-34, 'NAVITIMER', 4.8, milk) +
+          register(-47, 0, 24, 'second', paper, ink) +
+          register(47, 0, 24, 'elapsedMins', paper, ink, ink, 30, 3) +
+          register(0, 46, 23, 'elapsedHours', paper, ink, ink, 12, 4) +
+          windowDate(0, 61, 11, 10, paper, ink, 'day', 8, bright) +
+          hands(87, steel, 'baton', lume, null, 7) +
+          chronoHand(94, red, 'chrono', 'arrow') +
+          glass(119)
+        );
+      }
+      function tag(y, f) {
+        return at(
+          0,
+          y,
+          path('M-12 -8H12V4L0 11L-12 4Z', 'none', f, 0.85) +
+            words(-4, 'TAG', 6, f, 700, sans, 19) +
+            words(2, 'HEUER', 5.4, f, 700, sans, 20)
+        );
+      }
+      function carrera() {
+        return (
+          watch(navy, 111, bracelet(), steel, 'sun', pushers(126, 59, steel, 22)) +
+          disc(104, 'none', '#142d4e', 10) +
+          scaleMarks(108, 240, 3, 0.47, milk, 4, 6, 0.85) +
+          hourRing((i) => words(-99, 5 * i, 5.2, milk, 500, cond)) +
+          batons(93, 21, 6, steel, lume, [3, 6, 9]) +
+          words(-60, 'CARRERA', 7, milk, 600, sans, 37) +
+          tag(-46, milk) +
+          register(-52, 0, 27, 'elapsedHours', navy, milk, bright, 12, 4) +
+          register(52, 0, 27, 'elapsedMins', navy, milk, bright, 30, 3) +
+          at(0, 46, scaleMarks(21, 12, 3, 0.67, milk, 3, 5, 1.1) + move('second', needle(20, milk, 1.4, 4)) + cap(2)) +
+          windowDate(0, 79, 15, 12) +
+          swiss(93) +
+          hands(95, steel, 'baton', milk, null, 9) +
+          chronoHand(105, bright) +
+          glass(111)
+        );
+      }
+      function monaco() {
+        const square = (x, role, n) =>
+          at(
+            x,
+            17,
+            box(0, 0, 50, 52, paper, 9, steel, 1) +
+              scaleMarks(22, n, 2.8, 0.63, ink, 5, 4, 1) +
+              repeat(n === 60 ? 4 : 3, (i) =>
+                label(...point(i * (n === 60 ? 90 : 120), 14), i ? i * (n === 60 ? 15 : 10) : n, 6, ink, 500, cond)
+              ) +
+              move(role, needle(20, ink, 1.6, 4)) +
+              cap(2)
+          );
+        return (
+          strap('#181716', 131) +
+          box(0, 0, 253, 254, '@mirror', 16, ink, 0.8) +
+          box(0, 0, 247, 247, '@brush', 16) +
+          box(0, 0, 247, 247, '@silk', 16) +
+          rot(180, crown(134, 0, 19, 34)) +
+          ends(at(130, -59, rot(9, box(-9, 0, 14, 24, jet, 1) + box(0, 0, 18, 39, steel, 4, ink, 0.7)))) +
+          box(0, 0, 222, 226, '@mirror', 17, bright, 1) +
+          box(0, 0, 210, 214, navy, 13, ink, 1) +
+          box(0, 0, 209, 213, '@silk', 13) +
+          disc(91, 'none', milk, 1.4) +
+          scaleMarks(90, 60, 4, 0.75, milk, 5, 7, 1.5) +
+          repeat(12, (i) => {
+            let [x, y] = point(i * 30, 96);
+            return i % 3
+              ? box(x, y, 22, 5.7, steel, 0.3) + box(x, y, 11, 2, lume) + c(...point(i * 30, 80), 2, red)
+              : '';
+          }) +
+          both(box(4, -83, 4, 12, red)) +
+          words(-65, 'MONACO', 9, milk, 600, sans, 54) +
+          tag(-48, milk) +
+          square(-48, 'elapsedMins', 30) +
+          square(48, 'second', 60) +
+          words(59, 'AUTOMATIC', 5.6, milk, 600) +
+          windowDate(0, 76, 18, 14) +
+          swiss(99) +
+          hands(87, steel, 'baton', red, null, 10) +
+          chronoHand(91, red) +
+          box(0, 0, 210, 214, '@shine', 13)
+        );
+      }
+
+      function yachtmaster() {
+        const blue = '#112e6c';
+        return (
+          racingCase(bracelet('polished')) +
+          disc(113, 'none', blue, 19) +
+          path('M-8 -120H8L0 -106Z', milk) +
+          repeat(59, (j) => {
+            const i = j + 1;
+            return rot(
+              i * 6,
+              i % 10 === 0
+                ? words(-113, i, 13, milk, 600, cond, 18)
+                : i % 5 === 0
+                  ? box(0, -113, 2.6, 13, milk)
+                  : i < 30
+                    ? line(0, -120, 0, -113, milk, 1.4)
+                    : ''
+            );
+          }) +
+          dial(101, paper) +
+          arc(89, -122, 122, blue, 16) +
+          repeat(11, (i) =>
+            rot(
+              -120 + 24 * i,
+              words(-89, i, 10, milk, 600, cond) + (i === 10 ? '' : rot(12, path('M-2 -91H2L0 -86Z', red)))
+            )
+          ) +
+          scaleMarks(80, 60, 4, 0.72, ink, 5, 6, 1.25) +
+          divePlots(65, jet, lume, [6]) +
+          rolex(-35, ink, 'OYSTER PERPETUAL', 0.86) +
+          words(-21, 'YACHT-MASTER II', 4.5, red, 700) +
+          register(0, 52, 22, 'second', paper, blue, ink) +
+          swiss(94, ink) +
+          move('regatta', needle(80, red, 1.4, 5) + path('M0 -87L-6 -73H6Z', red)) +
+          mercedes(73, false, null) +
+          chronoHand(99, red, 'countdown') +
+          glass(101)
+        );
+      }
+      function portugieser() {
+        return (
+          watch('#f7f6f1', 116, strap('#152638'), steel, null, pushers(130, 52, steel, 17)) +
+          scaleMarks(115, 240, 3, 0.45, cobalt, 4, 6, 0.78) +
+          hourRing((i) => words(-105, i * 5, 6, cobalt, 600, cond)) +
+          numbers(85, 21, '#123766', [12, 6], sans, 500, 0.62) +
+          repeat(60, (i) => c(...point(i * 6, 97), 1.2, cobalt)) +
+          register(0, -57, 30, 'elapsedMins', paper, cobalt, cobalt, 30, 3) +
+          register(0, 57, 30, 'second', paper, cobalt, cobalt) +
+          label(48, -6, 'IWC', 12, ink, 600, serif, 33) +
+          label(48, 4, 'SCHAFFHAUSEN', 4.3, ink, 600) +
+          label(-46, -4, 'CHRONOGRAPH', 4.5, ink, 500) +
+          label(-46, 4, 'AUTOMATIC', 4.5, ink) +
+          hands(97, '@blueSteel', 'leaf', null, null, 11) +
+          chronoHand(109, cobalt) +
+          glass(116)
+        );
+      }
+      function typeXX() {
+        return (
+          strap('#96512f') +
+          lugs() +
+          pushers(122, 62, steel, 30, 23, 22) +
+          crown(136, 0, 20, 36) +
+          disc(128, '@mirror', ink, 1) +
+          flutes(128, 5, 140, bright) +
+          disc(123, '@link', ink, 1) +
+          hourRing((i) =>
+            i === 12
+              ? path('M-8 -120H8L0 -106Z', ink)
+              : i % 2
+                ? c(0, -113, 1.8, ink)
+                : words(-113, i * 5, 15, ink, 500, cond, 18)
+          ) +
+          dial(103, '#090a0d') +
+          scaleMarks(100, 240, 3, 0.45, milk, 4, 6, 0.85) +
+          scaleMarks(101, 12, 11, 1.2, milk) +
+          numbers(78, 21, lume, [3, 6, 9], sans, 600, 0.66) +
+          script(-54, 'Breguet', 11, milk, 48) +
+          register(-55, 0, 22, 'second', jet, milk, milk, 60, 3, ink) +
+          register(51, 0, 31, 'elapsed15', jet, milk, lume, 15, 3, ink) +
+          register(0, 52, 23, 'elapsedHours', jet, milk, milk, 12, 6, ink) +
+          rot(-45, windowDate(0, 85, 16, 12, ink, milk, 'day', 9, jet)) +
+          hands(91, lume, 'syringe', lume, null, 10) +
+          chronoHand(99, milk) +
+          glass(103)
+        );
+      }
+      function jorgGray() {
+        const seal =
+          repeat(5, (i) => rot(72 * i, path('M-7 -7L0 -20L7 -7Z', 'none', milk, 1) + c(0, -20, 1.7, ink, milk, 0.65))) +
+          disc(12, jet, bright, 1) +
+          disc(9, 'none', milk, 0.6) +
+          path('M-6 -5H6V2L0 7L-6 2Z', milk) +
+          repeat(5, (i) => line(i * 2 - 4, -1, i * 2 - 4, 3, ink, 0.8));
+        return (
+          watch('#111112', 114, strap('#1e1918'), steel, null, pushers(126, 62, steel, 28, 22, 22)) +
+          scaleMarks(112, 120, 3, 0.5, '#aaa', 2, 6, 0.78) +
+          hourRing((i) => words(-103, i * 5, 5.8, milk, 500, cond) + words(-93, i, 7, milk, 600, cond)) +
+          batons(85, 17, 6, bright, milk, [12]) +
+          path('M-9 -71H9L0 -84Z', milk) +
+          at(0, -48, seal, 0.82) +
+          register(-46, 0, 23, 'elapsed60', jet, milk, milk) +
+          register(46, 0, 23, 'day24', jet, milk, milk, 24, 4) +
+          register(0, 48, 23, 'second', jet, milk, red) +
+          rot(-45, windowDate(0, 72, 16, 13, paper, ink, 'day', 10)) +
+          label(-42, 45, 'JORG GRAY', 4.5, milk, 500, serif, 28) +
+          hands(88, steel, 'sword', milk, null, 12) +
+          chronoHand(93, milk) +
+          glass(114)
+        );
+      }
+
+      // Calendars, off-axis indications and lunar discs
+      function moonDisk(x, y, k = 1) {
+        const stars = repeat(22, (i) => c(...point(i * 137, 8 + (i % 6) * 3.9), 0.4 + (i % 3) * 0.21, ivory));
+        const face =
+          disc(10, gold) +
+          c(-3, -1, 1, ink) +
+          c(3, -1, 1, ink) +
+          path('M-4 4Q0 7 4 4M1 -2L-1 2H1', 'none', '#8b6020', 0.73);
+        const opening = 'M-29 -8A30 30 0 0 1 29 -8Q18 -15 9 -5Q0 -11 -9 -5Q-18 -15 -29 -8Z';
+        return at(
+          x,
+          y,
+          path(opening, navy, steel, 1.5) +
+            clipped('phases', path(opening, ink), move('moon', stars + ends(at(0, -19, face)))),
+          k
+        );
+      }
+      function patek() {
+        const f = '#584732';
+        return (
+          watch('#fff7e4', 109, strap('#61391f'), gold, null, pushers(125, 53, gold, 20, 16, 34)) +
+          scaleMarks(106, 240, 4, 0.45, f, 4, 7, 0.7) +
+          disc(98, 'none', f, 0.72) +
+          disc(92, 'none', f, 0.65) +
+          repeat(24, (i) => rot(i * 15, words(-95, i ? Math.round(1440 / i) : 'BASE', 4.6, f, 500, cond, 9))) +
+          batons(88, 21, 4, gold, null, [3, 4, 5, 6, 7, 8, 9, 12]) +
+          both(at(3, 0, baton(88, 21, 4, gold, null))) +
+          windowDate(-17, -53, 29, 12, paper, ink, 'week', 9, gold) +
+          windowDate(17, -53, 29, 12, paper, ink, 'month', 9, gold) +
+          words(-37, 'PATEK PHILIPPE', 7, ink, 600, serif, 62) +
+          words(-30, 'GENEVE', 5, ink, 600, serif) +
+          register(-54, 0, 26, 'second', paper, f, ink, 60, 6, gold) +
+          register(54, 0, 26, 'elapsedMins', paper, f, ink, 30, 6, gold) +
+          at(-57, 40, disc(6, navy, gold, 1) + move('day24', path('M-5 0A5 5 0 0 0 5 0Z', ivory))) +
+          c(57, 40, 6, paper, gold, 1) +
+          live('leap', 57, 40, 8, f) +
+          at(
+            0,
+            48,
+            disc(38, paper, gold, 0.9) +
+              repeat(31, (i) => rot((i * 360) / 31, words(-33, i + 1, 6, f, 500, cond, 6))) +
+              moonDisk(0, 4, 0.91) +
+              move('calendar', needle(29, ink, 1, 4)) +
+              cap(2.5, gold)
+          ) +
+          hands(91, gold, 'leaf', null, null, 8) +
+          chronoHand(99, ink) +
+          glass(109)
+        );
+      }
+      function villeret() {
+        return (
+          watch('#fdfbf4', 110, strap('#291e1b')) +
+          disc(116, 'none', bright, 4) +
+          disc(92, 'none', '#918978', 0.46) +
+          repeat(31, (i) =>
+            rot((i * 360) / 31, i % 2 ? c(0, -99, 1.3, cobalt) : words(-99, i + 1, 8, cobalt, 600, serif))
+          ) +
+          romans(78, 23, jet, [6], 0.71) +
+          words(-50, 'BLANCPAIN', 9, ink, 600, serif, 60) +
+          words(-41, 'JB  1735', 5.2, ink, 600, serif) +
+          windowDate(-17, -25, 27, 12, paper, ink, 'week', 9) +
+          windowDate(17, -25, 27, 12, paper, ink, 'month', 9) +
+          at(
+            0,
+            46,
+            disc(27, paper, steel, 1) +
+              scaleMarks(25, 60, 2, 0.4, ink, 5, 3, 0.8) +
+              moonDisk(0, 7, 0.74) +
+              words(14, 'AUTOMATIC', 4, ink) +
+              move('second', needle(23, ink, 1, 6)) +
+              cap(2)
+          ) +
+          move(
+            'calendar',
+            path('M0 3Q-4 -18 0 -35T0 -69Q-2 -79 0 -94', 'none', cobalt, 1.45) + path('M0 -96L-4 -85H4Z', cobalt)
+          ) +
+          hands(87, steel, 'leaf', null, null, 10) +
+          glass(110)
+        );
+      }
+      function lange() {
+        const f = '#302921';
+        const main =
+          disc(64, paper, gold, 0.9) +
+          disc(61, 'none', f, 0.5) +
+          scaleMarks(61, 60, 3.7, 0.65, f, 5, 6, 1.1) +
+          hourRing((i) => (i % 3 ? path('M0 -54L2.6 -48L0 -42L-2.6 -48Z', gold) : '')) +
+          romans(46, 16, f, [1, 2, 4, 5, 7, 8, 10, 11]) +
+          words(27, 'Glashütte i/SA', 5.4, f, 500, serif, 41) +
+          hands(56, gold, 'leaf', null, null, 9);
+        return (
+          watch('#eeeae0', 111, strap('#44231b'), gold, null, rot(-58, crown(127, 0, 13, 22, gold))) +
+          words(-89, 'A. LANGE & SÖHNE', 9, f, 600, serif, 96) +
+          words(-79, 'GLASHÜTTE I/SA', 5.2, f, 600, serif, 54) +
+          at(-40, -2, main) +
+          register(38, 57, 32, 'second', paper, f, gold, 60, 4, gold) +
+          at(
+            48,
+            -50,
+            box(0, 0, 55, 35, gold, 1, f, 0.8) +
+              both(box(12.7, 0, 23, 27, '#fffefa', 0, f, 0.65)) +
+              live('tens', -12.7, 0, 26, f, 500, serif) +
+              live('units', 12.7, 0, 26, f, 500, serif)
+          ) +
+          at(
+            54,
+            0,
+            arc(33, 61, 117, f, 0.72) +
+              repeat(7, (i) => rot(61 + i * 9.3, line(0, -33, 0, -29, f, 0.8))) +
+              label(28, -23, 'AUF', 6, f, 600, serif) +
+              label(28, 22, 'AB', 6, f, 600, serif) +
+              move('power', blade(35, 5, gold, 'leaf')) +
+              cap(2.2, gold)
+          ) +
+          label(-33, 73, 'DOPPELFEDERHAUS', 5, f, 600, serif, 60) +
+          label(-32, 80, 'MADE IN GERMANY', 4.5, f, 500, serif) +
+          glass(111)
+        );
+      }
+      function marine() {
+        const gilt = '#e9bd8c';
+        return (
+          watch('#111115', 110, strap('#141414'), rose) +
+          flutes(125, 5, 112, rose) +
+          scaleMarks(107, 60, 3, 0.6, gilt, 5, 4, 1.2) +
+          romans(88, 30, gilt, [6], 0.6) +
+          label(-43, -7, 'ULYSSE', 9, milk, 600, serif, 40) +
+          label(43, -7, 'NARDIN', 9, milk, 600, serif, 40) +
+          label(-43, 3, 'LE LOCLE', 5, milk, 600, serif, 30) +
+          label(43, 3, 'SUISSE', 5, milk, 600, serif, 30) +
+          at(
+            0,
+            -46,
+            disc(23, jet, rose, 0.7) +
+              arc(20, -78, 78, gilt, 0.8) +
+              repeat(7, (i) => rot(-78 + i * 26, line(0, -20, 0, -16, gilt, 1))) +
+              label(-13, 4, 'HAUT', 4, milk) +
+              label(13, 4, 'BAS', 4, milk) +
+              words(12, 'RÉSERVE', 4.5, gilt) +
+              move('charge', needle(19, gilt, 1.6, 5)) +
+              cap(2, rose)
+          ) +
+          register(0, 51, 35, 'second', jet, gilt, gilt, 60, 6, rose) +
+          words(40, '1846', 7, red, 600, serif) +
+          words(59, 'CHRONOMETER', 4.5, milk, 600) +
+          windowDate(0, 74, 15, 12, paper, ink, 'day', 9, rose) +
+          swiss(101, gilt) +
+          hands(99, rose, 'leaf', null, null, 10) +
+          glass(110)
+        );
+      }
+      function nomos() {
+        const jade = '#8bbcaf';
+        return (
+          strap('#201f20', 106) +
+          ends(box(0, -123, 128, 50, 'none', 9, steel, 5)) +
+          crown(132, 0, 13, 25) +
+          roundCase(117) +
+          dial(117, '#f7f6f0') +
+          repeat(60, (i) => c(...point(6 * i, 108), i % 5 ? 1 : 0, ink)) +
+          hourRing((i) => words(-107, i * 5, 7, ink, 500, sans, 9), [6]) +
+          hourRing((i) => c(0, -88, i % 3 ? 1.6 : 3.1, i % 3 ? ink : jade), [6]) +
+          label(-47, -11, 'N O M O S', 8, ink, 500, sans, 42) +
+          label(-47, -3, 'GLASHÜTTE', 4.6, ink, 500, sans, 33) +
+          at(16, -46, disc(13, jade, steel, 0.9) + move('charge', path('M-6 -11A12.6 12.6 0 0 1 5 -11L0 -3Z', red))) +
+          at(
+            0,
+            48,
+            disc(29, '#edece9') +
+              scaleMarks(27, 12, 5, 0.64, ink) +
+              move('second', needle(22, red, 1.45, 8)) +
+              cap(2, red)
+          ) +
+          windowDate(0, 95, 19, 18, paper, ink, 'day', 15) +
+          timeHands(needle(67, ink, 2.8, 1), needle(102, ink, 2, 1), null, cap(4.6, ink)) +
+          glass(117)
+        );
+      }
+
+      // Field, aviation and everyday watches
+      function hamilton(key) {
+        const king = key === 'kingkhaki',
+          cream = king ? milk : '#eed8a2';
+        return (
+          watch(
+            '#141517',
+            111,
+            strap(king ? '#582d1c' : '#575b43', 126, king ? 'leather' : 'canvas'),
+            steel,
+            null,
+            king ? guards() : ''
+          ) +
+          scaleMarks(108, 60, 6, 1.15, milk, 5, 9, 1.9) +
+          (king ? disc(70, 'none', '#404040', 1.1) : hourRing(() => path('M-4 -99H4L0 -92Z', cream))) +
+          numbers(81, king ? 21 : 20, milk, king ? [12] : [], sans, 600, 0.58) +
+          repeat(12, (i) =>
+            king && i === 0 ? '' : label(...point(i * 30, 58), i ? i + 12 : 24, 10, milk, 500, cond)
+          ) +
+          (king
+            ? windowDate(0, -92, 71, 15, paper, ink, 'weekday', 9.5) +
+              windowDate(0, -76, 23, 15) +
+              words(41, 'KHAKI', 6, milk, 600)
+            : '') +
+          words(-35, 'HAMILTON', 8, milk, 600, sans, 56) +
+          words(king ? 33 : 39, king ? 'AUTOMATIC' : 'MECHANICAL', 5, milk) +
+          swiss(100) +
+          timeHands(
+            blade(69, 11, steel, 'syringe', cream),
+            blade(100, 8, steel, 'syringe', cream),
+            needle(105, milk, 1.3, 26) + path('M0 -104L-4 -83H4Z', king ? red : cream)
+          ) +
+          glass(111)
+        );
+      }
+      function bigPilot() {
+        return (
+          strap('#4e2e22', 126) +
+          lugs() +
+          ends(both(c(34, -164, 8, steel, ink, 0.8))) +
+          at(
+            138,
+            0,
+            box(-11, 0, 25, 16, steel) +
+              path('M-15 0Q-9 -21 4 -21Q13 -20 13 0Q13 20 4 21Q-9 21 -15 0Z', '@side', ink, 0.7) +
+              repeat(11, (i) => {
+                const y = i * 3.45 - 17.25;
+                return line(-13 + Math.abs(y) * 0.52, y, 13 - Math.abs(y) * 0.24, y, ink, 0.8);
+              })
+          ) +
+          roundCase(110) +
+          dial(110, '#111216') +
+          scaleMarks(107, 60, 7, 1.45, milk, 5, 12, 3.4) +
+          numbers(81, 21, milk, [12], sans, 600, 0.61) +
+          path('M-10 -73L0 -90L10 -73Z', lume) +
+          both(c(12, -83, 1.65, lume)) +
+          words(-54, 'IWC', 14, milk, 600, serif, 42) +
+          words(-43, 'SCHAFFHAUSEN', 5.5, milk, 500, sans, 51) +
+          words(48, 'AUTOMATIC', 6, milk, 500, sans, 38) +
+          swiss(94) +
+          timeHands(blade(71, 13, steel, 'sword'), blade(100, 9, steel, 'sword'), needle(103, bright, 1.5, 31)) +
+          glass(110)
+        );
+      }
+      function bellRoss() {
+        return (
+          strap('#15161a', 166, 'rubber') +
+          crown(137, 0, 18, 37, jet) +
+          box(0, 0, 266, 266, jet, 22, '#080809', 1) +
+          box(0, 0, 258, 258, '#262729', 20) +
+          box(0, 0, 258, 258, '@grain', 20) +
+          ends(both(screw(106, 106, 9, 42, jet))) +
+          disc(119, jet, '#08080b', 2) +
+          dial(107, '#0c0d11') +
+          scaleMarks(104, 60, 4, 0.84, milk, 5, 6, 1.2) +
+          batons(94, 22, 7, milk, milk, [12, 3, 6, 9]) +
+          numbers(82, 30, milk, [1, 2, 4, 5, 7, 8, 10, 11], sans, 500, 0.71) +
+          words(-41, 'Bell & Ross', 10, milk, 600, sans, 61) +
+          words(41, 'AUTOMATIC', 6, milk) +
+          words(51, '100m / 330ft', 5, milk) +
+          c(57, 57, 9, '#1c1d1e', jet, 1) +
+          live('day', 57, 57, 10, milk) +
+          swiss(95) +
+          hands(98, milk, 'baton', lume, milk, 11) +
+          glass(108)
+        );
+      }
+      function panerai(key) {
+        const rad = key === 'radiomir';
+        const cushion =
+          'M-115 -97Q-120 -126 -89 -118Q0 -106 89 -118Q120 -126 115 -97Q128 0 115 97Q120 126 89 118Q0 106 -89 118Q-120 126 -115 97Q-128 0 -115 -97Z';
+        const lock =
+          path('M105 -65H129Q166 0 129 65H105V25H137V-25H105Z', '@brush', ink, 1) +
+          ends(screw(122, -46, 5)) +
+          screw(142, 0, 5) +
+          path('M135 3L145 -5L148 2L139 50L128 55Z', steel, ink, 0.8);
+        const plots = [12, 3, 6, 9];
+        return at(
+          rad ? 0 : -9,
+          0,
+          strap(rad ? '#433329' : '#141414', 144, rad ? 'leather' : 'rubber') +
+            (rad ? ends(box(0, -123, 153, 36, 'none', 10, steel, 5)) : lugs(steel, 74, 144)) +
+            path(cushion, rad ? '@mirror' : '@brush', ink, 1) +
+            crown(131, 0, 17, 32) +
+            (rad ? '' : lock) +
+            roundCase(104, steel, 119) +
+            dial(104, '#0c0d10') +
+            batons(95, 23, 6.5, ivory, ivory, plots) +
+            numbers(
+              80,
+              32,
+              ivory,
+              rad ? [1, 2, 4, 5, 7, 8, 9, 10, 11] : [1, 2, 3, 4, 5, 7, 8, 9, 10, 11],
+              sans,
+              500,
+              0.66
+            ) +
+            words(-46, rad ? 'RADIOMIR' : 'LUMINOR', 9, ivory, 500, sans, 59) +
+            words(-35, rad ? 'BLACK SEAL' : 'MARINA', 7.6, ivory, 500, sans, rad ? 62 : 41) +
+            words(35, 'PANERAI', 9, ivory, 500, sans, 58) +
+            (rad
+              ? words(47, 'OP', 8, ivory, 700, sans, 20)
+              : words(46, 'AUTOMATIC', 6, ivory) + windowDate(78, 0, 19, 15, ink, ivory, 'day', 12, jet)) +
+            at(
+              -66,
+              0,
+              scaleMarks(22, 4, 7, 2.5, ivory) + move('second', needle(21, rad ? ivory : '#419edd', 2.6, 6)) + cap(2)
+            ) +
+            swiss(99, ivory) +
+            hands(91, steel, 'baton', ivory, null, 11) +
+            glass(104),
+          rad ? 1 : 0.97
+        );
+      }
+      function mondaine() {
+        return (
+          watch('#fbfaf7', 112, strap('#191a1b')) +
+          scaleMarks(109, 60, 11, 3.4, ink, 5, 31, 10) +
+          words(-45, 'MONDAINE', 9.5, ink, 700, sans, 59) +
+          words(-34, 'SBB  CFF  FFS', 5.5, ink, 600, sans, 41) +
+          swiss(70, ink) +
+          timeHands(
+            blade(64, 13, ink, 'stick'),
+            blade(99, 8.5, ink, 'stick'),
+            needle(80, '#d5161a', 3.3, 41) + c(0, -80, 10.5, '#d5161a'),
+            disc(5, '#cf1016') + disc(1.4, steel)
+          ) +
+          glass(112)
+        );
+      }
+      function daily(key) {
+        const timex = key === 'timexindiglo',
+          casio = key === 'casiomq24',
+          swatch = key === 'swatch',
+          braun = key === 'braun';
+        const m = casio || swatch ? jet : steel;
+        const bn = timex ? strap('#6a381e') : braun ? strap('#493124') : strap('#101113', 136, 'rubber');
+        const bezel = m === jet ? disc(126, jet, ink, 1) + disc(121, '#111214') + disc(114, jet) : roundCase(111);
+        return (
+          bn +
+          (swatch ? ends(repeat(4, (i) => box(i * 36 - 54, -129, 25, 33, jet, 4))) : lugs(m)) +
+          crown(130, 0, 14, 27, m) +
+          bezel +
+          dial(110, timex ? '#f8f9f1' : '#fbfbfa') +
+          (timex ? group(disc(110, '#58f3ef'), 'data-light="" opacity="0"') : '') +
+          scaleMarks(107, 60, braun ? 6 : 4.5, casio ? 1.5 : 0.9, ink, 5, braun ? 12 : 8, braun ? 3.6 : 2) +
+          numbers(
+            81,
+            timex ? 28 : braun ? 16 : 24,
+            ink,
+            timex || swatch ? [3] : [],
+            timex ? serif : sans,
+            braun ? 500 : 600,
+            0.57
+          ) +
+          (timex
+            ? words(-42, 'TIMEX', 12, ink, 700, sans, 46) +
+              words(39, 'INDIGLO', 7, '#177178', 600) +
+              words(49, 'WR 30 M', 5, ink)
+            : casio
+              ? words(-42, 'CASIO', 10, ink, 700, sans, 47) +
+                words(-31, 'QUARTZ', 6, ink, 500) +
+                words(43, 'WATER RESIST', 5, ink, 600)
+              : swatch
+                ? words(-46, 'swatch', 12, ink, 600, sans, 47) + words(-35, 'SWISS', 5, ink, 600)
+                : words(44, 'BRAUN', 10, ink, 700, sans, 43)) +
+          (swatch || timex ? windowDate(75, 0, 46, 17, paper, ink, 'weekDate', 11) : '') +
+          timeHands(
+            blade(68, braun ? 7 : 9, ink, braun ? 'stick' : 'baton', swatch ? lume : null),
+            blade(98, 5.8, ink, braun ? 'stick' : 'baton', swatch ? lume : null),
+            needle(102, timex ? red : braun ? '#fcbb00' : ink, braun ? 2 : 1.5, 28),
+            cap(4, braun ? '#ffcc00' : jet)
+          ) +
+          glass(110)
+        );
+      }
+
+      // Electronic displays. One definition of each segment outline per digit.
+      function digit(x, y, k, slot, fg = ink) {
+        const bars = ['M2 0L4 -2H18L20 0L17 2H5Z', 'M21 1L23 3V17L21 19L19 17V4Z'];
+        const a = path(bars[0], fg),
+          b = path(bars[1], fg);
+        return at(
+          x,
+          y,
+          trans(
+            'skewX(-5)',
+            group(
+              a + b + at(0, 20, b) + at(0, 40, a) + at(-20, 20, b) + at(-20, 0, b) + at(0, 20, a),
+              `data-digit="${slot}"`
+            )
+          ),
+          k
+        );
+      }
+      function lcd(key) {
+        const g = key === 'gshock';
+        const body = 'M-114 -121H114L144 -80V80L114 121H-114L-144 80V-80Z';
+        const rim = 'M-99 -92H99L124 -64V64L99 92H-99L-124 64V-64Z';
+        const control = ends(at(-143, -53, box(0, 0, 14, 26, '@polish', 4, ink, 0.9)));
+        const blue = g ? '#bcd9db' : '#599fe7';
+        const strapBody = ends(
+          box(0, -130, 186, 98, jet, 14) + repeat(3, (i) => box(0, -126 - i * 18, 174, 12, '#151519', 3, '#323338', 2))
+        );
+        const panel =
+          path(rim, '#08090a', '#07090a', 6) +
+          path(rim, '#101114', g ? '#ede0b6' : '#3063ab', g ? 1.5 : 4) +
+          trans('scale(.963)', path(rim, 'none', g ? '#b84935' : '#284c85', 1.5));
+        const shell = g
+          ? path(body, jet, ink, 9) +
+            path(body, '#232426', '#3d4045', 2) +
+            ends(both(path('M115 32L147 25V82L112 125L88 97Z', jet, ink, 1.4))) +
+            words(-107, 'P R O T E C T I O N', 11, '#ababaa', 700, sans, 129) +
+            words(108, 'G-SHOCK', 15, '#b7b8b9', 700, sans, 102)
+          : trans(
+              'scale(1 .93)',
+              path(body, jet, ink, 2) + trans('scale(.954)', path(body, '#292a2e', '#414349', 1.4))
+            ) + ends(both(path('M117 75L142 64L112 108L93 92Z', '#18191c')));
+        const legends = g
+          ? label(-55, -69, 'CASIO', 14, milk, 700, sans, 62) +
+            label(34, -69, 'WATER   20BAR   RESIST', 8.3, '#ebd490', 700, sans, 107) +
+            label(-68, 71, 'ILLUMINATOR', 7.5, '#f4d694', 700, sans, 50) +
+            label(34, 71, 'SHOCK RESIST', 9, milk, 600, sans, 82) +
+            label(-103, -47, 'ADJUST', 5.5, milk, 500, sans, 26) +
+            label(103, -47, 'START•STOP', 5.5, milk, 500, sans, 28) +
+            label(-103, 49, 'MODE', 6, milk) +
+            label(103, 49, 'LIGHT', 6, milk)
+          : label(-54, -68, 'CASIO', 15, milk, 800, sans, 66) +
+            label(59, -68, 'F-91W', 13, blue, 700, sans, 53) +
+            label(-65, -50, 'LIGHT', 7, blue, 700) +
+            label(33, -50, 'ALARM  CHRONOGRAPH', 7.6, '#eaca65', 700, sans, 99) +
+            label(-55, 50, 'MODE', 7, blue, 700) +
+            label(54, 50, 'ALARM ON-OFF/24HR', 7, milk, 600, sans, 90) +
+            label(-46, 68, 'WATER', 11, milk, 700, sans, 47) +
+            label(46, 68, 'RESIST', 11, milk, 700, sans, 47) +
+            box(0, 68, 33, 17, 'none', 8, red, 2) +
+            words(68, 'WR', 12, red, 700, sans, 22);
+        const display =
+          box(0, 0, 183, 91, '#161619', 9, '#ababaa', 1.6) +
+          box(0, 0, 176, 84, '#838784', 7, '#090909', 2.6) +
+          box(0, 0, 169, 76, '#b6bfb1', 5, '#696e66', 1.6) +
+          group(box(0, 0, 169, 76, '#9eead4', 5), 'data-light="" opacity="0"') +
+          live('mode', -61, -22, 10, ink, 600, cond) +
+          live('shortDay', 1, -23, 17, ink, 600, cond) +
+          live(g ? 'monthDay' : 'day', 55, -23, 15, ink, 600, cond) +
+          path('M-77 -6H-71L-68 -9V-2L-71 -5H-77ZM-66 -8Q-64 -5 -66 -2', ink, ink, 0.9) +
+          digit(-63, -6, 0.86, 0) +
+          digit(-39, -6, 0.86, 1) +
+          c(-13, 3, 2.3, ink) +
+          c(-15, 20, 2.3, ink) +
+          digit(-6, -6, 0.86, 2) +
+          digit(18, -6, 0.86, 3) +
+          digit(43, 6, 0.56, 4) +
+          digit(60, 6, 0.56, 5);
+        return (
+          strapBody +
+          control +
+          (g ? trans('scale(-1 1)', control) : box(141, 52, 15, 28, '@polish', 4)) +
+          shell +
+          panel +
+          trans(g ? 'scale(.961 1.12)' : 'scale(1 .92)', display) +
+          legends +
+          path(rim, '@shine')
+        );
+      }
+      function bigTic() {
+        return (
+          bracelet('polished', 158) +
+          crown(134, 0, 18, 36) +
+          pushers(122, 59, steel, 25, 14, 16) +
+          roundCase(106) +
+          dial(106, '#121415') +
+          digit(-73, -56, 2.8, 4, '#a2a591') +
+          digit(9, -56, 2.8, 5, '#a2a591') +
+          words(-79, 'F O S S I L', 10, milk, 600) +
+          words(78, 'BIG TIC', 7, milk) +
+          hands(95, bright, 'baton', lume, null, 10) +
+          glass(106)
+        );
+      }
+      function apple() {
+        const rings = ['#fe1856', '#9afa19', '#19e5f6']
+          .map((f, i) => {
+            const r = 72 - i * 17;
+            return (
+              disc(r, 'none', f + '47', 15) +
+              group(arc(r, 0, 359.99, f, 15), `stroke-linecap="round" data-ring="${i}"`) +
+              at(0, -r, path('M-5 0H5M0 -4L5 0L0 4', 'none', ink, 1.7))
+            );
+          })
+          .join('');
+        return (
+          strap('#222328', 183, 'rubber') +
+          crown(123, -54, 19, 50, jet) +
+          box(118, 59, 9, 66, jet, 5) +
+          box(0, 0, 243, 290, jet, 57, ink, 1) +
+          box(0, 0, 233, 280, '#030305', 53, '#444547', 1) +
+          rings +
+          live('week', -67, -100, 11, '#f65a69') +
+          live('day', -67, -82, 19, milk) +
+          at(66, -90, disc(16, '#21242a') + disc(10, 'none', '#bedf76', 2) + words(0, '81', 9, milk)) +
+          live('move', -47, 103, 17, '#fe1856', 600) +
+          live('exercise', 0, 103, 17, '#9afa19', 600) +
+          live('stand', 46, 103, 17, '#19e5f6', 600) +
+          move('hour', box(0, -32, 9, 60, milk, 5)) +
+          move('minute', box(0, -43, 6, 82, milk, 3)) +
+          move('second', needle(89, '#ffa816', 1.9, 22)) +
+          disc(6, milk) +
+          disc(3, '#ffa816') +
+          disc(1.7, ink) +
+          box(0, 0, 229, 277, '@shine', 52)
+        );
+      }
+
+      // Open movements. Each bridge has its own axis inside the revolving assembly.
+      function wheel(x, y, r, m, role = 'gear') {
+        const gear =
+          disc(r, 'none', m, 2) +
+          scaleMarks(r + 1.9, 36, 3.1, 1.3, m) +
+          disc(r - 3, 'none', m, 0.6) +
+          repeat(6, (i) => rot(i * 60, box(0, -r / 2, 1.9, r - 5, m, 0.4))) +
+          cap(3, m);
+        return at(x, y, role ? move(role, gear) : gear);
+      }
+      function movement(count) {
+        return (
+          disc(104, '#111114') +
+          repeat(count, (i) => {
+            const [x, y] = point(i * 137, 22 + (i % 5) * 16);
+            const m = [bright, steel, gold, jet][i % 4];
+            return at(
+              x,
+              y,
+              disc(19, jet, '#888', 1.2) + wheel(0, 0, 16, m, i === 4 ? 'gear' : null) + c(0, 0, 1.8, '@ruby')
+            );
+          }) +
+          repeat(count === 14 ? 7 : 5, (i) =>
+            rot(
+              (i * 360) / (count === 14 ? 7 : 5),
+              path('M-27 -84L-9 -90L7 -51L-11 -22L-17 -33L-6 -52Z', '@brush', ink, 1.2) +
+                path('M-21 -81L-13 -83L2 -52L-12 -30', 'none', '#343438', 2.4) +
+                screw(-13, -74, 3, i * 71) +
+                c(-9, -40, 2.7, '@ruby', steel, 0.6)
+            )
+          )
+        );
+      }
+      function freak() {
+        const bridge =
+          path(
+            'M-14 48Q-38 33 -22 12L-17 -35L-7 -78L0 -90L7 -78L17 -35L22 12Q38 33 14 48L0 57Z',
+            '@mirror',
+            bright,
+            0.8
+          ) +
+          path('M-11 -22L0 -78L11 -22L0 20Z', '#1f2126', jet, 3) +
+          wheel(0, -34, 14, bright, 'gear') +
+          wheel(0, 0, 17, steel, 'train') +
+          path('M-10 -52L-3 -82L0 -88L3 -82L10 -52L0 -73Z', milk, steel, 1) +
+          at(
+            0,
+            34,
+            disc(25, jet, steel, 2) +
+              move(
+                'balance',
+                repeat(5, (i) => disc(6 + i * 3, 'none', '#788096', 0.9)) +
+                  repeat(4, (i) => rot(i * 90, box(0, -13, 2, 23, steel) + c(0, -22, 2.7, rose))) +
+                  disc(21, 'none', bright, 1.5)
+              ) +
+              cap(5, rose)
+          ) +
+          path('M-18 46L-10 52H10L18 46L12 56H-12Z', lume) +
+          both(screw(16, 7, 3));
+        return (
+          strap('#171719', 135, 'rubber') +
+          lugs(jet) +
+          crown(132, 0, 16, 30, jet) +
+          roundCase(108, jet) +
+          disc(117, 'none', '@grain', 12) +
+          dial(108, '@black') +
+          disc(88, 'none', '#4d4d4f', 0.85) +
+          hourRing((i) =>
+            i === 12 ? words(-99, 'ULYSSE  ⚓  NARDIN', 5, milk, 500, serif, 64) : box(0, -97, 2.3, 16, lume)
+          ) +
+          move(
+            'hour',
+            disc(85, '@ceramic') +
+              scaleMarks(82, 120, 3, 0.7, '#777') +
+              wheel(0, -29, 40, jet, 'train') +
+              path('M-17 -62L0 -80L17 -62L0 -67Z', lume, bright, 1) +
+              wheel(-28, 30, 39, '@brush', 'gear') +
+              wheel(34, 31, 29, steel, 'train') +
+              both(screw(58, -25, 2.7))
+          ) +
+          move('minute', bridge) +
+          cap(5.6) +
+          glass(108)
+        );
+      }
+      function hublot() {
+        const ruby = '#c71020';
+        return (
+          strap('#18181a', 153, 'rubber') +
+          ends(
+            path('M-94 -70L-80 -146H80L94 -70Z', ruby, '#531316', 1.3) +
+              box(0, -137, 147, 13, '#7c0a13', 3) +
+              both(screw(52, -136, 4))
+          ) +
+          both(box(124, 0, 26, 90, jet, 8, ink, 1)) +
+          pushers(125, 60, jet, 27, 29, 22) +
+          crown(144, 0, 16, 32, jet) +
+          disc(129, '@ruby', '#3b0809', 1.3) +
+          disc(124, ruby, '#ff7377', 1) +
+          disc(114, 'none', '@shine', 19) +
+          repeat(6, (i) =>
+            rot(i * 60, at(0, -114, disc(7, steel, ink, 0.9) + path('M-3 -4V4M3 -4V4M-3 0H3', 'none', ink, 1.6)))
+          ) +
+          movement(14) +
+          disc(96, 'none', ink, 15) +
+          scaleMarks(101, 60, 5, 0.84, milk, 5, 9, 1.5) +
+          numbers(78, 21, '#f53538', [1, 3, 5, 7, 9, 11], sans, 700, 0.55) +
+          batons(86, 17, 7, jet, '#ef2c36', [12, 2, 3, 4, 6, 8, 9, 10]) +
+          box(0, -48, 50, 12, ink) +
+          words(-48, 'HUBLOT', 9, milk, 600, sans, 44) +
+          register(-52, 0, 22, 'second', jet, milk, red) +
+          register(49, 0, 31, 'elapsed60', jet, milk, red, 60, 6) +
+          windowDate(71, 0, 13, 10, paper, ink, 'day', 8) +
+          hands(86, jet, 'baton', red, null, 11) +
+          chronoHand(96, red) +
+          glass(102)
+        );
+      }
+      function tonneau(r, h) {
+        return `M-${r - 20} -${h}Q0 -${h + 6} ${r - 20} -${h}Q${r + 18} 0 ${r - 20} ${h}Q0 ${h + 6} -${r - 20} ${h}Q-${r + 18} 0 -${r - 20} -${h}Z`;
+      }
+      function mille() {
+        const yellow = '#e9c628';
+        return (
+          strap('#171717', 166, 'rubber') +
+          pushers(120, 69, jet, 18, 24, 40) +
+          crown(139, 0, 28, 45, gold) +
+          box(135, 0, 7, 44, yellow, 1) +
+          path(tonneau(133, 144), jet, ink, 1) +
+          path(tonneau(128, 141), rose, bright, 1) +
+          path(tonneau(126, 139), '@silk') +
+          ends(both(screw(49, 130, 6, 28, jet) + screw(96, 108, 6, 23, jet) + screw(112, 42, 6, 66, jet))) +
+          path(tonneau(105, 113), jet, '#362b26', 2) +
+          clipped('barrel', path(tonneau(91, 98), ink), movement(20)) +
+          path(tonneau(92, 99), 'none', '#e7dfd2', 0.6) +
+          words(-105, 'RICHARD MILLE', 6.5, milk, 700, sans, 70) +
+          repeat(12, (i) => {
+            const [x, y] = point(i * 30, 1);
+            return at(x * 84, y * 93, rot(i * 30, path('M-3 -3H3L0 4Z', yellow)));
+          }) +
+          repeat(12, (i) =>
+            [0, 3, 6, 9].includes(i)
+              ? ''
+              : label(
+                  ...point(i * 30, 81),
+                  i,
+                  13,
+                  milk,
+                  700,
+                  cond,
+                  15,
+                  'stroke="#151515" stroke-width="2.3" paint-order="stroke"'
+                )
+          ) +
+          windowDate(0, -57, 38, 21, paper, ink, 'two', 18, red) +
+          windowDate(47, 52, 15, 12, ink, milk, 'monthNum', 9, bright) +
+          register(-47, 0, 25, 'second', jet, milk, milk) +
+          register(47, 0, 25, 'remaining', jet, yellow, yellow, 60, 3) +
+          register(0, 51, 24, 'elapsedHours', jet, milk, red, 12, 4) +
+          words(85, 'AUTOMATIC', 5, milk, 600) +
+          hands(89, rose, 'sword', jet, null, 13) +
+          chronoHand(98, red) +
+          path(tonneau(104, 113), '@shine')
+        );
+      }
+
+      // Public clocks and domestic mechanisms
+      function trackside() {
+        const green = '#073d31';
+        return (
+          box(0, 0, 335, 299, green, 7, '#14382e', 1.4) +
+          box(0, 0, 331, 295, '@shine', 6) +
+          disc(136, gold, ink, 1) +
+          flutes(135, 20, 104, gold) +
+          disc(115, '@gilt') +
+          dial(111, paper) +
+          scaleMarks(105, 60, 3, 0.9, ink) +
+          batons(99, 25, 8, green, milk, [12]) +
+          coronet(0, -85, 23, gold) +
+          words(-58, 'ROLEX', 15, green, 600, serif, 64) +
+          hands(93, green, 'baton', null, green, 10) +
+          glass(112)
+        );
+      }
+      function timeFinial(m) {
+        return at(
+          0,
+          -140,
+          disc(10, m) +
+            box(0, 9, 27, 5, m, 2) +
+            box(0, -9, 17, 6, m, 2) +
+            path('M0 -34Q-19 -12 0 -10Q19 -12 0 -34Z', m, ink, 0.6)
+        );
+      }
+      function spireHands(f) {
+        const spire = (h) =>
+          at(
+            0,
+            0,
+            path('M-3 21L0 34L3 21L2 -59L8 -69L0 -100L-8 -69L-2 -59Z', f) +
+              path('M0 -36Q-13 -48 0 -60Q13 -48 0 -36Z', 'none', f, 3) +
+              box(0, 16, 14, 6, f, 2),
+            h
+          );
+        return timeHands(spire(0.72), spire(1.02), null, cap(6, f));
+      }
+      function terminal() {
+        const side = at(0, 0, disc(132, '@gilt') + disc(125, '@opal') + numbers(102, 24, ink));
+        return (
+          timeFinial(gold) +
+          box(0, 0, 272, 228, '@gilt', 98, ink, 0.8) +
+          both(at(115, 0, trans('scale(.17 .63)', side))) +
+          ends(path('M-60 -108Q0 -161 60 -108Z', gold)) +
+          box(0, 132, 112, 25, '@gilt', 8) +
+          box(0, 148, 82, 22, '@gilt', 4) +
+          box(0, 164, 141, 15, gold, 4) +
+          disc(127, '@gilt', '#4b331c', 1) +
+          flutes(121, 10, 112, gold) +
+          disc(114, gold) +
+          dial(105, '@opal') +
+          scaleMarks(101, 60, 4, 2.4, '#4b2a14', 5, 5, 3.2) +
+          numbers(83, 25, '#391f12', [], serif, 500, 0.52) +
+          spireHands('#301d10') +
+          glass(105)
+        );
+      }
+      function tower() {
+        const blue = '#103669',
+          f = '#edebdf';
+        const panel =
+          disc(144, gold, ink, 1) +
+          disc(138, blue) +
+          disc(129, f, gold, 2) +
+          disc(94, 'none', blue, 3) +
+          disc(88, 'none', blue, 2) +
+          disc(82, 'none', blue, 2) +
+          disc(44, 'none', blue, 2) +
+          disc(38, 'none', blue, 2) +
+          scaleMarks(138, 60, 8, 1.1, gold, 5, 10, 3.7) +
+          scaleMarks(94, 60, 12, 0.7, blue, 5, 12, 1.9) +
+          hourRing(() => rot(15, line(0, -130, 0, -94, blue, 1.1))) +
+          hourRing((i) =>
+            words(
+              -111,
+              i === 4 ? 'IV' : roman[i],
+              36,
+              blue,
+              600,
+              serif,
+              [0, 8, 16, 26, 31, 23, 27, 34, 39, 29, 23, 30, 38][i]
+            )
+          ) +
+          repeat(24, (i) =>
+            rot(
+              15 * i,
+              path('M-5 -44Q-15 -68 0 -82Q15 -68 5 -44L0 -39Z', 'none', blue, 1.7) +
+                line(0, -82, 0, -44, blue, 0.95) +
+                c(0, -59, 3, 'none', blue, 1.2) +
+                line(0, -37, 0, -9, blue, 1.6)
+            )
+          ) +
+          repeat(12, (i) => rot(i * 30, at(0, -29, path(polygon(6, 8), blue, gold, 0.7) + disc(4, gold)))) +
+          spireHands(blue);
+        const ornament =
+          path('M10 -153H151V-11Q119 -128 10 -153Z', blue, gold, 2) +
+          at(
+            120,
+            -120,
+            disc(26, blue, gold, 1) +
+              repeat(8, (i) => rot(i * 45, path('M0 0Q-12 -9 0 -23Q12 -9 0 0Z', gold) + c(0, -11, 3.8, blue))) +
+              disc(5, gold)
+          ) +
+          repeat(4, (i) => at(65 + i * 12, -145, disc(4, gold) + disc(2, blue)));
+        return box(0, 0, 313, 313, '#85603c', 3, gold, 4) + repeat(4, (i) => rot(90 * i, ornament)) + panel;
+      }
+      // Intersect the sunrise and twilight circles with the astrolabe’s edge. Keeping the
+      // arcs inside the dial also gives exported drawings accurate geometric bounds.
+      function horizon(offset, radius, color, stroke) {
+        const rim = 126;
+        const y = (rim ** 2 + offset ** 2 - radius ** 2) / (2 * offset);
+        const x = Math.sqrt(rim ** 2 - y ** 2);
+        return path(
+          `M-${x} ${y}A${radius} ${radius} 0 ${y > offset ? 1 : 0} 1 ${x} ${y}A${rim} ${rim} 0 0 1 -${x} ${y}Z`,
+          color,
+          stroke,
+          1
+        );
+      }
+      function orloj() {
+        const brass = '#efd382';
+        const zodiac = '♈♉♊♋♌♍♎♏♐♑♒♓';
+        const astral = move(
+          'sidereal',
+          at(
+            29,
+            -18,
+            disc(75, '#0a1e4288', brass, 2) +
+              disc(56, 'none', brass, 1.2) +
+              scaleMarks(74, 72, 5, 0.65, brass, 6, 18, 1.2) +
+              repeat(12, (i) => rot(30 * i + 15, words(-64, zodiac[i], 13, brass, 400, 'Apple Symbols,serif')))
+          )
+        );
+        const sun = at(
+          0,
+          -91,
+          disc(8, gold) + repeat(14, (i) => rot((i * 360) / 14, path('M-2 -7L0 -17L2 -7Z', gold)))
+        );
+        const black = '#101b2e';
+        return (
+          disc(155, jet, gold, 4) +
+          disc(150, '#172236', brass, 1) +
+          flutes(155, 6, 95, gold) +
+          repeat(24, (i) => rot(15 * i, move('oldHours', words(-138, i || 24, 14, brass, 600, serif, 12)))) +
+          disc(127, '#1c72a1', brass, 2) +
+          disc(120, '@shine') +
+          horizon(130, 158, '#d1813a', brass) +
+          horizon(82, 87, black, brass) +
+          horizon(125, 158, 'none', brass) +
+          repeat(11, (i) => {
+            const a = (i - 5) * 15;
+            return path(`M${point(a * 1.3, 34)}Q${point(a * 1.24, 88)} ${point(a, 126)}`, 'none', brass, 0.74);
+          }) +
+          disc(109, 'none', brass, 2) +
+          disc(76, 'none', brass, 1.2) +
+          repeat(24, (i) => rot(15 * i, words(-117, roman[i % 12 || 12], 13, brass, 500, serif, 14))) +
+          label(-78, 24, 'AVRORA', 6, ink, 500, serif) +
+          label(78, 24, 'CREPVSCVLVM', 5, ink, 500, serif) +
+          disc(34, navy, brass, 1.5) +
+          path('M-28 -6L-14 -23L1 -19L11 -29L28 -9L15 -5L19 6L11 10L2 28L-10 10L-19 6Z', '#809676') +
+          astral +
+          move(
+            'lunarAngle',
+            line(0, 39, 0, -101, '#121212', 2.4) +
+              at(0, -95, disc(9, steel, black, 0.6) + move('phaseAngle', path('M0 -9A9 9 0 0 0 0 9Z', black)))
+          ) +
+          move('day24', line(0, 98, 0, -139, brass, 2) + path('M-4 -121L0 -141L5 -127Z', gold) + sun) +
+          cap(6, gold)
+        );
+      }
+      function twinbell() {
+        const handle = path('M-62 -93C-43 -123 -82 -185 0 -185S43 -123 62 -93', 'none', steel, 6);
+        const bell = at(
+          62,
+          -111,
+          rot(
+            26,
+            box(0, -2, 6, 57, steel, 2) +
+              path('M-47 0C-43 -41 42 -41 47 0Z', '@mirror', ink, 0.8) +
+              box(0, 0, 95, 4, steel, 1)
+          )
+        );
+        return at(
+          0,
+          23,
+          handle +
+            line(0, -98, 0, -133, ink, 3) +
+            box(0, -132, 25, 8, steel, 1) +
+            both(
+              line(51, -88, 59, -106, '#383736', 5) +
+                bell +
+                at(77, 120, rot(-35, box(0, 0, 8, 53, '@side', 4) + c(0, 25, 6, steel)))
+            ) +
+            roundCase(104, steel, 117) +
+            dial(104, paper) +
+            scaleMarks(99, 60, 4, 1, ink, 5, 7, 2.4) +
+            numbers(81, 28, ink, [], serif, 700) +
+            words(-39, 'Westclox', 11, ink, 600, serif, 47) +
+            rot(142, needle(89, ink, 2.2, 0)) +
+            timeHands(
+              blade(60, 10, ink, 'sword', lume),
+              blade(85, 7, ink, 'sword', lume),
+              needle(96, ink, 1.8, 50) + box(0, 31, 3, 40, red),
+              cap(6, jet)
+            ) +
+            glass(104),
+          0.93
+        );
+      }
+      function filigree(r, n) {
+        return repeat(n, (i) =>
+          rot(
+            (i * 360) / n,
+            at(
+              0,
+              -r,
+              path('M0 4C-12 -11 12 -11 0 4Q-14 -1 -9 8Q-4 9 0 4Q14 -1 9 8Q4 9 0 4Z', 'none', '#81531e', 0.65) +
+                c(0, -1, 2.4, gold)
+            )
+          )
+        );
+      }
+      function longcase(key) {
+        const hm = key === 'howardmiller';
+        const wood = '#64361c',
+          dark = '#2b1409';
+        const pediment = hm
+          ? both(
+              path('M115 -88Q91 -172 43 -159Q9 -149 30 -131Q46 -119 50 -138Q46 -151 40 -140', 'none', wood, 16) +
+                c(42, -137, 8, gold)
+            )
+          : box(0, -107, 242, 51, wood, 9, gold, 3);
+        const panel = hm
+          ? box(0, -15, 194, 184, '@gilt', 1, ink, 1) +
+            at(0, -83, arc(76, -65, 65, gold, 13)) +
+            moonDisk(0, -83, 2.29) +
+            repeat(7, (i) => at(0, -83, rot(i * 20 - 60, words(-75, i * 5 || 1, 7, ink, 500, serif)))) +
+            at(0, -15, ends(both(at(78, 74, filigree(10, 8)))))
+          : path('M-92 -36Q-113 -98 -65 -100Q-68 -145 0 -151Q68 -145 65 -100Q113 -98 92 -36Z', gold, ink, 1) +
+            at(0, -113, filigree(29, 15) + disc(18, gold) + path('M-14 8Q-2 -3 -14 -13L0 -7L14 -13Q2 -3 14 8Z', wood));
+        const face = hm
+          ? disc(91, steel, gold, 2) +
+            disc(58, gold, ink, 1) +
+            filigree(43, 15) +
+            filigree(22, 8) +
+            hourRing(
+              (i) =>
+                c(0, -72, 14.5, paper, gold, 1) + at(0, -72, rot(-i * 30, words(0, i, 19, '#7d501d', 600, serif, 14)))
+            )
+          : disc(91, paper, gold, 3) +
+            romans(67, 25, ink, [], 0.7) +
+            script(-36, 'Besançon', 8, ink, 46) +
+            both(c(29, 17, 4, jet, gold, 1));
+        return (
+          box(0, 32, 220, 292, wood, 6, dark, 4) +
+          box(0, 32, 220, 292, '@leather', 6) +
+          box(0, 93, 172, 147, '@jet', 0, gold, 3) +
+          both(box(35, 102, 1.4, 94, gold)) +
+          pediment +
+          both(
+            box(108, 22, 19, 272, wood, 6, dark, 3) +
+              box(108, 22, 17, 264, '@leather', 4) +
+              box(108, 22, 17, 262, '@silk') +
+              box(53, 103, 14, 87, '@gilt', 5)
+          ) +
+          at(
+            0,
+            59,
+            move('pendulum', box(0, 39, 6, 78, gold) + c(0, 70, 29, gold, ink, 1) + at(0, 70, filigree(18, 9)))
+          ) +
+          panel +
+          at(0, hm ? -14 : -25, face + scaleMarks(89, 60, 4, 0.7, ink) + at(0, 0, spireHands(ink), 0.79) + glass(90)) +
+          box(0, 166, 255, 16, wood, 3, dark, 3) +
+          box(0, 165, 253, 7, '@shine', 2)
+        );
+      }
+
+      function railroad() {
+        const mark = at(
+          0,
+          -41,
+          trans(
+            'skewX(-18)',
+            words(0, 'NS', 19, ink, 700, sans, 32) + repeat(4, (i) => box(-24, i * 4 - 6, 14, 2, ink))
+          ) + words(15, 'NORFOLK SOUTHERN', 5.6, ink, 700, sans, 62)
+        );
+        return at(
+          0,
+          22,
+          c(0, -166, 26, 'none', gold, 7) +
+            rot(-90, crown(142, 0, 24, 36, gold)) +
+            roundCase(121, gold, 144) +
+            flutes(137, 8, 180, gold) +
+            dial(121, paper) +
+            disc(115, 'none', ink, 1) +
+            disc(106, 'none', ink, 0.85) +
+            scaleMarks(115, 60, 8, 1.1, ink, 5, 9, 2.4) +
+            numbers(89, 26, ink, [], serif, 700) +
+            hourRing((i) => words(-69, i === 12 ? '' : i + 12, 8, red, 500, serif)) +
+            mark +
+            words(43, '1994', 10, ink, 600, serif) +
+            hands(102, '@blueSteel', 'leaf', null, red, 11) +
+            glass(121),
+          0.98
+        );
+      }
+      function ingersoll() {
+        const black = '#121014',
+          glove = '#ffc528',
+          skin = '#f6e6c6';
+        const head = at(
+          0,
+          -37,
+          c(-28, -12, 10, black) +
+            c(-14, -29, 11, black) +
+            c(-8, -9, 20, black) +
+            path('M-17 -1C-21 -11 -12 -15 -10 -22Q0 -34 8 -13Q19 -18 19 -8Q19 0 10 4Q-2 15 -17 -1Z', skin, black, 1) +
+            rot(-23, box(-2, -16, 4, 9, black, 2) + box(5, -16, 4, 9, black, 2)) +
+            c(17, -14, 4.4, black) +
+            path('M-10 -3Q4 4 12 -5Q4 14 -10 -3Z', black) +
+            path('M-3 3Q1 0 5 4Q1 7 -3 3Z', '#bd2c21')
+        );
+        const shorts =
+          path('M-16 8Q0 14 16 8L25 28L17 39L0 32L-18 41L-26 32Z', '#df2719', black, 1.5) +
+          both(box(8, 20, 4, 8, skin, 2, black, 1));
+        const arm = (len) =>
+          path(`M0 2Q-8 -18 0 -${len - 10}`, 'none', black, 4.4) +
+          at(
+            0,
+            13 - len,
+            path('M-5 1Q-10 -6 -4 -9L-3 -16Q0 -20 1 -16L2 -9Q10 -10 7 -4Q10 1 1 4L-4 4Z', glove, '#97691f', 1) +
+              box(0, 5, 10, 3, glove, 1, black, 0.7) +
+              path('M1 -8L0 -4M5 -6L4 -3', 'none', '#936721', 0.85)
+          );
+        const trio = repeat(3, (i) =>
+          rot(
+            120 * i,
+            at(
+              0,
+              -11,
+              rot(
+                32,
+                disc(3, black) +
+                  both(c(2.5, -2.5, 1.8, black)) +
+                  c(1, 0, 1.8, skin) +
+                  box(0, 4, 4, 4, red, 1) +
+                  both(line(1, 5, 3, 8, black, 1.1) + line(1, 3, 5, 1, black, 0.85))
+              )
+            )
+          )
+        );
+        return (
+          strap('#211e19', 111) +
+          ends(box(0, -134, 125, 40, 'none', 10, steel, 7) + box(0, -159, 116, 16, steel, 2, ink, 0.75)) +
+          crown(137, 0, 21, 37) +
+          roundCase(113, steel, 127) +
+          dial(113, '#f0e3bf') +
+          disc(110, '@grain') +
+          scaleMarks(107, 60, 3, 0.85, ink, 5, 5, 1.65) +
+          numbers(91, 18, black, [6], cond, 700, 0.67) +
+          label(53, -8, 'MICKEY', 6.5, black, 600, cond, 34) +
+          label(53, 2, 'MOUSE', 6.5, black, 600, cond, 31) +
+          label(53, 12, 'INGERSOLL', 5.7, black, 600, cond, 38) +
+          path('M-10 2Q-61 34 -22 52T-35 70', 'none', black, 0.94) +
+          both(path('M12 27L30 54L22 65', 'none', black, 5) + box(30, 68, 20, 7, glove, 4, black, 0.8)) +
+          box(-1, -27, 9, 19, black, 3) +
+          c(-2, -6, 18, black) +
+          head +
+          shorts +
+          at(0, 61, disc(23, skin, black, 2) + scaleMarks(21, 60, 1.6, 0.55, black) + move('second', trio)) +
+          timeHands(arm(70), arm(90), null, cap(3, jet)) +
+          glass(114)
+        );
+      }
+
+      // Catalog order and movement cadence follow the shared specification.
+      function piece(maker, model, title, cadence, draw) {
+        return { maker, model, title, cadence, draw };
+      }
+      const catalog = {
+        submariner: piece('Rolex', 'Submariner Date', 'Rolex Submariner Date 126610LN', 'sweep', rolexDiver),
+        speedmaster: piece(
+          'Omega',
+          'Speedmaster Moonwatch',
+          'Omega Speedmaster Moonwatch Professional 310.30.42.50.01.001',
+          'sweep',
+          speedmaster
+        ),
+        nautilus: piece('Patek Philippe', 'Nautilus', 'Patek Philippe Nautilus 5811/1G-001', 'sweep', nautilus),
+        royaloak: piece(
+          'Audemars Piguet',
+          'Royal Oak',
+          'Audemars Piguet Royal Oak Selfwinding 15510ST.OO.1320ST.06',
+          'sweep',
+          royalOak
+        ),
+        calatrava: piece('Patek Philippe', 'Calatrava', 'Patek Philippe Calatrava 5227G-015', 'sweep', calatrava),
+        tank: piece('Cartier', 'Tank Louis Cartier', 'Cartier Tank Louis Cartier WGTA0342', 'tick', cartier),
+        reverso: piece('Jaeger-LeCoultre', 'Reverso', 'Jaeger-LeCoultre Reverso', 'sweep', reverso),
+        seamaster: piece('Omega', 'Seamaster Diver 300M', 'Omega Seamaster Diver 300M', 'sweep', seamaster),
+        lange1: piece('A. Lange & Söhne', 'Lange 1', 'A. Lange & Söhne Lange 1', 'sweep', lange),
+        portugieser: piece('IWC', 'Portugieser', 'IWC Portugieser', 'sweep', portugieser),
+        daytona: piece('Rolex', 'Daytona', 'Rolex Daytona', 'sweep', daytona),
+        gmt: piece('Rolex', 'GMT-Master II', 'Rolex GMT-Master II', 'sweep', rolexDiver),
+        datejust: piece('Rolex', 'Datejust', 'Rolex Datejust', 'sweep', oyster),
+        snowflake: piece('Grand Seiko', 'Snowflake', 'Grand Seiko Snowflake', 'glide', snowflake),
+        gshock: piece('Casio', 'G-Shock DW-5600', 'Casio G-Shock DW-5600UE-1', 'digital', lcd),
+        f91w: piece('Casio', 'F-91W', 'Casio F-91W', 'digital', lcd),
+        apple: piece('Apple', 'Apple Watch', 'Apple Watch', 'glide', apple),
+        swatch: piece('Swatch', 'Once Again', 'Swatch Once Again', 'tick', daily),
+        braun: piece('Braun', 'BN0021', 'Braun BN0021', 'tick', daily),
+        mondaine: piece('Mondaine', 'Swiss Railway', 'Mondaine Swiss Railway', 'mondaine', mondaine),
+        monaco: piece('TAG Heuer', 'Monaco Calibre 11', 'TAG Heuer Monaco Calibre 11', 'sweep', monaco),
+        panerai: piece('Panerai', 'Luminor Marina', 'Panerai Luminor Marina PAM03312', 'sweep', panerai),
+        f1: piece('Rolex', 'Trackside Clock', 'Rolex Trackside Clock', 'sweep', trackside),
+        bigben: piece('Elizabeth Tower', 'Big Ben', 'Big Ben (Elizabeth Tower)', 'tick', tower),
+        seiko5: piece('Seiko', '5 Sports', 'Seiko 5 Sports SRPD51', 'sweep', seiko5),
+        moonphase: piece(
+          'Blancpain',
+          'Villeret Quantième Complet',
+          'Blancpain Villeret Quantième Complet',
+          'sweep',
+          villeret
+        ),
+        richardmille: piece(
+          'Richard Mille',
+          'RM 011 Felipe Massa',
+          'Richard Mille RM 011 Felipe Massa',
+          'sweep',
+          mille
+        ),
+        blackbay58: piece('Tudor', 'Black Bay Fifty-Eight', 'TUDOR Black Bay Fifty-Eight M79030N', 'sweep', tudor),
+        navitimer: piece('Breitling', 'Navitimer B01', 'Breitling Navitimer B01 Chronograph 43', 'sweep', navitimer),
+        elprimero: piece(
+          'Zenith',
+          'Chronomaster Sport',
+          'Zenith Chronomaster Sport 03.3100.3600/69.M3100',
+          'sweep',
+          zenith
+        ),
+        overseas: piece(
+          'Vacheron Constantin',
+          'Overseas',
+          'Vacheron Constantin Overseas Self-Winding 4520V/210A-B128',
+          'sweep',
+          overseas
+        ),
+        bigbang: piece('Hublot', 'Big Bang Unico Red Magic', 'Hublot Big Bang Unico Red Magic 42', 'sweep', hublot),
+        prx: piece('Tissot', 'PRX Powermatic 80', 'Tissot PRX 40mm Powermatic 80 T137.407.11.041.00', 'sweep', prx),
+        khaki: piece(
+          'Hamilton',
+          'Khaki Field Mechanical',
+          'Hamilton Khaki Field Mechanical 38mm H69439931',
+          'sweep',
+          hamilton
+        ),
+        br03: piece(
+          'Bell & Ross',
+          'BR-03 Black Matte',
+          'Bell & Ross BR-03 Black Matte BR03A-BL-CE/SRB',
+          'sweep',
+          bellRoss
+        ),
+        twinbell: piece('Westclox', 'Twin Bell', 'Westclox Twin Bell Alarm Clock 70010A', 'tick', twinbell),
+        grandfather: piece(
+          'Comtoise',
+          'Longcase Clock',
+          'Comtoise Longcase Clock — Musée du Temps, c. 1850',
+          'tick',
+          longcase
+        ),
+        orloj: piece(
+          'Prague',
+          'Astronomical Clock',
+          'Prague Old Town Astronomical Clock (2018-restored astrolabe)',
+          'tick',
+          orloj
+        ),
+        marine: piece(
+          'Ulysse Nardin',
+          'Marine Torpilleur',
+          'Ulysse Nardin Marine Torpilleur 1182-310/42',
+          'sweep',
+          marine
+        ),
+        freak: piece('Ulysse Nardin', 'Freak X Carb', 'Ulysse Nardin Freak X Carb 2303-270/CARB', 'sweep', freak),
+        patek: piece(
+          'Patek Philippe',
+          'Perpetual Calendar',
+          'Patek Philippe Perpetual Calendar Chronograph 5270J-001',
+          'sweep',
+          patek
+        ),
+        explorer: piece('Rolex', 'Explorer', 'Rolex Explorer 36 124270', 'sweep', oyster),
+        santos: piece('Cartier', 'Santos de Cartier', 'Cartier Santos de Cartier Large WSSA0018', 'sweep', cartier),
+        bigpilot: piece('IWC', 'Big Pilot’s Watch 43', "IWC Big Pilot's Watch 43 IW329301", 'sweep', bigPilot),
+        fiftyfathoms: piece(
+          'Blancpain',
+          'Fifty Fathoms',
+          'Blancpain Fifty Fathoms Automatique 5015 1130 71S',
+          'sweep',
+          fathoms
+        ),
+        typexx: piece('Breguet', 'Type XX', 'Breguet Type XX Chronographe 2067 2067ST/92/3WU', 'sweep', typeXX),
+        radiomir: piece(
+          'Panerai',
+          'Radiomir Black Seal',
+          'Panerai Radiomir Black Seal Logo PAM00754',
+          'sweep',
+          panerai
+        ),
+        carrera: piece('TAG Heuer', 'Carrera', 'TAG Heuer Carrera Chronograph CBN2011.BA0642', 'sweep', carrera),
+        snoopy: piece(
+          'Omega',
+          'Silver Snoopy Award',
+          'Omega Speedmaster "Silver Snoopy Award" 50th Anniversary 310.32.42.50.02.001',
+          'sweep',
+          speedmaster
+        ),
+        milgauss: piece('Rolex', 'Milgauss Z-Blue', 'Rolex Milgauss 116400GV-0002 "Z-Blue"', 'sweep', oyster),
+        yachtmaster2: piece('Rolex', 'Yacht-Master II', 'Rolex Yacht-Master II 126680', 'sweep', yachtmaster),
+        jorggray: piece(
+          'Jorg Gray',
+          'Secret Service Edition',
+          'Jorg Gray JGC6500 Secret Service Edition',
+          'tick',
+          jorgGray
+        ),
+        rainbow: piece('Rolex', 'Rainbow Daytona', 'Rolex Cosmograph Daytona 116595RBOW-0001', 'sweep', daytona),
+        railroad: piece(
+          'Norfolk Southern',
+          'Railroad Pocket Watch',
+          'Norfolk Southern Railroad Pocket Watch (1994)',
+          'tick',
+          railroad
+        ),
+        nomosmetro: piece('NOMOS Glashütte', 'Metro', 'NOMOS Glashütte Metro date power reserve 1101', 'sweep', nomos),
+        grandcentral: piece(
+          'Grand Central Terminal',
+          'Information Booth Clock',
+          'Grand Central Terminal Information Booth Clock (1913)',
+          'tick',
+          terminal
+        ),
+        howardmiller: piece(
+          'Howard Miller',
+          'Chateau',
+          'Howard Miller Chateau 610-520 Grandfather Clock',
+          'tick',
+          longcase
+        ),
+        mickey: piece('Ingersoll', 'Mickey Mouse', 'Ingersoll Mickey Mouse (1933)', 'tick', ingersoll),
+        kingkhaki: piece('Hamilton', 'Khaki Field King', 'Hamilton Khaki Field King Auto H64455533', 'sweep', hamilton),
+        casiomq24: piece('Casio', 'MQ-24', 'CASIO MQ-24-7B2LL', 'tick', daily),
+        bigtic: piece('Fossil', 'Big Tic', 'Fossil Big Tic JR-7845', 'tick', bigTic),
+        timexindiglo: piece('Timex', 'Easy Reader', 'Timex Easy Reader Day Date T20041 (INDIGLO)', 'tick', daily)
+      };
+      const keys = Object.keys(catalog);
+      const clocks = ['f1', 'bigben', 'grandcentral', 'orloj', 'twinbell', 'grandfather', 'howardmiller'];
+      const timers = [
+        'speedmaster',
+        'snoopy',
+        'daytona',
+        'rainbow',
+        'navitimer',
+        'carrera',
+        'monaco',
+        'typexx',
+        'patek',
+        'richardmille',
+        'bigbang',
+        'portugieser',
+        'elprimero',
+        'jorggray',
+        'gshock',
+        'f91w',
+        'yachtmaster2'
+      ];
+      const backlights = ['gshock', 'f91w', 'timexindiglo'];
+
+      // Civil time is sampled once per second per zone. Keep UTC and the city's wall time separate.
+      function zoneClock(zone) {
+        const format = new Intl.DateTimeFormat('en-GB', {
+          timeZone: zone,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hourCycle: 'h23'
+        });
+        let last, reading;
+        return (ms) => {
+          const epoch = Math.floor(ms / 1000);
+          if (epoch !== last) {
+            const parts = {};
+            for (const { type, value } of format.formatToParts(ms)) if (type !== 'literal') parts[type] = +value;
+            const { year, month, day, hour, minute, second } = parts;
+            const local = Date.UTC(year, month - 1, day, hour, minute, second);
+            const weekday = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][
+              new Date(local).getUTCDay()
+            ];
+            const mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][month - 1];
+            reading = {
+              year,
+              month,
+              day,
+              hour,
+              minute,
+              second,
+              weekday,
+              mon,
+              offset: Math.round((local - epoch * 1000) / 60000)
+            };
+            last = epoch;
+          }
+          return reading;
+        };
+      }
+      function two(n) {
+        return String(n).padStart(2, '0');
+      }
+      function indicators(key, cadence, clock, ms, elapsed, stopwatch, reduce) {
+        const { hour, minute, second, year, month, day, weekday, mon } = clock;
+        const fraction = ms / 1000 - Math.floor(ms / 1000);
+        const phase =
+          reduce || cadence === 'tick' || cadence === 'digital'
+            ? 0
+            : cadence === 'sweep'
+              ? Math.floor(fraction * 8) / 8
+              : fraction;
+        const s = second + phase;
+        const min = minute + (cadence === 'mondaine' ? 0 : s / 60);
+        const hours = hour + min / 60;
+        const days = ms / 86400000;
+        const moon = ((((days - 10962.75972) / 29.530588853) % 1) + 1) % 1;
+        const reserve = (Math.cos((ms / 86400000) * Math.PI) + 1) / 2;
+        const elapsedSeconds = stopwatch ? Math.floor(elapsed) : 0;
+        const d = stopwatch
+          ? two(Math.floor(elapsedSeconds / 3600) % 100) +
+            two(Math.floor(elapsedSeconds / 60) % 60) +
+            two(elapsedSeconds % 60)
+          : two(hour) + two(minute) + two(second);
+        // Illustrative activity totals, with no access to health data.
+        const activity = Math.max(0, Math.min(1, (hours - 6) / 16));
+        const values = {
+          move: Math.round(627 * activity),
+          exercise: Math.round(42 * activity),
+          stand: Math.floor(14 * activity),
+          day,
+          weekDate: weekday.slice(0, 3).toUpperCase() + ' ' + day,
+          monthDay: month + '-' + day,
+          shortDay: stopwatch ? 'ST' : weekday.slice(0, 2).toUpperCase(),
+          weekday: weekday.toUpperCase(),
+          week: weekday.slice(0, 3).toUpperCase(),
+          month: mon.toUpperCase(),
+          monthNum: two(month),
+          tens: day < 10 ? '' : Math.floor(day / 10),
+          units: day % 10,
+          two: two(day),
+          leap: year % 4 || 4,
+          mode: stopwatch ? 'STW' : '24H'
+        };
+        const turn = {
+          hour: hours * 30,
+          minute: min * 6,
+          second: cadence === 'mondaine' ? Math.min(s / 58.5, 1) * 360 : s * 6,
+          utc: (hours - clock.offset / 60) * 15,
+          day24: hours * 15 + (key === 'orloj' ? 180 : 0),
+          calendar: ((day - 1) * 360) / 31,
+          moon: 180 * moon - 90,
+          reserve: 196 + 78 * reserve,
+          power: 116 - 54 * reserve,
+          charge: 74 - 148 * reserve,
+          chrono: elapsed * 6,
+          tenth: elapsed * 36,
+          elapsedMins: Math.floor(elapsed / 60) * 12,
+          elapsed60: elapsed / 10,
+          elapsed15: elapsed * 0.4,
+          elapsedHours: elapsed / 120,
+          remaining: 360 - ((elapsed / 10) % 360),
+          countdown: elapsed * 6,
+          regatta: -120 + elapsed * 0.4,
+          gear: s * 12,
+          train: -s * 6,
+          balance: reduce ? 0 : Math.sin(ms * 0.01885) * 72,
+          pendulum: reduce ? 0 : Math.sin((ms * Math.PI) / 1000) * 7,
+          sidereal: hours * 15 + ((days * 0.985647) % 360) + 100,
+          lunarAngle: 180 + hours * 15 - 360 * moon,
+          phaseAngle: 360 * moon,
+          oldHours: Math.sin(((days - 80) * Math.PI) / 182.621) * 36
+        };
+        return { values, turn, d };
+      }
+      function movementDriver(svg, key, cadence) {
+        const hands = Array.from(svg.querySelectorAll('[data-turn]'), (el) => ({
+          el,
+          axis: el.dataset.pivot,
+          role: el.dataset.turn
+        }));
+        const labels = Array.from(svg.querySelectorAll('[data-value]'));
+        const digits = Array.from(svg.querySelectorAll('[data-digit]'));
+        const rings = Array.from(svg.querySelectorAll('[data-ring] path'));
+        for (const ring of rings) ring.setAttribute('pathLength', 100);
+        const segments = [
+          '1111110',
+          '0110000',
+          '1101101',
+          '1111001',
+          '0110011',
+          '1011011',
+          '1011111',
+          '1110000',
+          '1111111',
+          '1111011'
+        ];
+        return (clock, ms, elapsed = 0, stopwatch = false, reduce = false) => {
+          const { values, turn, d } = indicators(key, cadence, clock, ms, elapsed, stopwatch, reduce);
+          for (const hand of hands) {
+            const a = Math.round((turn[hand.role] % 360) * 10000) / 10000;
+            if (hand.angle !== a) {
+              hand.el.setAttribute('transform', 'rotate(' + a + ' ' + hand.axis + ')');
+              hand.angle = a;
+            }
+          }
+          for (const el of labels) {
+            const value = String(values[el.dataset.value]);
+            if (el.textContent !== value) el.textContent = value;
+          }
+          if (rings.length) {
+            [values.move / 700, values.exercise / 45, values.stand / 15].forEach((fraction, i) => {
+              const value = String(fraction * 100) + ' 100';
+              if (rings[i].getAttribute('stroke-dasharray') !== value) rings[i].setAttribute('stroke-dasharray', value);
+            });
+          }
+          for (const el of digits) {
+            const v = d[el.dataset.digit];
+            if (v === el.dataset.shown) continue;
+            el.dataset.shown = v;
+            for (let i = 0; i < 7; i++) el.children[i].setAttribute('opacity', segments[v][i] === '1' ? 1 : 0.045);
+          }
+        };
+      }
+
+      // Scope every paint server, clip and fragment to its own drawing, including inside the viewer.
+      let serial = 0;
+      const drawings = new Map();
+      function illustration(key) {
+        const piece = catalog[key];
+        if (!drawings.has(key)) {
+          const body = piece.draw(key);
+          const textures = Object.entries(patterns)
+            .filter(([id]) => body.includes('url(#' + id + ')'))
+            .map(([, s]) => s)
+            .join('');
+          const title = escapeHtml(piece.title);
+          const uses = new Set(Array.from((body + textures).matchAll(/url\(#(.*?)\)/g), (m) => m[1]));
+          const paintServers = [...uses].map((id) => metals[id] || '').join('');
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${title}" data-face="${key}" viewBox="-175 -186 350 372"><title>${title}</title><defs>${paintServers}${textures}</defs>${body}</svg>`;
+          drawings.set(key, svg);
+        }
+        const id = 'a' + ++serial + '-';
+        return drawings
+          .get(key)
+          .replaceAll('id="', 'id="' + id)
+          .replaceAll('url(#', 'url(#' + id);
+      }
+      function saveDrawing(svg, zone) {
+        const key = svg.dataset.face,
+          cadence = catalog[key].cadence;
+        const copy = svg.cloneNode(true);
+        copy.removeAttribute('style');
+        copy.setAttribute('width', '700');
+        copy.setAttribute('height', '744');
+        const program = `(()=>{
+ ${[two, zoneClock, indicators, movementDriver].map((fn) => fn.toString()).join('\n')}
+ const read=zoneClock(${JSON.stringify(zone)});
+ const drive=movementDriver(document.documentElement,'${key}','${cadence}');
+ const tick=()=>{const now=Date.now();drive(read(now),now,${key === 'yachtmaster2' ? 600 : 0},false,matchMedia('(prefers-reduced-motion: reduce)').matches)};
+ tick();setInterval(tick,40);
+})();`;
+        const xml = new XMLSerializer()
+          .serializeToString(copy)
+          .replace('</svg>', '<script><![CDATA[' + program + ']]></scr' + 'ipt></svg>');
+        const url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = key + '-' + zone.split('/').pop() + '.svg';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+      }
+
+      function pick(list) {
+        return list[Math.floor(Math.random() * list.length)];
+      }
+      function nextFace(rows, current) {
+        const used = new Set(rows.map((row) => row.key));
+        const free = keys.filter((k) => k !== current && !used.has(k));
+        return pick(free.length ? free : keys.filter((k) => k !== current));
+      }
+      function shuffleBoard(rows) {
+        // Choose without replacement. If the last choice would repeat, swap it with an earlier safe one.
+        const out = [];
+        for (const row of rows) {
+          let pool = keys.filter((k) => !out.some((r) => r.key === k));
+          if (!pool.length) pool = keys;
+          const available = pool.filter((k) => k !== row.key);
+          let key = pick(available);
+          if (!key) {
+            const other = out.find((r, i) => r.key !== row.key && rows[i].key !== row.key);
+            key = other.key;
+            other.key = row.key;
+          }
+          out.push({ city: row.city, key });
+        }
+        return out;
+      }
+      function assignTo(rows, city, key) {
+        const old = rows.find((r) => r.city === city);
+        const other = rows.find((r) => r.key === key && r.city !== city);
+        const next = rows.filter((r) => r !== old && r !== other).concat({ city, key });
+        if (other) {
+          const previous = old?.key;
+          next.push({
+            city: other.city,
+            key: previous && !next.some((r) => r.key === previous) ? previous : nextFace(next)
+          });
+        }
+        return next;
+      }
+    </script>
+    <script>
+      'use strict';
+
+      // The board stores a city and a face key only. Sorting uses the offset in force now.
+      const $ = (id) => document.getElementById(id);
+      const symbols = {
+        clock: 'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 14',
+        grid: 'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',
+        add: 'M4 12H20M12 4V20',
+        minus: 'M4 12H20',
+        close: 'M5 5L19 19M19 5L5 19',
+        shuffle:
+          'M3 6H6C11 6 13 18 18 18H21M17 14L21 18L17 22M3 18H6C8 18 9 16 10 14M14 9C15 7 16 6 18 6H21M17 2L21 6L17 10',
+        more: 'M5 12a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 1 1 2.2 0M13.1 12a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 1 1 2.2 0M21.2 12a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 1 1 2.2 0',
+        remove: 'M4 6H20M9 6V3H15V6M6 6L7 21H17L18 6M10 10V17M14 10V17',
+        search: 'M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M16 16L22 22',
+        expand: 'M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14',
+        prev: 'M15 5L8 12L15 19',
+        next: 'M9 5L16 12L9 19',
+        arrow: 'M20 12H4M11 5L4 12L11 19',
+        save: 'M12 3V15M7 10L12 15L17 10M4 15V21H20V15',
+        sun: 'M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12M12 2V4M12 20V22M2 12H4M20 12H22M4.9 4.9L6.3 6.3M17.7 17.7L19.1 19.1M4.9 19.1L6.3 17.7M17.7 6.3L19.1 4.9',
+        night: 'M21 14A9.35 9.35 0 1 1 10 3A8.8 8.8 0 0 0 21 14Z'
+      };
+      const icon = (name) =>
+        `<svg aria-hidden="true" class="icon icon-${name}" viewBox="0 0 24 24"><path d="${symbols[name]}"/></svg>`;
+      document
+        .querySelectorAll('[data-icon]')
+        .forEach((el) => el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)));
+      for (const el of document.querySelectorAll('[data-close]')) el.onclick = () => el.closest('dialog').close();
+      for (const dlg of document.querySelectorAll('dialog'))
+        dlg.onclick = (e) => {
+          if (e.target !== dlg) return;
+          const b = dlg.getBoundingClientRect();
+          if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) dlg.close();
+        };
+      let toastHandle;
+      function announce(msg) {
+        clearTimeout(toastHandle);
+        $('toast').textContent = msg;
+        toastHandle = setTimeout(() => ($('toast').textContent = ''), 2500);
+      }
+
+      const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+      const atlas = new Map();
+      const friendly = {
+        Kiev: 'Kyiv',
+        Calcutta: 'Kolkata',
+        Katmandu: 'Kathmandu',
+        Saigon: 'Ho Chi Minh City',
+        Godthab: 'Nuuk',
+        Rangoon: 'Yangon',
+        St_Johns: 'St. John’s',
+        Sao_Paulo: 'São Paulo'
+      };
+      function includeCity(zone, name) {
+        const city = name || friendly[zone.split('/').pop()] || zone.split('/').pop().replaceAll('_', ' ');
+        try {
+          new Intl.DateTimeFormat('en', { timeZone: zone });
+          if (!atlas.has(city)) atlas.set(city, zone);
+        } catch {
+          /* Some older engines support fewer IANA aliases. */
+        }
+      }
+      for (const z of Intl.supportedValuesOf?.('timeZone') || []) includeCity(z);
+      for (const z of 'UTC America/Los_Angeles America/New_York Europe/London Europe/Paris Europe/Zurich Asia/Tokyo Australia/Sydney Asia/Kathmandu Asia/Kolkata Asia/Singapore America/Chicago Pacific/Auckland Asia/Dubai America/Toronto America/Sao_Paulo Europe/Berlin Asia/Hong_Kong Asia/Shanghai Pacific/Honolulu America/Mexico_City Africa/Cairo America/Denver Asia/Seoul Europe/Rome Europe/Madrid Asia/Bangkok'.split(
+        ' '
+      ))
+        includeCity(z);
+      includeCity(localZone);
+      const otherCities = {
+        'New York':
+          'Boston|Philadelphia|Miami|Washington, DC|Atlanta|Orlando|Charlotte|Pittsburgh|Baltimore|Brooklyn|Tampa|Raleigh',
+        'Los Angeles': 'Seattle|Portland|San Francisco|Las Vegas|San Diego|San Jose|Oakland|Sacramento',
+        Chicago: 'Dallas|Austin|Houston|Minneapolis|Nashville|New Orleans|San Antonio',
+        Denver: 'Salt Lake City|Boulder',
+        Toronto: 'Ottawa|Montréal|Quebec City',
+        Vancouver: 'Victoria',
+        Edmonton: 'Calgary',
+        London: 'Edinburgh|Manchester|Bristol|Glasgow|Belfast|Cardiff',
+        Dublin: 'Cork',
+        Paris: 'Lyon|Nice|Marseille',
+        Zurich: 'Geneva|Basel|Bern|Lausanne',
+        Berlin: 'Hamburg|Munich|Frankfurt',
+        Rome: 'Milan|Florence|Venice',
+        Madrid: 'Barcelona',
+        Tokyo: 'Kyoto|Osaka|Yokohama',
+        Shanghai: 'Beijing|Shenzhen|Guangzhou',
+        Kolkata: 'Delhi|Mumbai|New Delhi|Bengaluru|Chennai|Hyderabad',
+        Dubai: 'Abu Dhabi',
+        'São Paulo': 'Rio de Janeiro|Brasília',
+        Johannesburg: 'Cape Town',
+        Auckland: 'Wellington',
+        Sydney: 'Canberra'
+      };
+      for (const [base, names] of Object.entries(otherCities)) {
+        if (atlas.has(base)) for (const name of names.split('|')) includeCity(atlas.get(base), name);
+      }
+      const localCity =
+        [...atlas.keys()].find((c) => atlas.get(c) === localZone) || localZone.split('/').pop().replaceAll('_', ' ');
+      if (!atlas.has(localCity)) includeCity(localZone, localCity);
+      const cities = [...atlas.keys()].sort((a, b) => a.localeCompare(b, 'en'));
+      const readers = new Map();
+      function read(city, ms) {
+        const zone = atlas.get(city);
+        if (!readers.has(zone)) readers.set(zone, zoneClock(zone));
+        return readers.get(zone)(ms);
+      }
+      const localTime = zoneClock(localZone);
+      function utcLabel(offset) {
+        return (
+          'UTC' + (offset < 0 ? '−' : '+') + two(Math.floor(Math.abs(offset) / 60)) + ':' + two(Math.abs(offset) % 60)
+        );
+      }
+      function sorted(rows, ms = Date.now()) {
+        return rows
+          .slice()
+          .sort((a, b) => read(a.city, ms).offset - read(b.city, ms).offset || a.city.localeCompare(b.city, 'en'));
+      }
+      function normalized(s) {
+        return s
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '');
+      }
+      const initial = [
+        { city: 'Los Angeles', key: 'submariner' },
+        { city: 'New York', key: 'tank' },
+        { city: 'London', key: 'royaloak' },
+        { city: 'Geneva', key: 'snoopy' },
+        { city: 'Tokyo', key: 'datejust' },
+        { city: 'Sydney', key: 'lange1' }
+      ];
+      const storageKey = 'world-clock.gpt63astra.v1';
+      let board = initial,
+        use12 = false;
+      try {
+        const data = JSON.parse(localStorage.getItem(storageKey));
+        if (
+          Array.isArray(data?.board) &&
+          data.board.every((r) => atlas.has(r?.city) && keys.includes(r.key)) &&
+          new Set(data.board.map((r) => r.city)).size === data.board.length &&
+          new Set(data.board.map((r) => r.key)).size === Math.min(keys.length, data.board.length)
+        ) {
+          board = data.board;
+          use12 = data.use12 === true;
+        }
+      } catch {
+        /* File URLs and private browsing may disable storage. */
+      }
+      function persist() {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify({ board, use12 }));
+        } catch {
+          /* The session still works in memory. */
+        }
+      }
+      function timeMarkup(clock) {
+        const h = use12 ? clock.hour % 12 || 12 : two(clock.hour);
+        const ap = use12 ? `<small class="ampm">${clock.hour < 12 ? 'AM' : 'PM'}</small>` : '';
+        return `${h}:${two(clock.minute)}<small>:${two(clock.second)}</small>${ap}`;
+      }
+      function stamp(clock) {
+        return clock.weekday.slice(0, 3) + ', ' + clock.mon + ' ' + clock.day;
+      }
+
+      // Chronographs keep running while the viewer is closed. Elapsed time uses a monotonic clock.
+      const instruments = new Map();
+      function instrument(key) {
+        if (!instruments.has(key)) instruments.set(key, { start: null, bank: 0, duration: 600, active: false });
+        return instruments.get(key);
+      }
+      function elapsedTime(key, now) {
+        if (!timers.includes(key)) return 0;
+        const t = instrument(key);
+        const elapsed = t.bank + (t.start === null ? 0 : (now - t.start) / 1000);
+        if (key !== 'yachtmaster2') return elapsed;
+        if (elapsed >= t.duration) {
+          t.bank = t.duration;
+          t.start = null;
+          return 0;
+        }
+        return t.duration - elapsed;
+      }
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let library = false,
+        choosing = '',
+        selected = '',
+        viewKey = '',
+        viewDriver,
+        shown = [],
+        drivers = [],
+        lastSecond = -1;
+      const grid = $('grid'),
+        viewer = $('viewer'),
+        picture = $('picture');
+      const visible = new Set();
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const item of entries) {
+            if (item.isIntersecting) visible.add(item.target);
+            else visible.delete(item.target);
+          }
+        },
+        { rootMargin: '150px' }
+      );
+      function faceButton(key, city) {
+        const label = 'Inspect ' + catalog[key].title + (city ? ' in ' + city : '');
+        return `<button class="art" aria-label="${escapeHtml(label)}" data-inspect="${key}">${illustration(key)}<span class="expand">${icon('expand')}</span></button>`;
+      }
+      function cityTile({ city, key }) {
+        const { maker, model } = catalog[key];
+        const names = `<div><p class="maker">${escapeHtml(maker)}</p><p class="model">${escapeHtml(model)}</p></div>`;
+        const title = city
+          ? `<div class="row cityhead"><h2 class="city">${escapeHtml(city)}<span></span></h2><time class="clocktime"></time></div>
+ <div class="row subrow"><span class="date"></span><span class="offset"></span></div>`
+          : '';
+        const actions = city
+          ? `<div class="actions"><button class="square" data-shuffle title="Shuffle timepiece" aria-label="Shuffle ${escapeHtml(city)} timepiece">${icon('shuffle')}</button>
+ <button class="square" data-more title="City options" aria-label="Options for ${escapeHtml(city)}">${icon('more')}</button></div>`
+          : '';
+        return `<article class="tile" data-city="${escapeHtml(city || '')}">${title}${faceButton(key, city)}<div class="foot row">${names}${actions}</div></article>`;
+      }
+      function filterKeys() {
+        const q = normalized($('query').value),
+          type = $('type').selectedIndex;
+        return keys.filter((k) => {
+          const p = catalog[k];
+          const match = normalized([p.maker, p.model, p.title, k].join(' ')).includes(q);
+          return (
+            match &&
+            [
+              true,
+              !clocks.includes(k),
+              clocks.includes(k),
+              timers.includes(k) && p.cadence !== 'digital',
+              p.cadence === 'digital' || k === 'bigtic'
+            ][type]
+          );
+        });
+      }
+      function render() {
+        const ms = Date.now();
+        board = sorted(board, ms);
+        $('title').textContent = library ? 'Collection' : 'City clocks';
+        $('boardActions').hidden = library;
+        $('filters').hidden = !library;
+        $('citiesTab').setAttribute('aria-pressed', !library);
+        $('libraryTab').setAttribute('aria-pressed', library);
+        $('shuffle').disabled = board.length === 0;
+        $('format').textContent = use12 ? '12 h' : '24 h';
+        $('format').setAttribute('aria-label', use12 ? 'Switch to 24-hour time' : 'Switch to 12-hour time');
+        grid.classList.toggle('library', library);
+        shown = library ? filterKeys() : keys.slice();
+        const entries = library ? shown.map((key) => ({ key })) : board;
+        $('note').hidden = !library;
+        $('note').innerHTML = choosing
+          ? `Choose a timepiece for <strong>${escapeHtml(choosing)}</strong><button id="cancelChoose">Cancel</button>`
+          : `${shown.length} of ${keys.length} timepieces · Local time`;
+        if ($('cancelChoose')) $('cancelChoose').onclick = () => switchView(false);
+        observer.disconnect();
+        visible.clear();
+        drivers = [];
+        grid.innerHTML = entries.length
+          ? entries.map(cityTile).join('')
+          : '<div class="empty">' +
+            (library
+              ? 'No timepieces match your search.<br><button class="btn" data-clear>Clear filters</button>'
+              : 'Add a city to start your clock board.<br><button class="btn primary" data-first>Add city</button>') +
+            '</div>';
+        drivers = Array.from(grid.querySelectorAll('.tile'), (el, i) => {
+          const { key, city } = entries[i];
+          observer.observe(el);
+          const drive = movementDriver(el.querySelector('[data-face]'), key, catalog[key].cadence);
+          const time = el.querySelector('time'),
+            date = el.querySelector('.date'),
+            offset = el.querySelector('.offset'),
+            sky = el.querySelector('.city span');
+          return { el, key, city, drive, time, date, offset, sky };
+        });
+        update(ms, true);
+      }
+      function switchView(browse, target = '') {
+        library = browse;
+        choosing = target;
+        $('query').value = '';
+        $('type').selectedIndex = 0;
+        render();
+        window.scrollTo(0, 0);
+      }
+      function changeBoard(next, feedback) {
+        // Removing or moving a watch on a board larger than the collection may free a design.
+        const available = new Set(keys);
+        const repeats = [];
+        board = next.map((row, i) => {
+          if (!available.delete(row.key)) repeats.push(i);
+          return row;
+        });
+        for (const i of repeats) {
+          if (available.size === 0) break;
+          const key = pick([...available]);
+          available.delete(key);
+          board[i] = { ...board[i], key };
+        }
+        persist();
+        switchView(false);
+        if (feedback) announce(feedback);
+      }
+      function update(ms, force = false) {
+        const epoch = Math.floor(ms / 1000),
+          changed = epoch !== lastSecond || force;
+        const now = performance.now(),
+          reduce = reduceMotion.matches;
+        if (changed) {
+          lastSecond = epoch;
+          const local = localTime(ms);
+          $('local').textContent = two(local.hour) + ':' + two(local.minute) + ':' + two(local.second);
+          if (!force && !library && sorted(board, ms).some((row, i) => row !== board[i])) {
+            render();
+            return;
+          }
+        }
+        if (viewer.open) {
+          const city = $('zone').value,
+            clock = read(city, ms),
+            elapsed = elapsedTime(viewKey, now);
+          if (changed) {
+            $('zoneTime').innerHTML = timeMarkup(clock);
+            $('date').textContent = stamp(clock) + ' · ' + utcLabel(clock.offset);
+            if (timers.includes(viewKey)) setTimerState();
+          }
+          viewDriver(clock, ms, elapsed, instrument(viewKey).active, reduce);
+          if (timers.includes(viewKey)) {
+            const hundredths = Math.floor(elapsed * 100);
+            $('elapsed').textContent =
+              two(Math.floor(hundredths / 360000)) +
+              ':' +
+              two(Math.floor(hundredths / 6000) % 60) +
+              ':' +
+              two(Math.floor(hundredths / 100) % 60) +
+              '.' +
+              two(hundredths % 100);
+          }
+          if (!force) return;
+        }
+        for (const t of drivers) {
+          if (!force && !visible.has(t.el)) continue;
+          const clock = t.city ? read(t.city, ms) : localTime(ms);
+          if (t.city && changed) {
+            t.time.innerHTML = timeMarkup(clock);
+            t.date.textContent = stamp(clock);
+            t.offset.textContent = utcLabel(clock.offset);
+            const daylight = clock.hour >= 6 && clock.hour < 18;
+            if (daylight !== t.daylight) {
+              t.sky.innerHTML = icon(daylight ? 'sun' : 'night');
+              t.daylight = daylight;
+            }
+          }
+          if (
+            !changed &&
+            (reduce || (['tick', 'digital'].includes(catalog[t.key].cadence) && !instrument(t.key).active))
+          )
+            continue;
+          t.drive(clock, ms, elapsedTime(t.key, now), instrument(t.key).active, reduce);
+        }
+      }
+      let frame,
+        lastPaint = 0;
+      function animate(now) {
+        if (now - lastPaint >= 29) {
+          update(Date.now());
+          lastPaint = now;
+        }
+        frame = requestAnimationFrame(animate);
+      }
+      document.addEventListener('visibilitychange', () => {
+        cancelAnimationFrame(frame);
+        if (!document.hidden) {
+          update(Date.now(), true);
+          frame = requestAnimationFrame(animate);
+        }
+      });
+      $('citiesTab').onclick = () => switchView(false);
+      $('libraryTab').onclick = () => switchView(true);
+      $('query').oninput = () => render();
+      $('type').onchange = () => render();
+      $('format').onclick = () => {
+        use12 = !use12;
+        persist();
+        render();
+      };
+      $('shuffle').onclick = () => changeBoard(shuffleBoard(board), 'Timepieces shuffled');
+      $('add').onclick = () => {
+        $('cityQuery').value = '';
+        suggestCities();
+        $('picker').showModal();
+      };
+      function suggestCities() {
+        const q = normalized($('cityQuery').value),
+          now = Date.now();
+        const matches = cities.filter(
+          (city) => !board.some((r) => r.city === city) && normalized(city + ' ' + atlas.get(city)).includes(q)
+        );
+        matches.sort((a, b) => Number(normalized(b).startsWith(q)) - Number(normalized(a).startsWith(q)));
+        $('places').innerHTML =
+          matches
+            .slice(0, 50)
+            .map(
+              (city) =>
+                `<button data-add="${escapeHtml(city)}">${escapeHtml(city)}<span class="offset">${utcLabel(read(city, now).offset)}</span>${icon('add')}</button>`
+            )
+            .join('') || '<p>No other cities found.</p>';
+        $('places').scrollTop = 0;
+      }
+      $('cityQuery').oninput = suggestCities;
+      $('cityQuery').onkeydown = (e) => {
+        if (e.key === 'Enter') $('places').querySelector('button')?.click();
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          $('places').querySelector('button')?.focus();
+        }
+      };
+      $('places').onclick = (e) => {
+        const city = e.target.closest('[data-add]')?.dataset.add;
+        if (!city) return;
+        $('picker').close();
+        changeBoard([...board, { city, key: nextFace(board) }], city + ' added');
+        reveal(city);
+      };
+      function reveal(city) {
+        const tile = drivers.find((t) => t.city === city)?.el;
+        tile?.scrollIntoView({ block: 'nearest' });
+        tile?.querySelector('.art').focus({ preventScroll: true });
+      }
+      grid.onclick = (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        if (btn.hasAttribute('data-clear')) return switchView(true, choosing);
+        if (btn.hasAttribute('data-first')) return $('add').click();
+        const city = btn.closest('article').dataset.city;
+        if (btn.dataset.inspect) return inspect(btn.dataset.inspect, city || choosing);
+        if (btn.hasAttribute('data-more')) {
+          selected = city;
+          $('cityTitle').textContent = city;
+          $('options').showModal();
+          return;
+        }
+        if (btn.hasAttribute('data-shuffle')) {
+          const current = board.find((r) => r.city === city).key;
+          const key = nextFace(board, current);
+          board = assignTo(board, city, key);
+          persist();
+          render();
+          drivers
+            .find((t) => t.city === city)
+            .el.querySelector('[data-shuffle]')
+            .focus({ preventScroll: true });
+          announce(city + ' · ' + catalog[key].model);
+        }
+      };
+      $('choose').onclick = () => {
+        $('options').close();
+        switchView(true, selected);
+      };
+      $('view').onclick = () => {
+        $('options').close();
+        inspect(board.find((r) => r.city === selected).key, selected);
+      };
+      $('remove').onclick = () => {
+        $('options').close();
+        changeBoard(
+          board.filter((r) => r.city !== selected),
+          selected + ' removed'
+        );
+        $('add').focus({ preventScroll: true });
+      };
+
+      // Full-size inspection uses the same drawing as the board, with independent paint IDs.
+      const cityOptions = (names) =>
+        names.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      const duration = $('duration'),
+        zoneSelect = $('zone');
+      duration.innerHTML = repeat(10, (i) => `<option value="${i + 1}">${i + 1} min</option>`);
+      function inspect(key, city) {
+        viewKey = key;
+        const item = catalog[key];
+        if (!viewer.open) {
+          const used = board.map((r) => r.city);
+          zoneSelect.innerHTML =
+            (used.length ? '<optgroup label="City clocks">' + cityOptions(used) + '</optgroup>' : '') +
+            '<optgroup label="Other cities">' +
+            cityOptions(cities.filter((c) => !used.includes(c))) +
+            '</optgroup>';
+          zoneSelect.value = city || localCity;
+        }
+        $('maker').textContent = item.maker;
+        $('watchName').textContent = item.model;
+        $('ref').textContent = item.title;
+        $('ref').hidden = item.maker + ' ' + item.model === item.title;
+        picture.innerHTML = illustration(key);
+        viewDriver = movementDriver(picture.querySelector('svg'), key, item.cadence);
+        $('prev').disabled = $('next').disabled = shown.length === 1;
+        $('light').hidden = !backlights.includes(key);
+        $('light').setAttribute('aria-pressed', 'false');
+        $('instrument').hidden = !timers.includes(key);
+        if (timers.includes(key)) {
+          duration.hidden = key !== 'yachtmaster2';
+          duration.value = instrument(key).duration / 60;
+          $('timerName').textContent =
+            key === 'yachtmaster2' ? 'Regatta' : item.cadence === 'digital' ? 'Stopwatch' : 'Chronograph';
+          setTimerState();
+        }
+        setAssignment();
+        if (!viewer.open) viewer.showModal();
+        viewer.scrollTop = 0;
+        zoomTo(1);
+        update(Date.now(), true);
+      }
+      function cycle(direction) {
+        inspect(shown[(shown.indexOf(viewKey) + direction + shown.length) % shown.length]);
+      }
+      $('prev').onclick = () => cycle(-1);
+      $('next').onclick = () => cycle(1);
+      viewer.onclose = () => {
+        if (viewer.open) return;
+        picture.replaceChildren();
+        viewDriver = null;
+        update(Date.now(), true);
+      };
+      function setAssignment() {
+        const city = zoneSelect.value,
+          row = board.find((r) => r.city === city);
+        $('assign').textContent =
+          row?.key === viewKey ? 'On board in ' + city : row ? 'Use in ' + city : 'Add ' + city + ' with this watch';
+        $('assign').disabled = row?.key === viewKey;
+      }
+      zoneSelect.onchange = () => {
+        setAssignment();
+        update(Date.now(), true);
+      };
+      $('assign').onclick = () => {
+        const city = zoneSelect.value;
+        const next = assignTo(board, city, viewKey);
+        viewer.close();
+        changeBoard(next, city + ' · ' + catalog[viewKey].model);
+        reveal(city);
+      };
+      $('save').onclick = () => saveDrawing(picture.querySelector('svg'), atlas.get(zoneSelect.value));
+      $('light').onclick = () => {
+        const on = $('light').getAttribute('aria-pressed') === 'true';
+        $('light').setAttribute('aria-pressed', !on);
+        picture.querySelector('[data-light]').setAttribute('opacity', on ? '0' : '1');
+      };
+      function setTimerState() {
+        const timer = instrument(viewKey);
+        $('run').textContent =
+          timer.start !== null
+            ? 'Pause'
+            : timer.bank && (viewKey !== 'yachtmaster2' || timer.bank !== timer.duration)
+              ? 'Resume'
+              : 'Start';
+        duration.disabled = timer.start !== null;
+      }
+      function resetTimer() {
+        const t = instrument(viewKey);
+        t.start = null;
+        t.bank = 0;
+        t.active = false;
+        setTimerState();
+        update(Date.now(), true);
+      }
+      duration.onchange = () => {
+        instrument(viewKey).duration = Number(duration.value) * 60;
+        resetTimer();
+      };
+      $('reset').onclick = resetTimer;
+      $('run').onclick = () => {
+        const t = instrument(viewKey),
+          now = performance.now();
+        if (t.start === null) {
+          if (viewKey === 'yachtmaster2' && t.bank >= t.duration) t.bank = 0;
+          t.start = now;
+          t.active = true;
+        } else {
+          t.bank += (now - t.start) / 1000;
+          t.start = null;
+        }
+        setTimerState();
+        update(Date.now(), true);
+      };
+
+      let zoom = 1,
+        panX = 0,
+        panY = 0,
+        drag;
+      function place() {
+        const limitX = (picture.clientWidth * (zoom - 1)) / 2,
+          limitY = (picture.clientHeight * (zoom - 1)) / 2;
+        panX = Math.max(-limitX, Math.min(limitX, panX));
+        panY = Math.max(-limitY, Math.min(limitY, panY));
+        picture.firstElementChild.style.transform = `translate(${panX}px,${panY}px) scale(${zoom})`;
+      }
+      function zoomTo(next) {
+        zoom = Math.max(1, Math.min(4, next));
+        if (zoom === 1) {
+          panX = 0;
+          panY = 0;
+        }
+        picture.classList.toggle('zoom', zoom > 1);
+        $('zoomValue').textContent = zoom + '×';
+        $('minus').disabled = zoom === 1;
+        $('plus').disabled = zoom === 4;
+        place();
+      }
+      $('plus').onclick = () => zoomTo(zoom + 0.5);
+      $('minus').onclick = () => zoomTo(zoom - 0.5);
+      $('zoomValue').onclick = () => zoomTo(1);
+      picture.onpointerdown = (e) => {
+        if (e.button !== 0) return;
+        drag = { x: e.clientX, y: e.clientY, px: panX, py: panY };
+        picture.setPointerCapture(e.pointerId);
+      };
+      picture.onpointermove = (e) => {
+        if (!drag || zoom === 1) return;
+        panX = drag.px + e.clientX - drag.x;
+        panY = drag.py + e.clientY - drag.y;
+        place();
+      };
+      picture.onpointercancel = () => (drag = null);
+      picture.onpointerup = (e) => {
+        if (!drag) return;
+        if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) zoomTo(zoom === 1 ? 2 : 1);
+        drag = null;
+      };
+      viewer.onkeydown = (e) => {
+        if (e.target.tagName === 'SELECT') return;
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+          e.preventDefault();
+          if (zoom > 1) {
+            panX += e.key === 'ArrowLeft' ? 50 : e.key === 'ArrowRight' ? -50 : 0;
+            panY += e.key === 'ArrowUp' ? 50 : e.key === 'ArrowDown' ? -50 : 0;
+            place();
+          } else if (['ArrowLeft', 'ArrowRight'].includes(e.key)) cycle(e.key === 'ArrowLeft' ? -1 : 1);
+        }
+      };
+      render();
+      frame = requestAnimationFrame(animate);
+    </script>
+  </body>
+</html>

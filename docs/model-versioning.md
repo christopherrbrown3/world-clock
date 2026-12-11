@@ -15,6 +15,8 @@ Before creating or refreshing a model page, read `docs/model-and-contributor-gui
 
 ## Current Model Pages
 
+- [GPT 6.3 Astra](../versions/gpt-6.3-astra.html) includes 62 original inline SVG watches and clocks, a persistent city board, a searchable collection and a viewer that exports individual working SVGs.
+
 - `versions/qwen-4.html`: Qwen 4 rendition with 62 inline SVG timepieces, a city board with add and remove controls, duplicate-free face shuffling, segment-LCD digital complications, and per-face movement cadences.
 - `versions/inkling-2-mini.html`: Inkling 2 Mini rendition with 62 inline SVG timepieces, live city cards, searchable collection, and interactive inspection controls.
 - `versions/gemini-4-neon.html`: Gemini 4 Neon checkpoint, authored from scratch with its own `Intl` timezone engine, 196-city atlas, 24-hour solar meridian strip, instance-scoped SVG horological kit, Lume Study, poseable Loupe & Timebench, sixteen interactive chronographs/stopwatches/regatta timer, and all 62 faces.
