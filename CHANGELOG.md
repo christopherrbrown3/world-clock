@@ -4,6 +4,8 @@ Notable project changes will be tracked here.
 
 ## Unreleased
 
+- Redesigned the project index around an animated SVG watch movement. Visitors can pause the movement, search models and filter by provider. All rendition links work offline with JavaScript disabled.
+
 - Added the independent OpenAI GPT 6.3 Astra rendition with 62 live SVG timepieces. The collection supports dial magnification, city assignment, chronographs, Casio stopwatches, a regatta countdown and individual SVG downloads. Updated the directory and manifest for December 11, 2026.
 
 - Added Qwen 4 as a standalone rendition with 62 inline SVG timepieces, a city board with add and remove controls, duplicate-free face shuffling, and segment-LCD digital complications. Registered its verified December 4, 2026 release date and December 7 snapshot in the project index, README, manifest, release-date notes, versioning guide, and reference notes.

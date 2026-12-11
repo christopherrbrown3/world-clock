@@ -14,13 +14,17 @@
 
 </div>
 
-![The project index introduces World Clock and lists model renditions by release date](https://raw.githubusercontent.com/christopherrbrown3/world-clock/main/docs/assets/index-desktop.png)
+![World Clock’s gold and green mechanical movement above the model directory](https://raw.githubusercontent.com/christopherrbrown3/world-clock/main/docs/assets/index-desktop.png)
+
+[Mobile preview](docs/assets/index-mobile.png)
 
 ## The experiment
 
 Give different AI models the same specification: build a complete world clock with 62 recognizable timepieces. Compare what each model notices—case proportions, dial textures, typography, hand geometry, and motion—and how it turns those details into code.
 
-The [project index](index.html) puts the model directory beside a compact introduction. Filter by provider or browse the release-ordered directory; entries without a verified launch date are marked. It contains no specific watch previews. Each rendition has its own interface and implementation, preserved for comparison. Earlier work includes both inherited and independently authored implementations; the [versioning guide](docs/model-versioning.md) explains the two paths.
+The [project index](index.html) opens with an animated SVG watch movement. Its seconds marker follows UTC. Pause the movement at any time, or use your device’s reduced motion setting to start with it still.
+
+Search by model name, filter by provider or browse the directory in release order. The links work even with JavaScript disabled. Each rendition has its own interface and implementation, preserved for comparison. The [versioning guide](docs/model-versioning.md) covers both inherited and independently authored renditions.
 
 The faces themselves are client-side SVG, built against reference photographs rather than embedded watch images. Documentation screenshots show the rendered results. Detail, behavior, and fidelity vary between renditions; these differences are part of the experiment.
 
@@ -213,7 +217,7 @@ cd world-clock
 
 Open `index.html` in a browser, then choose a model. On macOS, `open index.html` does this from the terminal. To go directly to GPT 6.2 Sol, open `versions/gpt-6.2-sol.html`.
 
-Each model app is a standalone HTML file whose clocks work offline. The index uses the local Manrope font in `assets/fonts/`; keep that directory alongside it for the intended typography. No font service is contacted by the index. A static server or GitHub Pages works too.
+Each model app is a standalone HTML file whose clocks work offline. Keep `assets/fonts/` alongside the index for its Bodoni Moda and Manrope typography. The index loads both fonts locally. A static server or GitHub Pages works too.
 
 ## Repository map
 
@@ -243,6 +247,6 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md). The [model and contributor guide]
 
 ## License and attribution
 
-Original code and documentation use the [MIT License](LICENSE). The bundled index font uses the SIL Open Font License; its notice and source information are in [assets/fonts/](assets/fonts/README.md).
+Original code and documentation use the [MIT License](LICENSE). The bundled index fonts use the SIL Open Font License. See [assets/fonts/](assets/fonts/README.md) for notices and source information.
 
 World Clock is independent and non-commercial. Brand, product, and character names identify the objects depicted; they do not imply affiliation or endorsement. See [NOTICE.md](NOTICE.md).
