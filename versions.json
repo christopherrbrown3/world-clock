@@ -15,6 +15,13 @@
       "notes": "Independent OpenAI GPT 6.3 Astra rendition with 62 live SVG timepieces, city clocks, searchable collection, zoom, chronographs, countdown and individual working SVG downloads."
     },
     {
+      "id": "mai-code-2.1",
+      "label": "Microsoft MAI Code 2.1",
+      "file": "versions/mai-code-2.1.html",
+      "snapshotDate": "2026-12-16",
+      "notes": "Independent Microsoft MAI Code 2.1 rendition with 62 scratch-drawn SVG watches and clocks, a west-to-east city board, searchable collection, inspection, live calendar and digital complications, chronographs and an adjustable regatta countdown."
+    },
+    {
       "id": "qwen-4",
       "label": "Qwen 4",
       "file": "versions/qwen-4.html",

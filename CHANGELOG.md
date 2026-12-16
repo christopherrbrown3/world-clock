@@ -4,6 +4,8 @@ Notable project changes will be tracked here.
 
 ## Unreleased
 
+- Added Microsoft MAI Code 2.1 as an independent Meridian rendition with 62 scratch-drawn SVG timepieces, city controls, a searchable collection, inspection and working timers. Registered its December 10, 2026 announcement and December 16 snapshot without changing earlier model pages or the active build.
+
 - Redesigned the project index around an animated SVG watch movement. Visitors can pause the movement, search models and filter by provider. All rendition links work offline with JavaScript disabled.
 
 - Added the independent OpenAI GPT 6.3 Astra rendition with 62 live SVG timepieces. The collection supports dial magnification, city assignment, chronographs, Casio stopwatches, a regatta countdown and individual SVG downloads. Updated the directory and manifest for December 11, 2026.

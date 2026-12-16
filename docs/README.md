@@ -5,6 +5,7 @@ Use this index to find the right project guide.
 ## Project Guides
 
 - [GPT 6.3 Astra reference notes](gpt-6.3-astra-reference-notes.md) cover all 62 drawings, timekeeping, SVG export and visual limitations.
+- [Microsoft MAI Code 2.1 reference notes](mai-code-2.1-reference-notes.md) cover the independently drawn collection, photographic references and intentional approximations.
 
 - [Qwen 4 Reference Notes](qwen-4-reference-notes.md): implementation overview, reference coverage, approximations, and rendered screenshots.
 - [Inkling 2 Mini Reference Notes](inkling-2-mini-reference-notes.md): implementation overview, approximations, and rendered screenshots.
