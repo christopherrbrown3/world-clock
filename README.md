@@ -2,7 +2,7 @@
 
 # World Clock
 
-**One brief. Thirty-nine perspectives.**
+**One brief. Forty perspectives.**
 
 62 watch and clock faces, interpreted by successive AI models as working SVG world clocks.
 
@@ -10,7 +10,7 @@
 [![Faces](https://img.shields.io/badge/faces-62-782c35)](docs/watch-face-catalog.md)
 [![License](https://img.shields.io/badge/code-MIT-666156)](LICENSE)
 
-**[Explore the project](https://worldclock.christopherbrown.ai/) · [Open GPT 6.3 Astra](versions/gpt-6.3-astra.html) · [Open Qwen 4](versions/qwen-4.html) · [Open Inkling 2 Mini](versions/inkling-2-mini.html) · [Open Microsoft MAI Code 2](versions/mai-code-2.html) · [Open Gemini 4 Neon](versions/gemini-4-neon.html) · [Open GPT 6.2 Astra](versions/gpt-6.2-astra.html) · [Open GPT 6.2 Sol](versions/gpt-6.2-sol.html) · [Open Gemini 4 Hydrogen](versions/gemini-4-hydrogen.html) · [Open Claude Fable 5.2](versions/fable-5.2.html) · [Open Copilot Fusion Max](versions/copilot-fusion-max.html) · [Open Gemini 4 Carbon](versions/gemini-4-carbon.html) · [Open GPT 6.1 Terra](versions/gpt-6.1-terra.html) · [Open Recursive Flint](versions/recursive-flint.html) · [Open Hydrafusion](versions/hydrafusion.html) · [Open GPT 6.1 Sol](versions/gpt-6.1-sol.html) · [Open Claude Sonnet 5.5](versions/claude-sonnet-5.5.html) · [Open Grok 4.7](versions/grok-4.7.html)**
+**[Explore the project](https://worldclock.christopherbrown.ai/) · [Open GPT 6.3 Astra](versions/gpt-6.3-astra.html) · [Open Microsoft MAI Code 2.1](versions/mai-code-2.1.html) · [Open Qwen 4](versions/qwen-4.html) · [Open Inkling 2 Mini](versions/inkling-2-mini.html) · [Open Microsoft MAI Code 2](versions/mai-code-2.html) · [Open Gemini 4 Neon](versions/gemini-4-neon.html) · [Open GPT 6.2 Astra](versions/gpt-6.2-astra.html) · [Open GPT 6.2 Sol](versions/gpt-6.2-sol.html) · [Open Gemini 4 Hydrogen](versions/gemini-4-hydrogen.html) · [Open Claude Fable 5.2](versions/fable-5.2.html) · [Open Copilot Fusion Max](versions/copilot-fusion-max.html) · [Open Gemini 4 Carbon](versions/gemini-4-carbon.html) · [Open GPT 6.1 Terra](versions/gpt-6.1-terra.html) · [Open Recursive Flint](versions/recursive-flint.html) · [Open Hydrafusion](versions/hydrafusion.html) · [Open GPT 6.1 Sol](versions/gpt-6.1-sol.html) · [Open Claude Sonnet 5.5](versions/claude-sonnet-5.5.html) · [Open Grok 4.7](versions/grok-4.7.html)**
 
 </div>
 
@@ -35,6 +35,7 @@ Models with verified release dates are listed newest first. **Model release** li
 | Model | Model release | Snapshot |
 | --- | --- | --- |
 | [GPT 6.3 Astra](versions/gpt-6.3-astra.html) | [2026-12-11](https://openai.com/index/introducing-gpt-6-3-astra/) | 2026-12-11 |
+| [Microsoft MAI Code 2.1](versions/mai-code-2.1.html) | [2026-12-10](https://x.com/MicrosoftAI/status/2131059553689280603) (announcement) | 2026-12-16 |
 | [Qwen 4](versions/qwen-4.html) | [2026-12-04](https://huggingface.co/Qwen/Qwen4-35B-A3B) | 2026-12-07 |
 | [Inkling 2 Mini](versions/inkling-2-mini.html) | 2026-11-20 (maintainer-supplied) | 2026-11-24 |
 | [Microsoft MAI Code 2](versions/mai-code-2.html) | 2026-11-18 (maintainer-supplied) | 2026-11-18 |
@@ -79,6 +80,8 @@ The [active development build](world-clock.html) remains available separately. I
 ## Inside a collection
 
 The shared brief covers city search, adding and removing cities, individual and all-city face shuffles, ordering by UTC offset, and live local times. The catalog spans mechanical and digital watches, architectural clocks, pocket watches, and character timepieces.
+
+Microsoft MAI Code 2.1 presents Meridian, a standalone collection of 62 independently drawn SVG timepieces. It includes a west-to-east city board, searchable collection, live calendar and segmented digital displays, and an inspector with fixed poses and timer controls. [Read the reference and approximation notes](docs/mai-code-2.1-reference-notes.md).
 
 [OpenAI GPT 6.3 Astra](versions/gpt-6.3-astra.html) draws 62 live timepieces from scratch. Open a watch to inspect the dial, change its city or operate its timer. **Save SVG** downloads a standalone drawing that keeps time when opened directly in a browser.
 

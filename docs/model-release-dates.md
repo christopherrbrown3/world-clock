@@ -2,6 +2,8 @@
 
 OpenAI released GPT 6.3 Astra on **December 11, 2026**, as recorded in the [launch announcement](https://openai.com/index/introducing-gpt-6-3-astra/) and the dated [system card](https://deploymentsafety.openai.com/gpt-6-3-astra). The project captured the rendition on December 11, 2026.
 
+Microsoft AI [announced MAI Code 2.1 on December 10, 2026](https://x.com/MicrosoftAI/status/2131059553689280603), saying developer access through GitHub Copilot and Microsoft Foundry would follow “very soon.” The directory uses the announcement date; the post does not confirm general availability. The project captured this rendition on December 16, 2026. The [Model Lineage record](https://llmlineage.com/en/models/mai-code-2-1) separately distinguishes that announcement from availability.
+
 Qwen 4’s release date, **December 4, 2026**, was verified against the [Qwen/Qwen4-35B-A3B model page](https://huggingface.co/Qwen/Qwen4-35B-A3B) on Hugging Face, which is dated December 4, 2026. The rendition was captured on **December 7, 2026**, the snapshot date recorded separately in `versions.json`.
 
 Inkling 2 Mini’s directory date, **November 20, 2026**, was supplied by the maintainer; no public vendor release source was provided, so it is not an externally verified launch date. The rendition snapshot was captured on November 24, 2026, and that date is recorded separately in `versions.json`.
@@ -48,6 +50,7 @@ Claude Sonnet 5.5’s release date, **September 28, 2026**, was verified against
 
 | Repository model label | Release date | Evidence |
 | --- | --- | --- |
+| Microsoft MAI Code 2.1 | 2026-12-10 | [Microsoft AI’s announcement](https://x.com/MicrosoftAI/status/2131059553689280603) is dated December 10; access was described as forthcoming. |
 | Qwen 4 | 2026-12-04 | [Qwen/Qwen4-35B-A3B model page](https://huggingface.co/Qwen/Qwen4-35B-A3B) is dated December 4, 2026. |
 | Microsoft MAI Code 2 | 2026-11-18 | Maintainer-supplied. No public vendor release source was provided. |
 | Gemini 4 Neon | 2026-11-18 | [Google DeepMind’s announcement](https://deepmind.google/blog/introducing-gemini-4-neon/) is dated November 18, 2026 and introduces Gemini 4 Neon. Microsoft MAI Code 2 stays ahead for this tied date. |
