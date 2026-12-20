@@ -1,0 +1,1834 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0b16">
+<meta name="description" content="Sixty-two live SVG timepieces by Muse Glimmer 1.5, drawn from scratch.">
+<title>Muse Glimmer 1.5 · Prism World Clock</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b16;--panel:#171324;--panel2:#1e1833;--line:#342b52;--ink:#f5f2ff;--muted:#b6aed6;--prism:linear-gradient(90deg,#ff5d8f,#ffb347,#ffe45d,#5dff8f,#4dc9ff,#b46bff,#ff5d8f);--accent:#7dd3fc}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 15% -10%,#2a1b4d 0,transparent 60%),radial-gradient(800px 450px at 90% 0,#122b4d 0,transparent 55%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--muted);margin:0 0 8px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:0;font-weight:800;letter-spacing:-.02em}
+h1 .grad{background:var(--prism);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);max-width:720px;margin:12px 0 0}
+.utc-chip{display:inline-flex;gap:8px;align-items:baseline;margin-top:16px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#ffffff10}
+.utc-chip strong{font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 20px}
+.toolbar .spacer{flex:1}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:9px 16px;min-height:42px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--prism);background-size:200% 100%;color:#160f2a;border:0;font-weight:700}
+.btn[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:2px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:14px;text-align:center;min-width:0}
+.card h3{margin:6px 0 2px;font-size:17px}
+.card .sub{color:var(--muted);font-size:13px;margin:0}
+.card .clockline{font-variant-numeric:tabular-nums;font-size:20px;font-weight:700;margin-top:8px}
+.card .zoneline{color:var(--muted);font-size:12.5px}
+.card .actions{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.card .actions button{border:1px solid var(--line);background:#ffffff08;border-radius:999px;padding:6px 12px;min-height:36px;font-size:13px}
+.face-btn{display:block;width:100%;padding:0;border:0;background:none}
+.face-btn svg{width:100%;max-width:240px;height:auto;display:block;margin:0 auto}
+section{margin-top:36px}
+h2{font-size:28px;margin:0 0 6px}
+h2 .grad{background:var(--prism);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.section-head p{color:var(--muted);margin:0}
+#face-search{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 16px;min-height:44px;min-width:min(280px,100%)}
+.collection{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:16px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center;min-width:0}
+.tile button{width:100%;border:0;background:none;padding:0;cursor:pointer}
+.tile svg{width:100%;height:auto;display:block}
+.tile .tname{font-size:13.5px;font-weight:650;margin:8px 0 2px}
+.tile .tfam{color:var(--muted);font-size:12px}
+dialog{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:20px;padding:20px;width:min(560px,92vw)}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:22px}
+dialog .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+dialog input, dialog select{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;min-height:42px}
+dialog label{color:var(--muted);font-size:13px}
+#inspect-face svg{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
+.results{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px;max-height:260px;overflow:auto}
+.results button{width:100%;text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:9px 12px;min-height:42px}
+footer{max-width:1240px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:13px}
+body.lume-on .lume-fill{fill:#e6ff9a!important}
+body.lume-on .lume-stroke{stroke:#e6ff9a!important}
+svg .dial-text{pointer-events:none}
+@media (max-width:560px){.board{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.collection{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<header>
+  <p class="eyebrow">Muse Glimmer 1.5 · A prism of time</p>
+  <h1>Sixty-two clocks,<br><span class="grad">one bright moment.</span></h1>
+  <p class="lede">Every face below is hand-drawn SVG by Muse Glimmer 1.5, from scratch — no faces, code or artwork carried over from any earlier model. Pick a face to inspect it, pose it at a fixed time, or run its chronograph.</p>
+  <p class="utc-chip"><span>Coordinated Universal Time</span><strong id="utcNow">--:--:-- UTC</strong></p>
+</header>
+<main>
+  <div class="toolbar" role="group" aria-label="Board controls">
+    <button class="btn primary" id="addCityBtn" type="button">+ Add city</button>
+    <button class="btn" id="shuffleAllBtn" type="button">Shuffle all faces</button>
+    <span class="spacer"></span>
+    <button class="btn" id="formatBtn" type="button" aria-pressed="false">24-hour time</button>
+    <button class="btn" id="lumeBtn" type="button" aria-pressed="false">Lume study</button>
+  </div>
+  <section aria-label="City clocks"><div class="board" id="board"></div></section>
+  <section aria-label="The collection">
+    <div class="section-head">
+      <div><h2>The <span class="grad">collection</span></h2><p id="collectionCount">62 timepieces · select any face to inspect it</p></div>
+      <input id="faceSearch" type="search" placeholder="Find a timepiece…" aria-label="Find a timepiece">
+    </div>
+    <div class="collection" id="collection"></div>
+  </section>
+</main>
+<footer>
+  <p>Muse Glimmer 1.5 · independently authored, December 2026. Faces are original SVG interpretations of real timepieces; brand names are used descriptively. <a href="../docs/muse-glimmer-1.5-reference-notes.md">Reference &amp; approximation notes</a></p>
+</footer>
+<dialog id="cityDialog" aria-labelledby="cityDialogTitle">
+  <h2 id="cityDialogTitle">Add a city</h2>
+  <p style="color:var(--muted)">Pick a suggested city, or type any IANA time zone such as <code>Asia/Tokyo</code>.</p>
+  <label for="cityInput">City or IANA time zone</label>
+  <input id="cityInput" type="text" autocomplete="off" placeholder="Search cities or enter a zone">
+  <ul class="results" id="cityResults"></ul>
+  <div class="row"><button class="btn primary" id="cityAddBtn" type="button">Add</button><button class="btn" id="cityCancelBtn" type="button">Cancel</button></div>
+</dialog>
+<dialog id="inspectDialog" aria-labelledby="inspectTitle">
+  <h2 id="inspectTitle"></h2>
+  <p id="inspectSub" style="color:var(--muted);margin-top:2px"></p>
+  <div id="inspectFace"></div>
+  <div class="row">
+    <label for="poseSelect">Pose</label>
+    <select id="poseSelect">
+      <option value="live">Live time</option><option value="10:10">10:10</option><option value="12:00">12:00</option>
+      <option value="03:15">03:15</option><option value="06:30">06:30</option><option value="23:59">23:59</option>
+    </select>
+    <span id="inspectClock" style="font-variant-numeric:tabular-nums;font-weight:700"></span>
+  </div>
+  <div class="row" id="chronoRow" hidden>
+    <button class="btn primary" id="chronoStartBtn" type="button">Start chronograph</button>
+    <button class="btn" id="chronoResetBtn" type="button">Reset</button>
+    <span id="chronoReadout" style="font-variant-numeric:tabular-nums">00:00.0</span>
+  </div>
+  <div class="row" id="regattaRow" hidden>
+    <label for="regattaMinutes">Countdown (minutes)</label>
+    <input id="regattaMinutes" type="number" min="1" max="30" step="1" value="5" style="width:90px">
+    <button class="btn primary" id="regattaStartBtn" type="button">Start countdown</button>
+    <span id="regattaReadout" style="font-variant-numeric:tabular-nums">05:00</span>
+  </div>
+  <div class="row"><button class="btn" id="inspectCloseBtn" type="button">Close</button></div>
+</dialog>
+<script>
+'use strict';
+const FACES = {
+submariner: {
+"key": "submariner",
+"name": "Rolex Submariner Date 126610LN",
+"short": "Rolex Submariner Date 126610LN",
+"family": "Dive",
+"cadence": "sweep",
+"dial": "#0b1d2e",
+"dial2": "#12324a",
+"case": "#c9cdd2",
+"bezel": "dive",
+"markers": "baton",
+"hands": "sword",
+"strap": "bracelet",
+"date": 3,
+"lines": [
+"ROLEX",
+"SUBMARINER",
+"1000ft = 300m"
+],
+"sunburst": true
+},
+speedmaster: {
+"key": "speedmaster",
+"name": "Omega Speedmaster Moonwatch Professional 310.30.42.50.01.001",
+"short": "Omega Speedmaster Moonwatch Professional 310.30.42.50.01.001",
+"family": "Chronograph",
+"cadence": "sweep",
+"dial": "#101114",
+"dial2": "#23252b",
+"case": "#c9cdd2",
+"bezel": "tachy",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "bracelet",
+"subs": "three",
+"lines": [
+"OMEGA",
+"Speedmaster",
+"Tachymetre"
+],
+"chrono": true
+},
+nautilus: {
+"key": "nautilus",
+"name": "Patek Philippe Nautilus 5811/1G-001",
+"short": "Patek Philippe Nautilus 5811/1G-001",
+"family": "Sport",
+"cadence": "sweep",
+"dial": "#1d4e8a",
+"dial2": "#2c6db4",
+"case": "#c9cdd2",
+"bezel": "none",
+"markers": "baton",
+"hands": "baton",
+"strap": "bracelet",
+"date": 3,
+"lines": [
+"PATEK PHILIPPE",
+"GENEVE"
+],
+"pattern": "horizontal"
+},
+royaloak: {
+"key": "royaloak",
+"name": "Audemars Piguet Royal Oak Selfwinding 15510ST.OO.1320ST.06",
+"short": "Audemars Piguet Royal Oak Selfwinding 15510ST.OO.1320ST.06",
+"family": "Sport",
+"cadence": "sweep",
+"dial": "#17181c",
+"dial2": "#26262e",
+"case": "#c9cdd2",
+"bezel": "none",
+"markers": "baton",
+"hands": "baton",
+"strap": "bracelet",
+"date": 3,
+"lines": [
+"AUDEMARS PIGUET"
+],
+"pattern": "tapiss"
+},
+calatrava: {
+"key": "calatrava",
+"name": "Patek Philippe Calatrava 5227G-015",
+"short": "Patek Philippe Calatrava 5227G-015",
+"family": "Dress",
+"cadence": "sweep",
+"dial": "#f2ead8",
+"dial2": "#ddd0b4",
+"case": "#e8c07a",
+"bezel": "none",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "leather",
+"date": 3,
+"lines": [
+"PATEK PHILIPPE",
+"GENEVE"
+]
+},
+tank: {
+"key": "tank",
+"name": "Cartier Tank Louis Cartier WGTA0342",
+"short": "Cartier Tank Louis Cartier WGTA0342",
+"family": "Dress",
+"cadence": "tick",
+"dial": "#f5f1e6",
+"dial2": "#e6ddc8",
+"case": "#e8c07a",
+"bezel": "none",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "leather",
+"shape": "rect",
+"lines": [
+"CARTIER"
+]
+},
+reverso: {
+"key": "reverso",
+"name": "Jaeger-LeCoultre Reverso",
+"short": "Jaeger-LeCoultre Reverso",
+"family": "Dress",
+"cadence": "sweep",
+"dial": "#e9e2cf",
+"dial2": "#d8cdaa",
+"case": "#c9cdd2",
+"bezel": "none",
+"markers": "arabic",
+"hands": "dauphine",
+"strap": "leather",
+"shape": "rect",
+"lines": [
+"JAEGER-LECOULTRE"
+]
+},
+seamaster: {
+"key": "seamaster",
+"name": "Omega Seamaster Diver 300M",
+"short": "Omega Seamaster Diver 300M",
+"family": "Dive",
+"cadence": "sweep",
+"dial": "#123a6e",
+"dial2": "#1c5aa8",
+"case": "#c9cdd2",
+"bezel": "dive",
+"markers": "baton",
+"hands": "sword",
+"strap": "bracelet",
+"date": 3,
+"lines": [
+"OMEGA",
+"Seamaster",
+"300m / 1000ft"
+],
+"sunburst": true
+},
+lange1: {
+"key": "lange1",
+"name": "A. Lange & Söhne Lange 1",
+"short": "A. Lange & Söhne Lange 1",
+"family": "Dress",
+"cadence": "sweep",
+"dial": "#efe6d2",
+"dial2": "#ddd0b0",
+"case": "#e8c07a",
+"bezel": "none",
+"markers": "arabic",
+"hands": "dauphine",
+"strap": "leather",
+"center": [
+120,
+106
+],
+"subs": "lange",
+"date": 3,
+"lines": [
+"A. LANGE & SÖHNE",
+"GLASHÜTTE"
+]
+},
+portugieser: {
+"key": "portugieser",
+"name": "IWC Portugieser",
+"short": "IWC Portugieser",
+"family": "Chronograph",
+"cadence": "sweep",
+"dial": "#f0e9d6",
+"dial2": "#ddd2b8",
+"case": "#e8c07a",
+"bezel": "none",
+"markers": "arabic",
+"hands": "dauphine",
+"strap": "leather",
+"subs": "two",
+"lines": [
+"IWC",
+"SCHWIETZERISCHE UHRFABRIK"
+],
+"chrono": true
+},
+daytona: {
+"key": "daytona",
+"name": "Rolex Daytona",
+"short": "Rolex Daytona",
+"family": "Chronograph",
+"cadence": "sweep",
+"dial": "#0e0f11",
+"dial2": "#23252b",
+"case": "#c9cdd2",
+"bezel": "tachy",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "bracelet",
+"subs": "three",
+"lines": [
+"ROLEX",
+"COSMOGRAPH",
+"DAYTONA"
+],
+"chrono": true
+},
+gmt: {
+"key": "gmt",
+"name": "Rolex GMT-Master II",
+"short": "Rolex GMT-Master II",
+"family": "Dive",
+"cadence": "sweep",
+"dial": "#101114",
+"dial2": "#22242a",
+"case": "#c9cdd2",
+"bezel": "pepsi",
+"markers": "baton",
+"hands": "sword",
+"strap": "bracelet",
+"date": 3,
+"lines": [
+"ROLEX",
+"GMT-MASTER II"
+],
+"gmt": true
+},
+datejust: {
+"key": "datejust",
+"name": "Rolex Datejust",
+"short": "Rolex Datejust",
+"family": "Dress",
+"cadence": "sweep",
+"dial": "#e8e4da",
+"dial2": "#cfc9ba",
+"case": "#e8c07a",
+"bezel": "fluted",
+"markers": "dot",
+"hands": "dauphine",
+"strap": "jubilee",
+"date": 3,
+"lines": [
+"ROLEX",
+"DATEJUST",
+"PERPETUAL"
+]
+},
+snowflake: {
+"key": "snowflake",
+"name": "Grand Seiko Snowflake",
+"short": "Grand Seiko Snowflake",
+"family": "Dress",
+"cadence": "glide",
+"dial": "#e9edf2",
+"dial2": "#cfd8e4",
+"case": "#c9cdd2",
+"bezel": "none",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "bracelet",
+"date": 3,
+"lines": [
+"GRAND SEIKO"
+],
+"speckle": true,
+"subs": "smallsec"
+},
+gshock: {
+"key": "gshock",
+"name": "Casio G-Shock DW-5600UE-1",
+"short": "Casio G-Shock DW-5600UE-1",
+"family": "Digital",
+"cadence": "digital",
+"shape": "digital",
+"case": "#222222",
+"dial": "#9fb6a8",
+"strap": "resin",
+"lines": [
+"CASIO",
+"G-SHOCK",
+"WATER RESIST"
+]
+},
+f91w: {
+"key": "f91w",
+"name": "Casio F-91W",
+"short": "Casio F-91W",
+"family": "Digital",
+"cadence": "digital",
+"shape": "digital",
+"case": "#c9cdd2",
+"dial": "#b8c4c9",
+"strap": "resin",
+"lines": [
+"CASIO",
+"WATER RESIST"
+]
+},
+apple: {
+"key": "apple",
+"name": "Apple Watch",
+"short": "Apple Watch",
+"family": "Digital",
+"cadence": "glide",
+"shape": "apple",
+"case": "#3a3a3c",
+"dial": "#0a0f1e",
+"strap": "silicone",
+"lines": []
+},
+swatch: {
+"key": "swatch",
+"name": "Swatch Once Again",
+"short": "Swatch Once Again",
+"family": "Casual",
+"cadence": "tick",
+"dial": "#e8b13a",
+"dial2": "#d89a22",
+"case": "#f0f0f0",
+"bezel": "none",
+"markers": "arabic",
+"hands": "dauphine",
+"strap": "rubber",
+"lines": [
+"swatch"
+]
+},
+braun: {
+"key": "braun",
+"name": "Braun BN0021",
+"short": "Braun BN0021",
+"family": "Casual",
+"cadence": "tick",
+"dial": "#f4f1e8",
+"dial2": "#e3ddcd",
+"case": "#2b2b2b",
+"bezel": "none",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "leather",
+"lines": [
+"BRAUN",
+"BN 0021"
+]
+},
+mondaine: {
+"key": "mondaine",
+"name": "Mondaine Swiss Railway",
+"short": "Mondaine Swiss Railway",
+"family": "Casual",
+"cadence": "mondaine",
+"dial": "#faf7ee",
+"dial2": "#ece4d0",
+"case": "#2b2b2b",
+"bezel": "none",
+"markers": "arabic",
+"hands": "dauphine",
+"strap": "leather",
+"lines": [
+"MONDAINE",
+"SWISS RAILWAY"
+]
+},
+monaco: {
+"key": "monaco",
+"name": "TAG Heuer Monaco Calibre 11",
+"short": "TAG Heuer Monaco Calibre 11",
+"family": "Chronograph",
+"cadence": "sweep",
+"dial": "#101114",
+"dial2": "#23252b",
+"case": "#c9cdd2",
+"bezel": "tachy",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "rubber",
+"shape": "square",
+"subs": "two",
+"lines": [
+"TAG HEUER",
+"MONACO"
+],
+"chrono": true
+},
+panerai: {
+"key": "panerai",
+"name": "Panerai Luminor Marina PAM03312",
+"short": "Panerai Luminor Marina PAM03312",
+"family": "Pilot",
+"cadence": "sweep",
+"dial": "#101114",
+"dial2": "#1e2026",
+"case": "#3c3f45",
+"bezel": "none",
+"markers": "roman",
+"hands": "sword",
+"strap": "leather",
+"date": 3,
+"lines": [
+"PANERAI",
+"LUMINOR"
+],
+"shape": "cushion"
+},
+f1: {
+"key": "f1",
+"name": "Rolex Trackside Clock",
+"short": "Rolex Trackside Clock",
+"family": "Clock",
+"cadence": "sweep",
+"dial": "#101114",
+"dial2": "#20242a",
+"case": "#c9cdd2",
+"bezel": "check",
+"markers": "baton",
+"hands": "sword",
+"strap": "none",
+"lines": [
+"ROLEX",
+"OFFICIAL TIMEKEEPER"
+]
+},
+bigben: {
+"key": "bigben",
+"name": "Big Ben (Elizabeth Tower)",
+"short": "Big Ben",
+"family": "Clock",
+"cadence": "tick",
+"shape": "tower",
+"dial": "#f2ecd8",
+"case": "#8a7f68",
+"lines": [
+"LONDON"
+]
+},
+seiko5: {
+"key": "seiko5",
+"name": "Seiko 5 Sports SRPD51",
+"short": "Seiko 5 Sports SRPD51",
+"family": "Dive",
+"cadence": "sweep",
+"dial": "#1c4d8a",
+"dial2": "#2763ad",
+"case": "#c9cdd2",
+"bezel": "dive",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "leather",
+"date": 3,
+"lines": [
+"SEIKO",
+"5 SPORTS",
+"AUTOMATIC"
+]
+},
+moonphase: {
+"key": "moonphase",
+"name": "Blancpain Villeret Quantième Complet",
+"short": "Blancpain Villeret Quantième Complet",
+"family": "Complication",
+"cadence": "sweep",
+"dial": "#efe8d6",
+"dial2": "#ddd2b6",
+"case": "#e8c07a",
+"bezel": "none",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "leather",
+"subs": "moonphase",
+"day": 12,
+"date": 12,
+"lines": [
+"BLANCPAIN",
+"VILLERET"
+]
+},
+richardmille: {
+"key": "richardmille",
+"name": "Richard Mille RM 011 Felipe Massa",
+"short": "Richard Mille RM 011 Felipe Massa",
+"family": "Chronograph",
+"cadence": "sweep",
+"dial": "#17161a",
+"dial2": "#2c2a33",
+"case": "#c9924a",
+"bezel": "none",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "rubber",
+"subs": "three",
+"lines": [
+"RICHARD MILLE"
+],
+"chrono": true
+},
+blackbay58: {
+"key": "blackbay58",
+"name": "TUDOR Black Bay Fifty-Eight M79030N",
+"short": "TUDOR Black Bay Fifty-Eight M79030N",
+"family": "Dive",
+"cadence": "sweep",
+"dial": "#2b2f33",
+"dial2": "#3d4348",
+"case": "#c9cdd2",
+"bezel": "dive",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "bracelet",
+"lines": [
+"TUDOR",
+"BLACK BAY"
+]
+},
+navitimer: {
+"key": "navitimer",
+"name": "Breitling Navitimer B01 Chronograph 43",
+"short": "Breitling Navitimer B01 Chronograph 43",
+"family": "Chronograph",
+"cadence": "sweep",
+"dial": "#101114",
+"dial2": "#22242a",
+"case": "#c9cdd2",
+"bezel": "slide",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "leather",
+"subs": "three",
+"lines": [
+"BREITLING",
+"NAVITIMER"
+],
+"chrono": true
+},
+elprimero: {
+"key": "elprimero",
+"name": "Zenith Chronomaster Sport 03.3100.3600/69.M3100",
+"short": "Zenith Chronomaster Sport 03.3100.3600/69.M3100",
+"family": "Chronograph",
+"cadence": "sweep",
+"dial": "#e8e2d2",
+"dial2": "#d6cbb0",
+"case": "#c9cdd2",
+"bezel": "tachy",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "leather",
+"subs": "three",
+"lines": [
+"ZENITH",
+"CHRONOMASTER"
+],
+"chrono": true
+},
+overseas: {
+"key": "overseas",
+"name": "Vacheron Constantin Overseas Self-Winding 4520V/210A-B128",
+"short": "Vacheron Constantin Overseas Self-Winding 4520V/210A-B128",
+"family": "Sport",
+"cadence": "sweep",
+"dial": "#1d4e8a",
+"dial2": "#2c6db4",
+"case": "#c9cdd2",
+"bezel": "none",
+"markers": "baton",
+"hands": "baton",
+"strap": "bracelet",
+"date": 3,
+"lines": [
+"VACHERON CONSTANTIN",
+"GENEVE"
+],
+"pattern": "waves"
+},
+bigbang: {
+"key": "bigbang",
+"name": "Hublot Big Bang Unico Red Magic 42",
+"short": "Hublot Big Bang Unico Red Magic 42",
+"family": "Chronograph",
+"cadence": "sweep",
+"dial": "#7a1220",
+"dial2": "#a01a2c",
+"case": "#3a3d42",
+"bezel": "none",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "rubber",
+"subs": "three",
+"lines": [
+"HUBLOT",
+"BIG BANG"
+],
+"chrono": true
+},
+prx: {
+"key": "prx",
+"name": "Tissot PRX 40mm Powermatic 80 T137.407.11.041.00",
+"short": "Tissot PRX 40mm Powermatic 80 T137.407.11.041.00",
+"family": "Sport",
+"cadence": "sweep",
+"dial": "#20304a",
+"dial2": "#2e4566",
+"case": "#c9cdd2",
+"bezel": "none",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "bracelet",
+"date": 3,
+"lines": [
+"TISSOT",
+"PRX"
+],
+"pattern": "sunburst"
+},
+khaki: {
+"key": "khaki",
+"name": "Hamilton Khaki Field Mechanical 38mm H69439931",
+"short": "Hamilton Khaki Field Mechanical 38mm H69439931",
+"family": "Field",
+"cadence": "sweep",
+"dial": "#3d4a2e",
+"dial2": "#55643d",
+"case": "#c9cdd2",
+"bezel": "none",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "leather",
+"lines": [
+"HAMILTON",
+"KHAKI FIELD"
+]
+},
+br03: {
+"key": "br03",
+"name": "Bell & Ross BR-03 Black Matte BR03A-BL-CE/SRB",
+"short": "Bell & Ross BR-03 Black Matte BR03A-BL-CE/SRB",
+"family": "Pilot",
+"cadence": "sweep",
+"dial": "#101114",
+"dial2": "#22242a",
+"case": "#2b2b2e",
+"bezel": "none",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "rubber",
+"shape": "square",
+"date": 3,
+"lines": [
+"BELL & ROSS"
+]
+},
+twinbell: {
+"key": "twinbell",
+"name": "Westclox Twin Bell Alarm Clock 70010A",
+"short": "Westclox Twin Bell Alarm Clock 70010A",
+"family": "Clock",
+"cadence": "tick",
+"shape": "twinbell",
+"dial": "#f2ecd8",
+"case": "#c9cdd2",
+"lines": [
+"WESTCLOX",
+"ALARM"
+]
+},
+grandfather: {
+"key": "grandfather",
+"name": "Comtoise Longcase Clock — Musée du Temps, c. 1850",
+"short": "Comtoise Longcase Clock — Musée du Temps, c. 1850",
+"family": "Clock",
+"cadence": "tick",
+"shape": "longcase",
+"dial": "#f2ecd8",
+"case": "#4a2f1d",
+"lines": [
+"Comtoise"
+]
+},
+orloj: {
+"key": "orloj",
+"name": "Prague Old Town Astronomical Clock (2018-restored astrolabe)",
+"short": "Prague Old Town Astronomical Clock",
+"family": "Clock",
+"cadence": "tick",
+"shape": "orloj",
+"dial": "#24365e",
+"case": "#8a6b34",
+"lines": [
+"PRAGUE"
+]
+},
+marine: {
+"key": "marine",
+"name": "Ulysse Nardin Marine Torpilleur 1182-310/42",
+"short": "Ulysse Nardin Marine Torpilleur 1182-310/42",
+"family": "Dress",
+"cadence": "sweep",
+"dial": "#101114",
+"dial2": "#22242a",
+"case": "#c9cdd2",
+"bezel": "none",
+"markers": "arabic",
+"hands": "dauphine",
+"strap": "leather",
+"shape": "cushion",
+"date": 3,
+"lines": [
+"ULYSSE NARDIN",
+"MARINE"
+]
+},
+freak: {
+"key": "freak",
+"name": "Ulysse Nardin Freak X Carb 2303-270/CARB",
+"short": "Ulysse Nardin Freak X Carb 2303-270/CARB",
+"family": "Complication",
+"cadence": "sweep",
+"shape": "freak",
+"dial": "#101114",
+"case": "#2b2b2e",
+"lines": [
+"ULYSSE NARDIN",
+"FREAK X"
+],
+"chrono": true
+},
+patek: {
+"key": "patek",
+"name": "Patek Philippe Perpetual Calendar Chronograph 5270J-001",
+"short": "Patek Philippe Perpetual Calendar Chronograph 5270J-001",
+"family": "Complication",
+"cadence": "sweep",
+"dial": "#efe8d6",
+"dial2": "#ddd2b6",
+"case": "#e8c07a",
+"bezel": "none",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "leather",
+"subs": "three",
+"day": 12,
+"date": 12,
+"lines": [
+"PATEK PHILIPPE",
+"GENEVE"
+],
+"chrono": true
+},
+explorer: {
+"key": "explorer",
+"name": "Rolex Explorer 36 124270",
+"short": "Rolex Explorer 36 124270",
+"family": "Field",
+"cadence": "sweep",
+"dial": "#101114",
+"dial2": "#22242a",
+"case": "#c9cdd2",
+"bezel": "none",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "bracelet",
+"lines": [
+"ROLEX",
+"EXPLORER"
+]
+},
+santos: {
+"key": "santos",
+"name": "Cartier Santos de Cartier Large WSSA0018",
+"short": "Cartier Santos de Cartier Large WSSA0018",
+"family": "Dress",
+"cadence": "sweep",
+"dial": "#f2ead8",
+"dial2": "#ddd0b4",
+"case": "#e8c07a",
+"bezel": "none",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "bracelet",
+"shape": "rect",
+"date": 3,
+"lines": [
+"CARTIER"
+]
+},
+bigpilot: {
+"key": "bigpilot",
+"name": "IWC Big Pilot's Watch 43 IW329301",
+"short": "IWC Big Pilot's Watch 43 IW329301",
+"family": "Pilot",
+"cadence": "sweep",
+"dial": "#101114",
+"dial2": "#22242a",
+"case": "#c9cdd2",
+"bezel": "none",
+"markers": "arabic",
+"hands": "dauphine",
+"strap": "leather",
+"date": 3,
+"lines": [
+"IWC",
+"BIG PILOT"
+]
+},
+fiftyfathoms: {
+"key": "fiftyfathoms",
+"name": "Blancpain Fifty Fathoms Automatique 5015 1130 71S",
+"short": "Blancpain Fifty Fathoms Automatique 5015 1130 71S",
+"family": "Dive",
+"cadence": "sweep",
+"dial": "#101114",
+"dial2": "#1d3a5c",
+"case": "#c9cdd2",
+"bezel": "dive",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "rubber",
+"date": 3,
+"lines": [
+"BLANCPAIN",
+"FIFTY FATHOMS"
+],
+"sunburst": true
+},
+typexx: {
+"key": "typexx",
+"name": "Breguet Type XX Chronographe 2067 2067ST/92/3WU",
+"short": "Breguet Type XX Chronographe 2067 2067ST/92/3WU",
+"family": "Chronograph",
+"cadence": "sweep",
+"dial": "#2c2f33",
+"dial2": "#3d4348",
+"case": "#c9cdd2",
+"bezel": "tachy",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "leather",
+"subs": "two",
+"date": 3,
+"lines": [
+"BREGUET",
+"TYPE XX"
+],
+"chrono": true
+},
+radiomir: {
+"key": "radiomir",
+"name": "Panerai Radiomir Black Seal Logo PAM00754",
+"short": "Panerai Radiomir Black Seal Logo PAM00754",
+"family": "Pilot",
+"cadence": "sweep",
+"dial": "#101114",
+"dial2": "#1e2026",
+"case": "#3c3f45",
+"bezel": "none",
+"markers": "roman",
+"hands": "sword",
+"strap": "leather",
+"lines": [
+"PANERAI",
+"RADIOMIR"
+],
+"shape": "cushion"
+},
+carrera: {
+"key": "carrera",
+"name": "TAG Heuer Carrera Chronograph CBN2011.BA0642",
+"short": "TAG Heuer Carrera Chronograph CBN2011.BA0642",
+"family": "Chronograph",
+"cadence": "sweep",
+"dial": "#101114",
+"dial2": "#22242a",
+"case": "#c9cdd2",
+"bezel": "tachy",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "bracelet",
+"subs": "three",
+"date": 3,
+"lines": [
+"TAG HEUER",
+"CARRERA"
+],
+"chrono": true
+},
+snoopy: {
+"key": "snoopy",
+"name": "Omega Speedmaster \"Silver Snoopy Award\" 50th Anniversary 310.32.42.50.02.001",
+"short": "Omega Speedmaster \"Silver Snoopy Award\" 50th Anniversary 310.32.42.50.02.001",
+"family": "Chronograph",
+"cadence": "sweep",
+"dial": "#e9e4d8",
+"dial2": "#d8d0bc",
+"case": "#c9cdd2",
+"bezel": "tachy",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "bracelet",
+"subs": "three",
+"lines": [
+"OMEGA",
+"SPEEDMASTER"
+],
+"chrono": true
+},
+milgauss: {
+"key": "milgauss",
+"name": "Rolex Milgauss 116400GV-0002 \"Z-Blue\"",
+"short": "Rolex Milgauss 116400GV-0002 \"Z-Blue\"",
+"family": "Dress",
+"cadence": "sweep",
+"dial": "#1c4d8a",
+"dial2": "#2763ad",
+"case": "#c9cdd2",
+"bezel": "none",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "bracelet",
+"lines": [
+"ROLEX",
+"MILGAUSS"
+],
+"sunburst": true
+},
+yachtmaster2: {
+"key": "yachtmaster2",
+"name": "Rolex Yacht-Master II 126680",
+"short": "Rolex Yacht-Master II 126680",
+"family": "Complication",
+"cadence": "sweep",
+"dial": "#101114",
+"dial2": "#22242a",
+"case": "#c9cdd2",
+"bezel": "regatta",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "bracelet",
+"subs": "yacht",
+"regatta": true,
+"lines": [
+"ROLEX",
+"YACHT-MASTER II"
+]
+},
+jorggray: {
+"key": "jorggray",
+"name": "Jorg Gray JGC6500 Secret Service Edition",
+"short": "Jorg Gray JGC6500 Secret Service Edition",
+"family": "Chronograph",
+"cadence": "tick",
+"dial": "#101114",
+"dial2": "#22242a",
+"case": "#c9cdd2",
+"bezel": "tachy",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "leather",
+"subs": "three",
+"date": 3,
+"lines": [
+"JOR GRAY",
+"SECRET SERVICE"
+],
+"chrono": true
+},
+rainbow: {
+"key": "rainbow",
+"name": "Rolex Cosmograph Daytona 116595RBOW-0001",
+"short": "Rolex Cosmograph Daytona 116595RBOW-0001",
+"family": "Chronograph",
+"cadence": "sweep",
+"dial": "#101114",
+"dial2": "#22242a",
+"case": "#e8c07a",
+"bezel": "rainbow",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "bracelet",
+"subs": "three",
+"lines": [
+"ROLEX",
+"COSMOGRAPH",
+"DAYTONA"
+],
+"chrono": true
+},
+railroad: {
+"key": "railroad",
+"name": "Norfolk Southern Railroad Pocket Watch (1994)",
+"short": "Norfolk Southern Railroad Pocket Watch",
+"family": "Clock",
+"cadence": "tick",
+"shape": "pocket",
+"dial": "#f6f1e2",
+"case": "#c9cdd2",
+"lines": [
+"NORFOLK SOUTHERN",
+"RAILWAY"
+]
+},
+nomosmetro: {
+"key": "nomosmetro",
+"name": "NOMOS Glashütte Metro date power reserve 1101",
+"short": "NOMOS Glashütte Metro date power reserve 1101",
+"family": "Dress",
+"cadence": "sweep",
+"dial": "#9aa4ab",
+"dial2": "#7e8a92",
+"case": "#c9cdd2",
+"bezel": "none",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "leather",
+"subs": "power",
+"date": 3,
+"lines": [
+"NOMOS",
+"GLASHÜTTE"
+]
+},
+grandcentral: {
+"key": "grandcentral",
+"name": "Grand Central Terminal Information Booth Clock (1913)",
+"short": "Grand Central Terminal Information Booth Clock",
+"family": "Clock",
+"cadence": "tick",
+"shape": "grandcentral",
+"dial": "#f2ecd8",
+"case": "#3a2c1c",
+"lines": [
+"GRAND CENTRAL"
+]
+},
+howardmiller: {
+"key": "howardmiller",
+"name": "Howard Miller Chateau 610-520 Grandfather Clock",
+"short": "Howard Miller Chateau 610-520 Grandfather Clock",
+"family": "Clock",
+"cadence": "tick",
+"shape": "longcase",
+"dial": "#efe6cf",
+"case": "#2e1d12",
+"lines": [
+"Howard Miller",
+"CHATEAU"
+]
+},
+mickey: {
+"key": "mickey",
+"name": "Ingersoll Mickey Mouse (1933)",
+"short": "Ingersoll Mickey Mouse",
+"family": "Clock",
+"cadence": "tick",
+"shape": "mickey",
+"dial": "#f2b705",
+"case": "#111111",
+"lines": [
+"INGERSOLL"
+]
+},
+kingkhaki: {
+"key": "kingkhaki",
+"name": "Hamilton Khaki Field King Auto H64455533",
+"short": "Hamilton Khaki Field King Auto H64455533",
+"family": "Field",
+"cadence": "sweep",
+"dial": "#7a1f24",
+"dial2": "#96282e",
+"case": "#c9cdd2",
+"bezel": "none",
+"markers": "baton",
+"hands": "dauphine",
+"strap": "bracelet",
+"date": 3,
+"lines": [
+"HAMILTON",
+"KHAKI FIELD KING"
+]
+},
+casiomq24: {
+"key": "casiomq24",
+"name": "CASIO MQ-24-7B2LL",
+"short": "CASIO MQ-24-7B2LL",
+"family": "Digital",
+"cadence": "tick",
+"shape": "digital",
+"case": "#c9cdd2",
+"dial": "#cfe0dc",
+"strap": "resin",
+"lines": [
+"CASIO",
+"WATER RESIST"
+]
+},
+bigtic: {
+"key": "bigtic",
+"name": "Fossil Big Tic JR-7845",
+"short": "Fossil Big Tic JR-7845",
+"family": "Digital",
+"cadence": "tick",
+"shape": "digital",
+"case": "#2b2b2b",
+"dial": "#d8e2da",
+"strap": "leather",
+"lines": [
+"FOSSIL",
+"BIG TIC"
+]
+},
+timexindiglo: {
+"key": "timexindiglo",
+"name": "Timex Easy Reader Day Date T20041 (INDIGLO)",
+"short": "Timex Easy Reader Day Date T20041",
+"family": "Digital",
+"cadence": "tick",
+"shape": "digital",
+"case": "#1c4d8a",
+"dial": "#dfe8e2",
+"strap": "leather",
+"date": 3,
+"lines": [
+"TIMEX",
+"EASY READER",
+"INDIGLO"
+]
+}
+};
+const FACE_KEYS = Object.keys(FACES);
+const CITY_ATLAS = [
+ ['San Francisco','America/Los_Angeles'],['Los Angeles','America/Los_Angeles'],['Vancouver','America/Vancouver'],
+ ['Chicago','America/Chicago'],['Denver','America/Denver'],['Mexico City','America/Mexico_City'],['New York','America/New_York'],
+ ['Toronto','America/Toronto'],['São Paulo','America/Sao_Paulo'],['Santiago','America/Santiago'],['Bogotá','America/Bogota'],
+ ['Reykjavík','Atlantic/Reykjavik'],['London','Europe/London'],['Dublin','Europe/Dublin'],['Paris','Europe/Paris'],
+ ['Berlin','Europe/Berlin'],['Madrid','Europe/Madrid'],['Rome','Europe/Rome'],['Athens','Europe/Athens'],
+ ['Cairo','Africa/Cairo'],['Johannesburg','Africa/Johannesburg'],['Lagos','Africa/Lagos'],['Moscow','Europe/Moscow'],
+ ['Dubai','Asia/Dubai'],['Karachi','Asia/Karachi'],['Dhaka','Asia/Dhaka'],['Kathmandu','Asia/Kathmandu'],
+ ['Bangkok','Asia/Bangkok'],['Singapore','Asia/Singapore'],['Hong Kong','Asia/Hong_Kong'],['Shanghai','Asia/Shanghai'],
+ ['Beijing','Asia/Shanghai'],['Taipei','Asia/Taipei'],['Seoul','Asia/Seoul'],['Tokyo','Asia/Tokyo'],
+ ['Perth','Australia/Perth'],['Sydney','Australia/Sydney'],['Brisbane','Australia/Brisbane'],['Auckland','Pacific/Auckland'],
+ ['Honolulu','Pacific/Honolulu'],['Anchorage','America/Anchorage'],['UTC','UTC']];
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad2 = n => String(Math.floor(Math.abs(n))).padStart(2,'0');
+const polar = (cx, cy, r, deg) => { const a = (deg-90)*Math.PI/180; return [cx + r*Math.cos(a), cy + r*Math.sin(a)]; };
+const fmtCache = new Map();
+function zoneParts(zone, now = new Date()) {
+  let fmt = fmtCache.get(zone);
+  if (!fmt) { fmt = new Intl.DateTimeFormat('en-GB', {timeZone:zone, hour:'2-digit', minute:'2-digit', second:'2-digit', year:'numeric', month:'2-digit', day:'2-digit', weekday:'short', hourCycle:'h23'}); fmtCache.set(zone, fmt); }
+  const p = {}; for (const part of fmt.formatToParts(now)) if (part.type !== 'literal') p[part.type] = part.value;
+  p.hour = Number(p.hour) % 24; p.minute = Number(p.minute); p.second = Number(p.second);
+  p.day = Number(p.day); p.month = Number(p.month); p.year = Number(p.year);
+  p.ms = now.getMilliseconds();
+  return p;
+}
+function utcOffsetMinutes(zone, now = new Date()) {
+  const p = zoneParts(zone, now);
+  const asUTC = Date.UTC(p.year, p.month-1, p.day, p.hour, p.minute, p.second);
+  return Math.round((asUTC - Math.floor(now.getTime()/1000)*1000) / 60000);
+}
+function utcLabel(mins) { return 'UTC' + (mins < 0 ? '−' : '+') + pad2(Math.floor(Math.abs(mins)/60)) + ':' + pad2(Math.abs(mins)%60); }
+function sortCities(rows, now = new Date()) {
+  return [...rows].sort((a,b) => utcOffsetMinutes(a.zone, now) - utcOffsetMinutes(b.zone, now) || a.name.localeCompare(b.name));
+}
+function isValidZone(v) { try { new Intl.DateTimeFormat('en', {timeZone:v}); return true; } catch { return false; } }
+function handAngles(p, cadence, now = new Date()) {
+  const ms = p.ms ?? 0;
+  if (cadence === 'tick') return { hour: (p.hour%12 + p.minute/60)*30, minute: p.minute*6, second: p.second*6 };
+  if (cadence === 'mondaine') { const adv = ms < 800 ? ms/800 : 1; return { hour: (p.hour%12 + (p.minute + p.second/60)/60)*30, minute: (p.minute + p.second/60)*6, second: p.second*6 + adv*6 }; }
+  const secFrac = p.second + ms/1000;
+  return { hour: (p.hour%12 + (p.minute + secFrac/60)/60)*30, minute: (p.minute + secFrac/60)*6, second: secFrac*6 };
+}
+function moonAge(now = new Date()) { // days since new moon, 29.53-day synodic cycle, anchored 2000-01-06
+  return ((now.getTime() - Date.UTC(2000,0,6,18,14)) / 86400000) % 29.53058867;
+}
+function pickUnused(excludeKey, usedSet) {
+  const pool = FACE_KEYS.filter(k => k !== excludeKey && !usedSet.has(k));
+  const choices = pool.length ? pool : FACE_KEYS.filter(k => k !== excludeKey);
+  return choices[Math.floor(Math.random()*choices.length)];
+}
+function shuffleAll(rows) {
+  const pool = FACE_KEYS.slice();
+  for (let i = pool.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [pool[i],pool[j]] = [pool[j],pool[i]]; }
+  const used = new Set();
+  return rows.map((r, i) => {
+    let face = pool.find(k => !used.has(k) && k !== r.face) || pool.find(k => !used.has(k)) || r.face;
+    used.add(face);
+    return { ...r, face };
+  });
+}
+/* ---------- SVG drawing primitives (Prism originals) ---------- */
+function defsFor(uid, spec) {
+  const metal = spec.case;
+  return `<defs>
+  <radialGradient id="${uid}-dial" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="${spec.dial2 || spec.dial}"/><stop offset="55%" stop-color="${spec.dial}"/><stop offset="100%" stop-color="#00000055" stop-opacity=".55"/></radialGradient>
+  <linearGradient id="${uid}-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="${metal}"/><stop offset="70%" stop-color="#8b8f96"/><stop offset="100%" stop-color="${metal}"/></linearGradient>
+  <linearGradient id="${uid}-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity=".32"/><stop offset="45%" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="${uid}-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="50%" stop-color="#d9a83f"/><stop offset="100%" stop-color="#9c711d"/></linearGradient>
+  <linearGradient id="${uid}-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f4f6f8"/><stop offset="50%" stop-color="#b9bec6"/><stop offset="100%" stop-color="#7d838c"/></linearGradient>
+  </defs>`;
+}
+function tickRing(cx, cy, rIn, rOut, color, opts = {}) {
+  let out = '';
+  for (let i = 0; i < 60; i++) {
+    const major = i % 5 === 0;
+    const [x1,y1] = polar(cx, cy, rIn, i*6), [x2,y2] = polar(cx, cy, rOut, i*6);
+    out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${major ? (opts.majorW||2.4) : (opts.minorW||1.1)}" stroke-linecap="round" opacity="${major?1:.75}"/>`;
+  }
+  return out;
+}
+function markerAt(cx, cy, r, deg, kind, fill, opts = {}) {
+  const [x,y] = polar(cx, cy, r, deg);
+  const rot = `rotate(${deg} ${x.toFixed(1)} ${y.toFixed(1)})`;
+  const w = opts.w || 7, h = opts.h || 20;
+  if (kind === 'baton') {
+    return `<g transform="${rot}"><rect x="${(x-w/2).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w}" height="${h}" rx="1.5" fill="${fill}" class="lume-fill"/><rect x="${(x-w/2+1.4).toFixed(1)}" y="${(y-h/2+1.4).toFixed(1)}" width="${w-2.8}" height="${h-2.8}" rx="1" fill="${opts.lume || '#e8f7c8'}" opacity=".85"/></g>`;
+  }
+  if (kind === 'double') {
+    return `<g transform="${rot}"><rect x="${(x-w/2-5).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w}" height="${h}" rx="1.5" fill="${fill}"/><rect x="${(x-w/2+5).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w}" height="${h}" rx="1.5" fill="${fill}"/></g>`;
+  }
+  if (kind === 'dot') return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${opts.r||6}" fill="${fill}" class="lume-fill"/>`;
+  if (kind === 'triangle') return `<path d="M ${x} ${y-h/2} L ${x-w/2} ${y+h/2} L ${x+w/2} ${y+h/2} Z" fill="${fill}"/>`;
+  return '';
+}
+function hourMarkers(cx, cy, r, kind, fill, opts = {}) {
+  const numerals = ['12','1','2','3','4','5','6','7','8','9','10','11'];
+  const roman = ['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+  let out = '';
+  for (let h = 0; h < 12; h++) {
+    const deg = h*30;
+    if (kind === 'arabic' || kind === 'roman') {
+      const [x,y] = polar(cx, cy, r, deg);
+      out += `<text x="${x.toFixed(1)}" y="${(y+opts.font/3).toFixed(1)}" text-anchor="middle" font-size="${opts.font||22}" font-family="${kind==='roman'?'Georgia,serif':'system-ui,sans-serif'}" font-weight="700" fill="${fill}">${kind==='roman'?roman[h]:numerals[h]}</text>`;
+    } else if (h === 0 && kind === 'baton') out += markerAt(cx, cy, r, deg, 'double', fill, opts);
+    else if (h !== 0) out += markerAt(cx, cy, r, deg, kind, fill, opts);
+  }
+  return out;
+}
+function handShape(style, len, w, tail = 16) {
+  if (style === 'sword') return `M 0 ${tail} L ${w/2} 0 L ${w*0.32} ${-len} L 0 ${-len-6} L ${-w*0.32} ${-len} L ${-w/2} 0 Z`;
+  if (style === 'baton') return `M ${-w/2} ${tail} L ${-w/2} ${-len} L ${w/2} ${-len} L ${w/2} ${tail} Z`;
+  if (style === 'leaf') return `M 0 ${tail} Q ${w} ${-len*0.35} 0 ${-len-4} Q ${-w} ${-len*0.35} 0 ${tail} Z`;
+  return `M ${-w*0.55} ${tail} L 0 ${-len-8} L ${w*0.55} ${tail} Z`; // dauphine
+}
+function handsGroup(cx, cy, style, opts = {}) {
+  const hw = opts.hourW || 9, mw = opts.minW || 6.5;
+  const hourLen = opts.hourLen || 52, minLen = opts.minLen || 74;
+  return `<g transform="translate(${cx} ${cy})">
+    <g class="hand" data-hand="hour"><path d="${handShape(style, hourLen, hw, 18)}" fill="${opts.hourFill || '#f2f4f6'}" stroke="#111" stroke-width="1"/><path d="${handShape(style, hourLen-10, hw*0.45, 8)}" fill="${opts.lume || '#e8f7c8'}" opacity=".9" class="lume-fill"/></g>
+    <g class="hand" data-hand="minute"><path d="${handShape(style, minLen, mw, 18)}" fill="${opts.minFill || '#f2f4f6'}" stroke="#111" stroke-width="1"/><path d="${handShape(style, minLen-12, mw*0.45, 8)}" fill="${opts.lume || '#e8f7c8'}" opacity=".9" class="lume-fill"/></g>
+    <g class="hand" data-hand="second"><line x1="0" y1="24" x2="0" y2="${-(opts.secLen || 82)}" stroke="${opts.secColor || '#e23b3b'}" stroke-width="2.2"/><circle cx="0" cy="24" r="5" fill="${opts.secColor || '#e23b3b'}"/><circle cx="0" cy="0" r="3.4" fill="#f2f4f6" stroke="#111"/></g>
+    ${opts.gmt ? `<g class="hand" data-hand="gmt"><path d="M -4 12 L 0 ${-opts.secLen || -70} L 4 12 L 0 22 Z" fill="#e8b13a" stroke="#111" stroke-width="1"/><path d="M 0 ${-opts.secLen || -70} l -7 12 h 14 Z" fill="#e8b13a" stroke="#111" stroke-width="1"/></g>` : ''}
+    <circle cx="0" cy="0" r="4.6" fill="url(#${opts.uid}-metal)" stroke="#111" stroke-width="1"/></g>`;
+}
+function subdial(cx, cy, r, type, label = '') {
+  let inner = tickRing(cx, cy, r-7, r-2, '#cfd4da', {majorW:1.6, minorW:.8});
+  if (type === 'chrono-min') inner += `<text x="${cx}" y="${cy - r*0.42}" text-anchor="middle" font-size="9" fill="#cfd4da">30</text><text x="${cx}" y="${cy + r*0.55}" text-anchor="middle" font-size="9" fill="#cfd4da">15</text>`;
+  if (type === 'chrono-hour') inner += `<text x="${cx}" y="${cy - r*0.42}" text-anchor="middle" font-size="9" fill="#cfd4da">12</text><text x="${cx}" y="${cy + r*0.55}" text-anchor="middle" font-size="9" fill="#cfd4da">6</text>`;
+  if (label) inner += `<text x="${cx}" y="${cy + r + 11}" text-anchor="middle" font-size="8.5" letter-spacing="1" fill="#cfd4da">${esc(label)}</text>`;
+  const hand = type === 'small-sec' ? 'small' : type.replace('chrono-','chrono-');
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#00000038" stroke="#d8dde3" stroke-width="1.4"/><circle cx="${cx}" cy="${cy}" r="${r-2}" fill="none" stroke="#ffffff22" stroke-width="6"/>${inner}<g class="sub-hand" data-sub="${hand}" data-cx="${cx}" data-cy="${cy}"><line x1="${cx}" y1="${cy+7}" x2="${cx}" y2="${cy-(r-8)}" stroke="#e23b3b" stroke-width="1.8"/><circle cx="${cx}" cy="${cy}" r="2.6" fill="#e8b13a" stroke="#111" stroke-width=".7"/></g>`;
+}
+function subdialsFor(spec, uid) {
+  const cx = spec.center ? spec.center[0] : 120, cy = spec.center ? spec.center[1] : 120;
+  switch (spec.subs) {
+    case 'three': return subdial(72, 74, 25, 'chrono-min', '30') + subdial(168, 74, 25, 'chrono-sec', '60') + subdial(120, 170, 25, 'chrono-hour', '12');
+    case 'two': return subdial(82, 172, 26, 'chrono-min') + subdial(158, 172, 26, 'chrono-sec');
+    case 'lange': return subdial(120, 176, 20, 'small-sec');
+    case 'smallsec': return subdial(120, 170, 22, 'small-sec');
+    case 'power': return `<circle cx="120" cy="170" r="22" fill="#00000030" stroke="#d8dde3" stroke-width="1.3"/>${tickRing(120,170,15,20,'#d8dde3',{majorW:1.6,minorW:.7})}<text x="120" y="163" text-anchor="middle" font-size="8" fill="#d8dde3">PR</text><g class="sub-hand" data-sub="power" data-cx="120" data-cy="170"><line x1="120" y1="177" x2="120" y2="153" stroke="#111" stroke-width="1.8"/></g>`;
+    case 'moonphase': return `<g><rect x="88" y="44" width="64" height="26" rx="4" fill="#1a2333" stroke="#d9c98a" stroke-width="1.6"/><g data-moon><circle cx="120" cy="57" r="10" fill="#f4e9b8"/><circle cx="120" cy="57" r="10" fill="#1a2333" data-moon-shadow/></g><text x="120" y="82" text-anchor="middle" font-size="8.5" letter-spacing="1.5" fill="#d9c98a">MOONPHASE</text></g>`;
+    case 'yacht': return subdial(74, 168, 26, 'chrono-min', 'REGATTA') + `<g><circle cx="168" cy="168" r="26" fill="#00000038" stroke="#d8dde3" stroke-width="1.3"/>${tickRing(168,168,19,24,'#d8dde3',{majorW:1.6,minorW:.7})}<text x="168" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" data-regatta-text>05:00</text></g>`;
+    default: return '';
+  }
+}
+function strap(uid, kind, caseW = 108) {
+  if (kind === 'none') return '';
+  const x = 120 - caseW/2, w = caseW;
+  const metal = kind === 'bracelet' || kind === 'jubilee';
+  let top = '', bot = '';
+  if (metal) {
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+      const bx = x + 4 + c*(w-8)/3, by = r === 0 ? 6 : 6 + r*24;
+      top += `<rect x="${bx.toFixed(1)}" y="${by}" width="${((w-8)/3-3).toFixed(1)}" height="21" rx="3" fill="url(#${uid}-steel)" stroke="#6d737c" stroke-width=".8"/>`;
+      const by2 = 213 + r*24;
+      bot += `<rect x="${bx.toFixed(1)}" y="${by2}" width="${((w-8)/3-3).toFixed(1)}" height="21" rx="3" fill="url(#${uid}-steel)" stroke="#6d737c" stroke-width=".8"/>`;
+    }
+  } else {
+    const cols = {leather:'#6b4226', rubber:'#1d1d20', resin:'#242428', silicone:'#7a5cff', leather2:'#274156'}[kind] || '#6b4226';
+    const edge = kind === 'leather' ? '#8a5a33' : '#00000088';
+    top = `<rect x="${x}" y="2" width="${w}" height="72" rx="8" fill="${cols}" stroke="${edge}"/><line x1="${x+7}" y1="4" x2="${x+7}" y2="70" stroke="#ffffff33" stroke-dasharray="4 3"/><line x1="${x+w-7}" y1="4" x2="${x+w-7}" y2="70" stroke="#ffffff33" stroke-dasharray="4 3"/>`;
+    bot = `<rect x="${x}" y="166" width="${w}" height="72" rx="8" fill="${cols}" stroke="${edge}"/><line x1="${x+7}" y1="170" x2="${x+7}" y2="236" stroke="#ffffff33" stroke-dasharray="4 3"/><line x1="${x+w-7}" y1="170" x2="${x+w-7}" y2="236" stroke="#ffffff33" stroke-dasharray="4 3"/>`;
+  }
+  return top + bot;
+}
+function bezelRing(uid, spec, cx, cy, outerR, innerR) {
+  const kind = spec.bezel || 'none';
+  if (kind === 'none') return `<circle cx="${cx}" cy="${cy}" r="${outerR}" fill="url(#${uid}-metal)" stroke="#555" stroke-width="1"/>`;
+  if (kind === 'fluted') {
+    let flutes = '';
+    for (let i = 0; i < 48; i++) { const [x1,y1] = polar(cx,cy,innerR,i*7.5), [x2,y2] = polar(cx,cy,outerR-2,i*7.5); flutes += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#8a6a1f" stroke-width="2.2" opacity=".55"/>`; }
+    return `<circle cx="${cx}" cy="${cy}" r="${outerR}" fill="url(#${uid}-gold)"/>${flutes}<circle cx="${cx}" cy="${cy}" r="${innerR}" fill="none" stroke="#7a5d18" stroke-width="1.4"/>`;
+  }
+  if (kind === 'pepsi') {
+    return `<path d="M ${cx-outerR} ${cy} A ${outerR} ${outerR} 0 0 1 ${cx+outerR} ${cy} L ${cx+innerR} ${cy} A ${innerR} ${innerR} 0 0 0 ${cx-innerR} ${cy} Z" fill="#1c4d9c"/><path d="M ${cx-outerR} ${cy} A ${outerR} ${outerR} 0 0 0 ${cx+outerR} ${cy} L ${cx+innerR} ${cy} A ${innerR} ${innerR} 0 0 1 ${cx-innerR} ${cy} Z" fill="#c1272d"/><circle cx="${cx}" cy="${cy}" r="${innerR}" fill="none" stroke="#c9cdd2" stroke-width="2"/><circle cx="${cx}" cy="${cy-(outerR+innerR)/2}" r="4.5" fill="#e8f7c8" stroke="#aaa" stroke-width=".8"/>`;
+  }
+  if (kind === 'rainbow') {
+    const cols = ['#e23b3b','#f07818','#f5c518','#3fae5a','#2b8fd4','#5b5fd4','#8a4fd0','#d94fb8','#e23b3b','#f07818','#f5c518','#3fae5a'];
+    let seg = '';
+    for (let i = 0; i < 12; i++) { const a1 = i*30-90, a2 = a1+30; const [x1,y1] = polar(cx,cy,outerR,a1), [x2,y2] = polar(cx,cy,outerR,a2), [x3,y3] = polar(cx,cy,innerR,a2), [x4,y4] = polar(cx,cy,innerR,a1);
+      seg += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${outerR} ${outerR} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} L ${x3.toFixed(1)} ${y3.toFixed(1)} A ${innerR} ${innerR} 0 0 0 ${x4.toFixed(1)} ${y4.toFixed(1)} Z" fill="${cols[i]}" stroke="#00000033" stroke-width=".6"/>`; }
+    return seg + `<circle cx="${cx}" cy="${cy}" r="${innerR}" fill="none" stroke="#c9cdd2" stroke-width="2"/>`;
+  }
+  if (kind === 'check') {
+    let sq = '';
+    for (let i = 0; i < 24; i++) { const [x,y] = polar(cx,cy,(innerR+outerR)/2,i*15); sq += `<rect x="${(x-4.5).toFixed(1)}" y="${(y-4.5).toFixed(1)}" width="9" height="9" transform="rotate(${i*15} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${i%2 ? '#111' : '#f2f2f2'}" stroke="#000" stroke-width=".5"/>`; }
+    return `<circle cx="${cx}" cy="${cy}" r="${outerR}" fill="url(#${uid}-steel)"/>${sq}<circle cx="${cx}" cy="${cy}" r="${innerR}" fill="none" stroke="#888" stroke-width="1.4"/>`;
+  }
+  if (kind === 'regatta') {
+    let seg = '';
+    for (let i = 0; i < 10; i++) { const a1 = i*36-90, a2 = a1+36; const [x1,y1] = polar(cx,cy,outerR,a1), [x2,y2] = polar(cx,cy,outerR,a2), [x3,y3] = polar(cx,cy,innerR,a2), [x4,y4] = polar(cx,cy,innerR,a1);
+      seg += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${outerR} ${outerR} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} L ${x3.toFixed(1)} ${y3.toFixed(1)} A ${innerR} ${innerR} 0 0 0 ${x4.toFixed(1)} ${y4.toFixed(1)} Z" fill="${i%2 ? '#c1272d' : '#101114'}" stroke="#d8dde3" stroke-width=".8"/>`; }
+    return seg + `<circle cx="${cx}" cy="${cy}" r="${innerR}" fill="none" stroke="#d8dde3" stroke-width="2"/>`;
+  }
+  if (kind === 'slide') {
+    let nums = '';
+    for (let i = 0; i < 12; i++) { const [x,y] = polar(cx,cy,(innerR+outerR)/2, i*30); nums += `<text x="${x.toFixed(1)}" y="${(y+3.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#f2f2f2">${60+i*5}</text>`; }
+    return `<circle cx="${cx}" cy="${cy}" r="${outerR}" fill="#17181c" stroke="#555" stroke-width="1"/>${tickRing(cx,cy,innerR+4,outerR-4,'#cfd4da',{majorW:1.6,minorW:.8})}${nums}<circle cx="${cx}" cy="${cy}" r="${innerR}" fill="none" stroke="#888" stroke-width="1.4"/>`;
+  }
+  if (kind === 'dive') {
+    const nums = ['10','20','30','40','50'];
+    let out = `<circle cx="${cx}" cy="${cy}" r="${outerR}" fill="#14161a" stroke="#3a3f47" stroke-width="1.2"/>`;
+    for (let i = 1; i < 10; i++) { const [x,y] = polar(cx,cy,(innerR+outerR)/2, i*30); out += `<text x="${x.toFixed(1)}" y="${(y+3.5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#e8f7c8" transform="rotate(${i*30} ${x.toFixed(1)} ${y.toFixed(1)})">${i*10}</text>`; }
+    out += `<path d="M ${cx} ${cy-outerR+4} L ${cx-9} ${cy-(innerR+outerR)/2+6} L ${cx+9} ${cy-(innerR+outerR)/2+6} Z" fill="#e8f7c8"/><circle cx="${cx}" cy="${cy-(innerR+outerR)/2+11}" r="3.6" fill="#e8f7c8"/>`;
+    return out + `<circle cx="${cx}" cy="${cy}" r="${innerR}" fill="none" stroke="#4a5058" stroke-width="1.4"/>`;
+  }
+  // tachy
+  let nums = '';
+  for (let i = 0; i < 12; i++) { const [x,y] = polar(cx,cy,(innerR+outerR)/2, i*30); nums += `<text x="${x.toFixed(1)}" y="${(y+3.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#e8e8e8">${[60,65,70,75,80,90,100,110,120,130,140,160][i]}</text>`; }
+  return `<circle cx="${cx}" cy="${cy}" r="${outerR}" fill="url(#${uid}-steel)" stroke="#555" stroke-width="1"/>${tickRing(cx,cy,innerR+4,outerR-4,'#222',{majorW:1.6,minorW:.8})}${nums}<circle cx="${cx}" cy="${cy}" r="${innerR}" fill="none" stroke="#888" stroke-width="1.4"/>`;
+}
+function dialPattern(uid, spec, cx, cy, r) {
+  if (spec.sunburst) { let lines=''; for (let i=0;i<36;i++){ const [x1,y1]=polar(cx,cy,r*0.12,i*10), [x2,y2]=polar(cx,cy,r,i*10); lines+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#ffffff10" stroke-width="4"/>`;} return lines; }
+  if (spec.speckle) { let dots=''; let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; }; for(let i=0;i<70;i++){ const a=rnd()*360, rr=r*Math.sqrt(rnd())*0.92; const [x,y]=polar(cx,cy,rr,a); dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.7+rnd()*1.3).toFixed(2)}" fill="#ffffff" opacity="${(0.25+rnd()*0.5).toFixed(2)}"/>`;} return dots; }
+  if (spec.pattern === 'horizontal') { let lines=''; for(let y=cy-r;y<cy+r;y+=7) lines+=`<line x1="${cx-r}" y1="${y}" x2="${cx+r}" y2="${y}" stroke="#ffffff12" stroke-width="2"/>`; return lines; }
+  if (spec.pattern === 'tapiss') { let lines=''; for(let i=0;i<40;i++){ const [x,y]=polar(cx,cy,r*0.9,i*9); lines+=`<path d="M ${x.toFixed(1)} ${y.toFixed(1)} l 6 6" stroke="#ffffff14" stroke-width="2"/>`;} return lines; }
+  if (spec.pattern === 'waves') { let w=''; for(let y=cy-r+6;y<cy+r;y+=9) w+=`<path d="M ${cx-r} ${y} q 12 -5 24 0 t 24 0 t 24 0 t 24 0 t 24 0" stroke="#ffffff14" fill="none" stroke-width="2"/>`; return w; }
+  return '';
+}
+function dateWindow(cx, cy, pos, w = 20, h = 14) {
+  const [x,y] = pos === 3 ? [cx+52, cy] : pos === 6 ? [cx, cy+52] : [cx, cy-52];
+  return `<g><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" fill="#f4f1e6" stroke="#111" stroke-width="1.1"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="800" fill="#111" data-date>01</text></g>`;
+}
+function dayWindow(cx, cy, pos) {
+  const [x,y] = pos === 12 ? [cx-34, cy-52] : [cx, cy-52];
+  return `<g><rect x="${x-16}" y="${y-7}" width="32" height="14" rx="2" fill="#f4f1e6" stroke="#111" stroke-width="1"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1" fill="#111" data-day>MON</text></g>`;
+}
+function brandBlock(spec, cx, cy, r) {
+  const lines = spec.lines || []; if (!lines.length) return '';
+  const isDark = ['#101114','#0b1d2e','#17181c','#2c2f33','#7a1220'].includes((spec.dial||'').toLowerCase());
+  const fill = isDark ? '#f2f4f6' : '#141414';
+  const top = cy - r*0.52;
+  return lines.map((ln,i) => `<text x="${cx}" y="${top + i*13}" text-anchor="middle" font-size="${i===0?13:10.5}" font-weight="${i===0?800:600}" letter-spacing="${i===0?2:1.2}" fill="${fill}" class="dial-text">${esc(ln)}</text>`).join('');
+}
+function standardFace(uid, spec) {
+  const cx = spec.center ? spec.center[0] : 120, cy = spec.center ? spec.center[1] : 120;
+  const shape = spec.shape || 'round';
+  let caseG = '', dialG = '';
+  if (shape === 'square' || shape === 'cushion' || shape === 'rect') {
+    const W = shape === 'rect' ? 128 : 176, H = shape === 'rect' ? 196 : 176;
+    const x = 120-W/2, y = 120-H/2, rad = shape === 'cushion' ? 42 : shape === 'rect' ? 10 : 18;
+    caseG = `<rect x="${x-9}" y="${y-9}" width="${W+18}" height="${H+18}" rx="${rad+9}" fill="url(#${uid}-metal)" stroke="#555" stroke-width="1"/>`;
+    dialG = `<clipPath id="${uid}-dialclip"><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="${rad}"/></clipPath><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="${rad}" fill="url(#${uid}-dial)" clip-path="url(#${uid}-dialclip)"/>`;
+    const rX = W/2-16, rY = H/2-16;
+    const markers = hourMarkers(cx, cy, shape==='rect'?62:64, spec.markers || 'baton', '#f2f4f6', {font: shape==='rect'?20:22, h: shape==='rect'?16:20});
+    return `${strap(uid, spec.strap, shape==='rect'?90:130)}${caseG}${dialG}<g clip-path="url(#${uid}-dialclip)">${dialPattern(uid, spec, cx, cy, 80)}${tickRing(cx, cy, rX, rX+6, '#ffffff88', {majorW:2, minorW:1})} ${markers}</g>${brandBlock(spec, cx, cy, 84)}${spec.date ? dateWindow(cx, cy, spec.date, shape==='rect'?18:20) : ''}${spec.day ? dayWindow(cx, cy, spec.day) : ''}${subdialsFor(spec, uid)}${handsGroup(cx, cy, spec.hands || 'dauphine', {uid, hourLen: shape==='rect'?46:52, minLen: shape==='rect'?66:74, secLen: shape==='rect'?70:82})}<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="${rad}" fill="url(#${uid}-glass)"/><circle cx="${120+x-30}" cy="${y+18}" r="4.5" fill="url(#${uid}-steel)" stroke="#555" stroke-width=".8"/>`;
+  }
+  // round
+  const outerR = 112, dialR = (spec.bezel && spec.bezel !== 'none') ? 84 : 96;
+  const lugs = `<g fill="url(#${uid}-metal)" stroke="#666" stroke-width=".8"><rect x="86" y="0" width="14" height="22" rx="3"/><rect x="140" y="0" width="14" height="22" rx="3"/><rect x="86" y="218" width="14" height="22" rx="3"/><rect x="140" y="218" width="14" height="22" rx="3"/></g><circle cx="170" cy="120" r="9" fill="url(#${uid}-steel)" stroke="#666" stroke-width="1"/><circle cx="170" cy="120" r="4" fill="#8b8f96" stroke="#555" stroke-width=".7"/>`;
+  caseG = `${lugs}<circle cx="${cx}" cy="${cy}" r="${outerR}" fill="url(#${uid}-metal)" stroke="#4a4f57" stroke-width="1.2"/>`;
+  dialG = `${bezelRing(uid, spec, cx, cy, 108, dialR)}<circle cx="${cx}" cy="${cy}" r="${dialR}" fill="url(#${uid}-dial)" stroke="#00000066" stroke-width="1"/>${dialPattern(uid, spec, cx, cy, dialR-2)}${tickRing(cx, cy, dialR-12, dialR-4, spec.markers==='arabic'||spec.markers==='roman' ? '#ffffffaa' : '#ffffff55', {majorW:2.2, minorW:1})} ${hourMarkers(cx, cy, dialR-24, spec.markers || 'baton', '#f2f4f6', {font:22, h:22})} ${brandBlock(spec, cx, cy, dialR)} ${spec.date ? dateWindow(cx, cy, spec.date) : ''} ${spec.day ? dayWindow(cx, cy, spec.day) : ''} ${subdialsFor(spec, uid)} ${handsGroup(cx, cy, spec.hands || 'dauphine', {uid, gmt: !!spec.gmt})} <circle cx="${cx}" cy="${cy}" r="${dialR}" fill="url(#${uid}-glass)"/>`;
+  return `${strap(uid, spec.strap)}${caseG}${dialG}`;
+}
+/* ---------- Special object renderers ---------- */
+const SEGMENTS = { '0':'abcdef', '1':'bc', '2':'abged', '3':'abgcd', '4':'fgbc', '5':'afgcd', '6':'afgedc', '7':'abc', '8':'abcdefg', '9':'abfgcd', '-':'g', ' ':'', 'P':'abfg', 'r':'eg', 'S':'afged', 't':'eg' };
+function segDigit(d, x, y, w = 18, h = 32) {
+  const t = 4, on = SEGMENTS[d] || '';
+  const seg = (name, rx, ry, rw, rh, rot) => `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="1.5" transform="${rot||''}" fill="${on.includes(name) ? '#12211a' : '#ffffff22'}"/>`;
+  return `<g>${seg('a', x, y, w, t)}${seg('g', x, y+h/2-t/2, w, t)}${seg('d', x, y+h-t, w, t)}${seg('f', x, y, t, h/2)}${seg('b', x+w-t, y, t, h/2)}${seg('e', x, y+h/2, t, h/2)}${seg('c', x+w-t, y+h/2, t, h/2)}</g>`;
+}
+function digitalFace(uid, spec) {
+  const lcd = `<rect x="58" y="58" width="124" height="78" rx="6" fill="${spec.dial}" stroke="#111" stroke-width="1.5"/><text x="120" y="74" text-anchor="middle" font-size="9" letter-spacing="2" fill="#12211a" font-weight="700">${esc((spec.lines||[])[0] || '')}</text><g data-digital data-format="full"><text x="70" y="118" text-anchor="start" font-size="34" font-weight="800" fill="#12211a" font-family="ui-monospace,monospace">--:--</text></g><text x="120" y="128" text-anchor="middle" font-size="10" fill="#12211a" data-digital-sub>MON 01</text>`;
+  let extras = '';
+  if (spec.key === 'gshock') extras = `<circle cx="44" cy="66" r="7" fill="#333" stroke="#555"/><circle cx="196" cy="66" r="7" fill="#333" stroke="#555"/><circle cx="44" cy="174" r="7" fill="#333" stroke="#555"/><circle cx="196" cy="174" r="7" fill="#333" stroke="#555"/><text x="120" y="152" text-anchor="middle" font-size="10" letter-spacing="3" fill="#f2f2f2">WATER RESIST</text>`;
+  if (spec.key === 'timexindiglo') extras = `<text x="120" y="152" text-anchor="middle" font-size="10" letter-spacing="2" fill="#f2f2f2">INDIGLO®</text>`;
+  return `${strap(uid, spec.strap)}<rect x="34" y="34" width="172" height="172" rx="28" fill="url(#${uid}-metal)" stroke="#444" stroke-width="1.4"/>${extras}${lcd}<text x="120" y="50" text-anchor="middle" font-size="10" letter-spacing="2" fill="#e8e8e8">${esc((spec.lines||[])[1] || '')}</text>`;
+}
+function appleFace(uid, spec) {
+  let rings = '';
+  const ring = (r, color, frac) => `<circle cx="120" cy="120" r="${r}" fill="none" stroke="#ffffff18" stroke-width="9"/><circle cx="120" cy="120" r="${r}" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(2*Math.PI*r*frac).toFixed(1)} ${ (2*Math.PI*r).toFixed(1)}" transform="rotate(-90 120 120)"/>`;
+  rings = ring(78,'#ff5d8f',.72) + ring(62,'#5dff8f',.45) + ring(46,'#4dc9ff',.88);
+  return `${strap(uid, spec.strap, 96)}<rect x="44" y="28" width="152" height="184" rx="42" fill="#1c1c1e" stroke="#4a4a4e" stroke-width="2"/><rect x="44" y="28" width="152" height="184" rx="42" fill="url(#${uid}-dial)"/>${rings}${handsGroup(120,120,'dauphine',{uid, hourLen:38, minLen:56, secLen:60, secColor:'#4dc9ff'})}<text x="120" y="196" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-variant-numeric="tabular-nums" data-digital data-format="time-only">--:--</text><rect x="196" y="92" width="6" height="34" rx="3" fill="#8a8a8e"/><rect x="196" y="134" width="6" height="22" rx="3" fill="#8a8a8e"/>`;
+}
+function longcaseFace(uid, spec) {
+  const brass = spec.key === 'howardmiller';
+  return `<rect x="62" y="8" width="116" height="224" rx="10" fill="${spec.case}" stroke="#1a1008" stroke-width="2"/><path d="M 62 26 Q 120 -6 178 26 L 178 8 L 62 8 Z" fill="${spec.case}"/><rect x="74" y="18" width="92" height="92" rx="8" fill="${brass ? '#c9a227' : '#3a2412'}" stroke="#c9a227" stroke-width="2"/><circle cx="120" cy="64" r="38" fill="${spec.dial}" stroke="${brass ? '#8a6b14' : '#222'}" stroke-width="2.4"/>${tickRing(120,64,30,36,'#222',{majorW:2,minorW:1})}${hourMarkers(120,64,24,'arabic','#222',{font:12,h:10})}<g transform="translate(120 64)"><g class="hand" data-hand="hour"><path d="M -3 6 L 0 -18 L 3 6 Z" fill="#222"/></g><g class="hand" data-hand="minute"><path d="M -2 6 L 0 -28 L 2 6 Z" fill="#222"/></g></g><circle cx="120" cy="64" r="3" fill="#8a6b14"/><rect x="86" y="120" width="68" height="100" rx="4" fill="#00000040" stroke="#c9a227" stroke-width="1"/><line x1="120" y1="128" x2="120" y2="204" stroke="#c9a227" stroke-width="2"/><circle cx="120" cy="206" r="7" fill="#c9a227"/><text x="120" y="140" text-anchor="middle" font-size="9" fill="#e8d9a8">${esc((spec.lines||[])[0]||'')}</text><text x="120" y="230" text-anchor="middle" font-size="10" letter-spacing="2" fill="#e8d9a8">${esc((spec.lines||[])[1]||'')}</text>`;
+}
+function towerFace(uid, spec) {
+  return `<path d="M 120 6 L 104 44 L 136 44 Z" fill="#5a5244" stroke="#333"/><rect x="100" y="44" width="40" height="12" fill="#6b6353"/><rect x="84" y="56" width="72" height="34" fill="#6b6353" stroke="#444"/><circle cx="120" cy="73" r="13" fill="#2b2b2b"/><circle cx="120" cy="73" r="10" fill="${spec.dial}"/><g transform="translate(120 73)"><g class="hand" data-hand="hour"><path d="M -2 4 L 0 -8 L 2 4 Z" fill="#111"/></g><g class="hand" data-hand="minute"><path d="M -1.5 4 L 0 -12 L 1.5 4 Z" fill="#111"/></g></g><rect x="64" y="90" width="112" height="142" fill="#8a7f68" stroke="#5a5244" stroke-width="2"/><rect x="76" y="104" width="22" height="34" fill="#3d372c"/><rect x="142" y="104" width="22" height="34" fill="#3d372c"/><rect x="106" y="160" width="28" height="52" fill="#2f2a20"/><text x="120" y="226" text-anchor="middle" font-size="11" letter-spacing="2" fill="#2f2a20">LONDON</text>`;
+}
+function grandCentralFace(uid, spec) {
+  return `<rect x="28" y="52" width="184" height="136" rx="10" fill="${spec.case}" stroke="#6b4d24" stroke-width="2"/><circle cx="120" cy="120" r="84" fill="url(#${uid}-steel)" stroke="#3a2c1c" stroke-width="2"/><circle cx="120" cy="120" r="72" fill="${spec.dial}" stroke="#222" stroke-width="2"/>${tickRing(120,120,60,68,'#222',{majorW:2.4,minorW:1})}${hourMarkers(120,120,48,'roman','#222',{font:15,h:14})}<text x="120" y="98" text-anchor="middle" font-size="10" letter-spacing="1.5" fill="#222" font-weight="700">GRAND CENTRAL</text><text x="120" y="148" text-anchor="middle" font-size="9" letter-spacing="1" fill="#222">TERMINAL</text>${handsGroup(120,120,'dauphine',{uid, hourLen:38, minLen:56, secLen:62, secColor:'#111'})}<circle cx="120" cy="120" r="72" fill="url(#${uid}-glass)"/>`;
+}
+function orlojFace(uid, spec) {
+  let zodiac = '';
+  for (let i=0;i<12;i++){ const [x,y]=polar(120,120,88,i*30); zodiac += `<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#f2d98a" transform="rotate(${i*30} ${x.toFixed(1)} ${y.toFixed(1)})">${['ARIES','TAURUS','GEMINI','CANCER','LEO','VIRGO','LIBRA','SCORPIO','SAGITTARIUS','CAPRICORN','AQUARIUS','PISCES'][i]}</text>`; }
+  return `<rect x="26" y="26" width="188" height="188" rx="8" fill="#3a2c14" stroke="#c9a227" stroke-width="3"/><circle cx="120" cy="120" r="98" fill="${spec.dial}" stroke="#c9a227" stroke-width="2"/>${zodiac}${tickRing(120,120,74,80,'#f2d98a',{majorW:2,minorW:1})}<circle cx="120" cy="120" r="62" fill="none" stroke="#f2d98a" stroke-width="1.4"/><circle cx="120" cy="120" r="44" fill="none" stroke="#f2d98a" stroke-width="1.2" stroke-dasharray="6 4"/><g class="hand" data-hand="sun"><circle cx="120" cy="70" r="9" fill="#ffd94d" stroke="#c9a227" stroke-width="1.6"/><g transform="translate(120 70)">${Array.from({length:8},(_,i)=>`<line x1="0" y1="-13" x2="0" y2="-16" transform="rotate(${i*45})" stroke="#ffd94d" stroke-width="2"/>`).join('')}</g></g><g class="hand" data-hand="moon"><circle cx="120" cy="170" r="8" fill="#e8ecf2" stroke="#9aa4b0" stroke-width="1.4"/><circle cx="122" cy="169" r="3" fill="#b9c2cc"/></g><g transform="translate(120 120)"><g class="hand" data-hand="hour"><path d="M -4 10 L 0 -44 L 4 10 Z" fill="#f2d98a" stroke="#111" stroke-width="1"/></g><g class="hand" data-hand="minute"><path d="M -3 10 L 0 -58 L 3 10 Z" fill="#f2f2f2" stroke="#111" stroke-width="1"/></g></g><circle cx="120" cy="120" r="5" fill="#c9a227" stroke="#111"/><text x="120" y="34" text-anchor="middle" font-size="11" letter-spacing="2" fill="#f2d98a" font-weight="700">ORLOJ</text>`;
+}
+function pocketFace(uid, spec) {
+  return `<path d="M 120 4 C 96 4 96 34 108 40 L 132 40 C 144 34 144 4 120 4 Z" fill="none" stroke="url(#${uid}-steel)" stroke-width="6"/><circle cx="120" cy="44" r="8" fill="url(#${uid}-steel)" stroke="#666"/><circle cx="120" cy="120" r="104" fill="url(#${uid}-metal)" stroke="#4a4f57" stroke-width="1.4"/><circle cx="120" cy="120" r="88" fill="${spec.dial}" stroke="#888" stroke-width="1.4"/><circle cx="120" cy="120" r="80" fill="none" stroke="#222" stroke-width="1.2"/><circle cx="120" cy="120" r="74" fill="none" stroke="#222" stroke-width="1.2"/>${hourMarkers(120,120,62,'roman','#111',{font:16,h:14})}${tickRing(120,120,68,74,'#222',{majorW:2,minorW:1})}<text x="120" y="98" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="1" fill="#111">NORFOLK SOUTHERN</text><text x="120" y="150" text-anchor="middle" font-size="9" letter-spacing="2" fill="#111">RAILWAY</text>${handsGroup(120,120,'dauphine',{uid, hourLen:40, minLen:60, secLen:66, secColor:'#111'})}`;
+}
+function twinBellFace(uid, spec) {
+  return `${strap(uid,'none')}<path d="M 70 52 A 34 34 0 0 1 138 52 L 138 44 L 70 44 Z" fill="url(#${uid}-steel)" stroke="#666"/><path d="M 162 52 A 34 34 0 0 0 94 52 L 94 44 L 162 44 Z" fill="url(#${uid}-steel)" stroke="#666"/><line x1="120" y1="38" x2="120" y2="58" stroke="#c9a227" stroke-width="4"/><circle cx="120" cy="120" r="104" fill="url(#${uid}-metal)" stroke="#4a4f57" stroke-width="1.4"/><circle cx="120" cy="120" r="90" fill="${spec.dial}" stroke="#222" stroke-width="1.6"/>${tickRing(120,120,80,87,'#222',{majorW:2.2,minorW:1})}${hourMarkers(120,120,64,'arabic','#111',{font:20,h:16})}<text x="120" y="92" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="2" fill="#111">WESTCLOX</text><text x="120" y="152" text-anchor="middle" font-size="10" letter-spacing="3" fill="#111">ALARM</text>${handsGroup(120,120,'dauphine',{uid, hourLen:44, minLen:64, secLen:70, secColor:'#c1272d'})}<g class="hand" data-hand="alarm"><line x1="120" y1="120" x2="120" y2="58" stroke="#c9a227" stroke-width="2.4"/></g>`;
+}
+function mickeyFace(uid, spec) {
+  return `<circle cx="76" cy="56" r="30" fill="#111" stroke="#333" stroke-width="2"/><circle cx="164" cy="56" r="30" fill="#111" stroke="#333" stroke-width="2"/><circle cx="120" cy="128" r="76" fill="${spec.dial}" stroke="#111" stroke-width="3"/><circle cx="120" cy="128" r="76" fill="none" stroke="#e23b3b" stroke-width="4" stroke-dasharray="12 8"/>${hourMarkers(120,128,58,'baton','#111',{font:18,h:18})}${tickRing(120,128,68,74,'#111',{majorW:2,minorW:1})}<text x="120" y="104" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="2" fill="#111">INGERSOLL</text>${handsGroup(120,128,'dauphine',{uid, hourLen:38, minLen:56, secLen:60, secColor:'#111'})}`;
+}
+function freakFace(uid, spec) {
+  let segs = '';
+  for (let i=0;i<12;i++){ const [x1,y1]=polar(120,120,84,i*30), [x2,y2]=polar(120,120,84,(i+1)*30), [x3,y3]=polar(120,120,56,(i+1)*30), [x4,y4]=polar(120,120,56,i*30);
+    segs += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A 84 84 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} L ${x3.toFixed(1)} ${y3.toFixed(1)} A 56 56 0 0 0 ${x4.toFixed(1)} ${y4.toFixed(1)} Z" fill="${i%2 ? '#26262e' : '#1b1b22'}" stroke="#d8a03a" stroke-width="1"/><text x="${polar(120,120,70,i*30+15)[0].toFixed(1)}" y="${(polar(120,120,70,i*30+15)[1]+4).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#f2d98a" transform="rotate(${i*30+15} ${polar(120,120,70,i*30+15)[0].toFixed(1)} ${polar(120,120,70,i*30+15)[1].toFixed(1)})">${i===0?12:i}</text>`; }
+  return `<circle cx="120" cy="120" r="110" fill="#2b2b2e" stroke="#555" stroke-width="1.4"/><circle cx="120" cy="120" r="96" fill="${spec.dial}" stroke="#d8a03a" stroke-width="1.6"/>${tickRing(120,120,88,94,'#d8a03a',{majorW:2.2,minorW:1})}<g data-carousel><g transform="translate(120 120)">${segs}</g></g><circle cx="120" cy="120" r="26" fill="url(#${uid}-steel)" stroke="#888" stroke-width="1.4"/><circle cx="120" cy="120" r="12" fill="#17181c" stroke="#d8a03a" stroke-width="1.4"/><circle cx="120" cy="120" r="4" fill="#d8a03a"/><text x="120" y="214" text-anchor="middle" font-size="10" letter-spacing="2" fill="#d8a03a">ULYSSE NARDIN · FREAK X</text>`;
+}
+function buildFace(key, uid) {
+  const spec = FACES[key];
+  const shape = spec.shape || 'round';
+  let body = '';
+  if (shape === 'digital') body = digitalFace(uid, spec);
+  else if (shape === 'apple') body = appleFace(uid, spec);
+  else if (shape === 'longcase') body = longcaseFace(uid, spec);
+  else if (shape === 'tower') body = towerFace(uid, spec);
+  else if (shape === 'grandcentral') body = grandCentralFace(uid, spec);
+  else if (shape === 'orloj') body = orlojFace(uid, spec);
+  else if (shape === 'pocket') body = pocketFace(uid, spec);
+  else if (shape === 'twinbell') body = twinBellFace(uid, spec);
+  else if (shape === 'mickey') body = mickeyFace(uid, spec);
+  else if (shape === 'freak') body = freakFace(uid, spec);
+  else body = standardFace(uid, spec);
+  return `<svg class="face-svg" viewBox="0 0 240 240" role="img" aria-label="${esc(spec.name)}" data-face="${key}" data-uid="${uid}">${defsFor(uid, spec)}${body}</svg>`;
+}
+
+/* ================= App wiring ================= */
+const LS_KEY = 'prism-glimmer-1.5';
+const DEFAULT_CITIES = [
+  { name: 'New York', zone: 'America/New_York' },
+  { name: 'London', zone: 'Europe/London' },
+  { name: 'Tokyo', zone: 'Asia/Tokyo' },
+];
+let uidCounter = 0;
+const nextUid = () => 'g' + (++uidCounter);
+let state = loadState();
+let instances = [];
+let inspectInstance = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) { const s = JSON.parse(raw); if (Array.isArray(s.cities) && s.cities.length) return { cities: s.cities, assignments: s.assignments || {}, format24: !!s.format24, lume: !!s.lume }; }
+  } catch {}
+  return { cities: DEFAULT_CITIES.slice(), assignments: {}, format24: false, lume: false };
+}
+function saveState() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch {}
+}
+function faceFor(city) {
+  const key = state.assignments[city.name + '|' + city.zone];
+  if (key && FACES[key]) return key;
+  const used = new Set(Object.values(state.assignments).filter(Boolean));
+  const picked = pickUnused(null, used);
+  state.assignments[city.name + '|' + city.zone] = picked;
+  return picked;
+}
+function sortedCities(now = new Date()) { return sortCities(state.cities, now); }
+function fmtTime(p, format24) {
+  if (format24) return pad2(p.hour) + ':' + pad2(p.minute);
+  const h12 = p.hour % 12 || 12;
+  return h12 + ':' + pad2(p.minute) + ' ' + (p.hour < 12 ? 'AM' : 'PM');
+}
+function registerInstance(svgEl, opts) {
+  const inst = { el: svgEl, zone: opts.zone || Intl.DateTimeFormat().resolvedOptions().timeZone, faceKey: svgEl.dataset.face, pose: opts.pose || null, chrono: { running:false, start:0, elapsed:0 }, regatta: { end:0, running:false } };
+  instances.push(inst);
+  return inst;
+}
+function updateInstance(inst, now) {
+  const p = inst.pose ? { hour: inst.pose.h, minute: inst.pose.m, second: inst.pose.s, ms: 0, day: now.getDate(), weekday: now.toLocaleDateString('en-US',{weekday:'short'}) } : zoneParts(inst.zone, now);
+  const spec = FACES[inst.faceKey];
+  const angles = handAngles(p, spec.cadence, now);
+  const svg = inst.el;
+  $$('.hand', svg).forEach(h => {
+    const kind = h.dataset.hand;
+    let deg = angles[kind] ?? 0;
+    if (kind === 'sun') deg = (p.hour + p.minute/60) * 15;
+    if (kind === 'moon') deg = (p.hour + p.minute/60) * 15 + 180;
+    if (kind === 'alarm') deg = 150;
+    const parent = h.parentElement;
+    if (parent && parent.tagName === 'g' && /^translate\(/.test(parent.getAttribute('transform') || '')) h.setAttribute('transform', `rotate(${deg})`);
+    else if (kind === 'sun') h.setAttribute('transform', `rotate(${deg} 120 70)`);
+    else if (kind === 'moon') h.setAttribute('transform', `rotate(${deg} 120 170)`);
+    else h.setAttribute('transform', `rotate(${deg} 120 120)`);
+  });
+  $$('.sub-hand', svg).forEach(sh => {
+    const kind = sh.dataset.sub; const cx = Number(sh.dataset.cx), cy = Number(sh.dataset.cy);
+    let deg = 0;
+    if (kind === 'small-sec') deg = angles.second;
+    else if (kind === 'chrono-sec' || kind === 'chrono2-sec' || kind === 'chrono3-sec' || kind === 'chrono4-sec' || kind === 'chrono5-sec') deg = inst.chrono.running ? ((now.getTime() - inst.chrono.start + inst.chrono.elapsed) % 60000) / 1000 * 6 : inst.chrono.elapsed / 1000 * 6;
+    else if (kind === 'chrono-min' || kind === 'chrono2-min' || kind === 'chrono3-min' || kind === 'chrono4-min' || kind === 'chrono5-min') deg = inst.chrono.running ? (((now.getTime() - inst.chrono.start + inst.chrono.elapsed) % 3600000) / 60000) * 6 : (inst.chrono.elapsed / 60000) * 6;
+    else if (kind === 'chrono-hour' || kind === 'chrono2-hour' || kind === 'chrono3-hour' || kind === 'chrono4-hour' || kind === 'chrono5-hour') deg = inst.chrono.running ? (((now.getTime() - inst.chrono.start + inst.chrono.elapsed) % 43200000) / 3600000) * 30 : (inst.chrono.elapsed / 3600000) * 30;
+    else if (kind === 'regatta') deg = inst.regatta.running ? Math.max(0, (inst.regatta.end - now.getTime()) / 60000) * 36 : 0;
+    else if (kind === 'power') deg = 120;
+    sh.setAttribute('transform', `rotate(${deg} ${cx} ${cy})`);
+  });
+  $$('[data-date]', svg).forEach(t => t.textContent = pad2(p.day));
+  $$('[data-day]', svg).forEach(t => t.textContent = String(p.weekday || '').slice(0,3).toUpperCase());
+  $$('[data-digital]', svg).forEach(t => {
+    if (t.dataset.format === 'time-only') t.textContent = fmtTime(p, state.format24);
+    else t.textContent = fmtTime(p, state.format24) + (state.format24 ? '' : '');
+  });
+  $$('[data-digital-sub]', svg).forEach(t => t.textContent = String(p.weekday||'').slice(0,3).toUpperCase() + ' ' + pad2(p.day));
+  const shadow = $('[data-moon-shadow]', svg);
+  if (shadow) { const f = ((moonAge(now) % 29.53058867) + 29.53058867) % 29.53058867 / 29.53058867; const off = f < .5 ? 40*f : 40*(1-f); shadow.setAttribute('cx', (120 + (f < .5 ? off : -off)).toFixed(1)); }
+  const carousel = $('[data-carousel] > g', svg);
+  if (carousel) carousel.setAttribute('transform', `translate(120 120) rotate(${(-p.minute*6).toFixed(1)})`);
+  const regattaText = $('[data-regatta-text]', svg);
+  if (regattaText) {
+    if (inst.regatta.running) { const rem = Math.max(0, inst.regatta.end - now.getTime()); regattaText.textContent = pad2(Math.floor(rem/60000)) + ':' + pad2(Math.floor(rem%60000/1000)); if (rem <= 0) inst.regatta.running = false; }
+    else regattaText.textContent = '05:00';
+  }
+}
+function renderBoard() {
+  const board = $('#board');
+  board.innerHTML = '';
+  instances = instances.filter(i => i === inspectInstance || !i.card);
+  for (const city of sortedCities()) {
+    const faceKey = faceFor(city);
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `<header><div><h3>${esc(city.name)}</h3><p class="meta">${esc(city.zone)} · <span data-offset></span></p></div><span class="badge">${esc(FACES[faceKey].name)}</span></header><div class="face-wrap"></div><p class="clock-line"><strong data-clock-time>--:--</strong> <span data-clock-date></span></p><div class="actions"><button class="btn small" type="button" data-act="shuffle">Shuffle face</button><button class="btn small" type="button" data-act="remove">Remove</button></div>`;
+    const wrap = $('.face-wrap', card);
+    wrap.innerHTML = buildFace(faceKey, nextUid());
+    const inst = registerInstance($('svg', wrap), { zone: city.zone });
+    inst.card = card;
+    card.addEventListener('click', e => {
+      const btn = e.target.closest('[data-act]'); if (!btn) return;
+      if (btn.dataset.act === 'remove') { state.cities = state.cities.filter(c => c !== city); delete state.assignments[city.name + '|' + city.zone]; saveState(); renderBoard(); }
+      else { const used = new Set(state.cities.filter(c => c !== city).map(c => state.assignments[c.name + '|' + c.zone]).filter(Boolean)); state.assignments[city.name + '|' + city.zone] = pickUnused(faceKey, used); saveState(); renderBoard(); }
+    });
+    board.appendChild(card);
+  }
+}
+function renderCollection(filter = '') {
+  const col = $('#collection');
+  col.innerHTML = '';
+  instances = instances.filter(i => i === inspectInstance || i.card);
+  const q = filter.trim().toLowerCase();
+  let shown = 0;
+  for (const key of FACE_KEYS) {
+    const spec = FACES[key];
+    if (q && !((spec.name + ' ' + key).toLowerCase().includes(q))) continue;
+    shown++;
+    const item = document.createElement('article');
+    item.className = 'collection-item';
+    item.innerHTML = `<div class="face-wrap"></div><h3>${esc(spec.name)}</h3><p class="meta">${spec.cadence} cadence</p>`;
+    $('.face-wrap', item).innerHTML = buildFace(key, nextUid());
+    registerInstance($('svg', $('.face-wrap', item)), { zone: Intl.DateTimeFormat().resolvedOptions().timeZone });
+    item.addEventListener('click', () => openInspector(key));
+    col.appendChild(item);
+  }
+  $('#collectionCount').textContent = `${shown} timepiece${shown === 1 ? '' : 's'} · select any face to inspect it`;
+}
+function updateBoardMeta(now) {
+  const sorted = sortedCities(now);
+  $$('#board .card').forEach((card, i) => {
+    const city = sorted[i]; if (!city) return;
+    const p = zoneParts(city.zone, now);
+    $('[data-clock-time]', card).textContent = fmtTime(p, state.format24);
+    $('[data-clock-date]', card).textContent = String(p.weekday||'') + ' ' + pad2(p.day) + ' ' + pad2(p.month) + ' ' + p.year;
+    $('[data-offset]', card).textContent = utcLabel(utcOffsetMinutes(city.zone, now));
+  });
+  const u = zoneParts('UTC', now);
+  $('#utcNow').textContent = pad2(u.hour) + ':' + pad2(u.minute) + ':' + pad2(u.second) + ' UTC';
+}
+function tick() {
+  const now = new Date();
+  updateBoardMeta(now);
+  for (const inst of [...instances]) { if (inst.el.isConnected) updateInstance(inst, now); else instances = instances.filter(x => x !== inst); }
+  if (inspectInstance) updateInspectorReadout();
+}
+function updateInspectorReadout() {
+  if (!inspectInstance) return;
+  const el = $('#inspectClock');
+  const p = inspectInstance.pose ? { hour: inspectInstance.pose.h, minute: inspectInstance.pose.m, second: inspectInstance.pose.s } : zoneParts(inspectInstance.zone);
+  el.textContent = fmtTime(p, state.format24);
+  if ($('#chronoRow') && !$('#chronoRow').hidden) {
+    const c = inspectInstance.chrono; const ms = c.running ? now_ms() - c.start + c.elapsed : c.elapsed;
+    $('#chronoReadout').textContent = pad2(Math.floor(ms/60000)) + ':' + pad2(Math.floor(ms%60000/1000)) + '.' + Math.floor(ms%1000/100);
+    $('#chronoStartBtn').textContent = c.running ? 'Stop chronograph' : 'Start chronograph';
+  }
+  if ($('#regattaRow') && !$('#regattaRow').hidden && inspectInstance.regatta.running) {
+    const rem = Math.max(0, inspectInstance.regatta.end - now_ms());
+    $('#regattaReadout').textContent = pad2(Math.floor(rem/60000)) + ':' + pad2(Math.floor(rem%60000/1000));
+  }
+}
+function now_ms() { return Date.now(); }
+function openInspector(key) {
+  const spec = FACES[key];
+  $('#inspectTitle').textContent = spec.name;
+  $('#inspectSub').textContent = spec.cadence + ' cadence · Prism original rendition';
+  $('#inspectFace').innerHTML = buildFace(key, nextUid());
+  inspectInstance = registerInstance($('svg', $('#inspectFace')), { zone: Intl.DateTimeFormat().resolvedOptions().timeZone });
+  const poseVal = $('#poseSelect').value;
+  inspectInstance.pose = poseVal === 'live' ? null : parsePose(poseVal);
+  $('#chronoRow').hidden = !(spec.subs && spec.subs.includes('chrono'));
+  $('#regattaRow').hidden = !spec.regatta;
+  $('#chronoStartBtn').textContent = 'Start chronograph';
+  $('#chronoReadout').textContent = '00:00.0';
+  $('#regattaReadout').textContent = '05:00';
+  $('#inspectDialog').showModal();
+}
+function parsePose(v) { const [h, m] = v.split(':').map(Number); return { h, m, s: 0 }; }
+function closeInspector() {
+  if (inspectInstance) { instances = instances.filter(i => i !== inspectInstance); inspectInstance = null; }
+  $('#inspectDialog').close();
+}
+function initCityDialog() {
+  const dialog = $('#cityDialog');
+  const input = $('#cityInput');
+  const results = $('#cityResults');
+  const renderResults = () => {
+    const q = input.value.trim().toLowerCase();
+    const matches = CITY_ATLAS.filter(([name, zone]) => !q || name.toLowerCase().includes(q) || zone.toLowerCase().includes(q)).slice(0, 8);
+    results.innerHTML = matches.map(([name, zone]) => `<li><button type="button" data-name="${esc(name)}" data-zone="${esc(zone)}">${esc(name)} <span class="meta">${esc(zone)}</span></button></li>`).join('');
+  };
+  input.addEventListener('input', renderResults);
+  results.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-zone]'); if (!btn) return;
+    input.value = btn.dataset.name + ' / ' + btn.dataset.zone;
+    input.dataset.zone = btn.dataset.zone; input.dataset.name = btn.dataset.name;
+  });
+  $('#addCityBtn').addEventListener('click', () => { input.value = ''; delete input.dataset.zone; renderResults(); dialog.showModal(); input.focus(); });
+  $('#cityCancelBtn').addEventListener('click', () => dialog.close());
+  $('#cityAddBtn').addEventListener('click', () => {
+    let name, zone;
+    if (input.dataset.zone && isValidZone(input.dataset.zone)) { name = input.dataset.name; zone = input.dataset.zone; }
+    else if (input.value.includes('/')) { const parts = input.value.split('/').map(s => s.trim()); zone = parts.slice(1).join('/'); name = parts[0]; }
+    else { zone = input.value.trim(); name = zone.split('/').pop().replace(/_/g, ' '); }
+    if (!isValidZone(zone)) { input.setAttribute('aria-invalid', 'true'); return; }
+    if (!state.cities.some(c => c.zone === zone)) { state.cities.push({ name, zone }); saveState(); renderBoard(); }
+    dialog.close();
+  });
+}
+function init() {
+  document.body.classList.toggle('lume-on', state.lume);
+  $('#lumeBtn').setAttribute('aria-pressed', String(state.lume));
+  $('#formatBtn').setAttribute('aria-pressed', String(state.format24));
+  renderBoard();
+  renderCollection();
+  initCityDialog();
+  $('#shuffleAllBtn').addEventListener('click', () => {
+    const rows = state.cities.map(c => ({ key: c.name + '|' + c.zone, face: state.assignments[c.name + '|' + c.zone] || faceFor(c) }));
+    const shuffled = shuffleAll(rows);
+    shuffled.forEach(r => { state.assignments[r.key] = r.face; });
+    saveState(); renderBoard();
+  });
+  $('#formatBtn').addEventListener('click', () => { state.format24 = !state.format24; $('#formatBtn').setAttribute('aria-pressed', String(state.format24)); saveState(); });
+  $('#lumeBtn').addEventListener('click', () => { state.lume = !state.lume; document.body.classList.toggle('lume-on', state.lume); $('#lumeBtn').setAttribute('aria-pressed', String(state.lume)); saveState(); });
+  $('#faceSearch').addEventListener('input', e => renderCollection(e.target.value));
+  $('#poseSelect').addEventListener('change', e => { if (inspectInstance) inspectInstance.pose = e.target.value === 'live' ? null : parsePose(e.target.value); });
+  $('#inspectCloseBtn').addEventListener('click', closeInspector);
+  $('#inspectDialog').addEventListener('close', () => { if (inspectInstance) { instances = instances.filter(i => i !== inspectInstance); inspectInstance = null; } });
+  $('#chronoStartBtn').addEventListener('click', () => { if (!inspectInstance) return; const c = inspectInstance.chrono; if (c.running) { c.elapsed += now_ms() - c.start; c.running = false; } else { c.start = now_ms(); c.running = true; } });
+  $('#chronoResetBtn').addEventListener('click', () => { if (inspectInstance) { inspectInstance.chrono = { running: false, start: 0, elapsed: 0 }; } });
+  $('#regattaStartBtn').addEventListener('click', () => { if (!inspectInstance) return; const mins = Math.min(30, Math.max(1, Number($('#regattaMinutes').value) || 5)); inspectInstance.regatta = { end: now_ms() + mins * 60000, running: true }; });
+  setInterval(tick, 50);
+  tick();
+}
+init();
+</script>
+</body>
+</html>

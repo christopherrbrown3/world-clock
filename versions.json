@@ -8,6 +8,13 @@
   },
   "snapshots": [
     {
+      "id": "muse-glimmer-1.5",
+      "label": "Muse Glimmer 1.5",
+      "file": "versions/muse-glimmer-1.5.html",
+      "snapshotDate": "2026-12-20",
+      "notes": "Independent Muse Glimmer 1.5 rendition, authored from scratch as the Prism collection with 62 hand-drawn inline SVG timepieces, its own Intl time engine, a west-to-east city board, searchable collection, inspector poses, working chronographs, moonphase and an adjustable regatta countdown."
+    },
+    {
       "id": "gpt-6.3-astra",
       "label": "GPT 6.3 Astra",
       "file": "versions/gpt-6.3-astra.html",
