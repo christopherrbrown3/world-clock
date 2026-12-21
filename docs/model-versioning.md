@@ -15,6 +15,7 @@ Before creating or refreshing a model page, read `docs/model-and-contributor-gui
 
 ## Current Model Pages
 
+- [Muse Glimmer 1.5](../versions/muse-glimmer-1.5.html) presents the Prism collection, a from-scratch 62-piece inline SVG rendition with its own `Intl` time engine, a west-to-east city board, searchable collection, inspector poses, working chronographs, moonphase and an adjustable regatta countdown.
 - [GPT 6.3 Astra](../versions/gpt-6.3-astra.html) includes 62 original inline SVG watches and clocks, a persistent city board, a searchable collection and a viewer that exports individual working SVGs.
 - [Microsoft MAI Code 2.1](../versions/mai-code-2.1.html) presents Meridian, an independently drawn 62-piece SVG collection with a city board, inspection, calendar and segmented digital complications, and timer controls.
 

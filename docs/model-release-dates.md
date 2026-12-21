@@ -1,5 +1,7 @@
 # Model release dates
 
+Muse Glimmer 1.5’s directory date, **December 18, 2026**, was supplied by the maintainer; no public vendor release source was provided, so it is not an externally verified launch date. The rendition snapshot was captured on December 20, 2026, and that date is recorded separately in `versions.json`.
+
 OpenAI released GPT 6.3 Astra on **December 11, 2026**, as recorded in the [launch announcement](https://openai.com/index/introducing-gpt-6-3-astra/) and the dated [system card](https://deploymentsafety.openai.com/gpt-6-3-astra). The project captured the rendition on December 11, 2026.
 
 Microsoft AI [announced MAI Code 2.1 on December 10, 2026](https://x.com/MicrosoftAI/status/2131059553689280603), saying developer access through GitHub Copilot and Microsoft Foundry would follow “very soon.” The directory uses the announcement date; the post does not confirm general availability. The project captured this rendition on December 16, 2026. The [Model Lineage record](https://llmlineage.com/en/models/mai-code-2-1) separately distinguishes that announcement from availability.
