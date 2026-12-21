@@ -4,7 +4,7 @@ Notable project changes will be tracked here.
 
 ## Unreleased
 
-- Added Muse Glimmer 1.5 as an independent, from-scratch Prism rendition with 62 hand-drawn inline SVG timepieces, its own `Intl` time engine, a west-to-east city board, searchable collection, inspector poses, working chronographs, moonphase and an adjustable regatta countdown. Registered its maintainer-supplied December 20, 2026 date and snapshot without changing earlier model pages or the active build.
+- Added Muse Glimmer 1.5 as an independent, from-scratch Prism rendition with 62 hand-drawn inline SVG timepieces, its own `Intl` time engine, a west-to-east city board, searchable collection, inspector poses, working chronographs, moonphase and an adjustable regatta countdown. Registered its maintainer-supplied December 18, 2026 date and snapshot without changing earlier model pages or the active build.
 
 - Added Microsoft MAI Code 2.1 as an independent Meridian rendition with 62 scratch-drawn SVG timepieces, city controls, a searchable collection, inspection and working timers. Registered its December 10, 2026 announcement and December 16 snapshot without changing earlier model pages or the active build.
 

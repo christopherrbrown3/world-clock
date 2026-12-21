@@ -34,7 +34,7 @@ Models with verified release dates are listed newest first. **Model release** li
 
 | Model | Model release | Snapshot |
 | --- | --- | --- |
-| [Muse Glimmer 1.5](versions/muse-glimmer-1.5.html) | 2026-12-20 (maintainer-supplied) | 2026-12-20 |
+| [Muse Glimmer 1.5](versions/muse-glimmer-1.5.html) | 2026-12-18 (maintainer-supplied) | 2026-12-20 |
 | [GPT 6.3 Astra](versions/gpt-6.3-astra.html) | [2026-12-11](https://openai.com/index/introducing-gpt-6-3-astra/) | 2026-12-11 |
 | [Microsoft MAI Code 2.1](versions/mai-code-2.1.html) | [2026-12-10](https://x.com/MicrosoftAI/status/2131059553689280603) (announcement) | 2026-12-16 |
 | [Qwen 4](versions/qwen-4.html) | [2026-12-04](https://huggingface.co/Qwen/Qwen4-35B-A3B) | 2026-12-07 |
