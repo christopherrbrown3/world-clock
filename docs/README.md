@@ -4,6 +4,7 @@ Use this index to find the right project guide.
 
 ## Project Guides
 
+- [Claude Sonnet 5.6 reference notes](claude-sonnet-5.6-reference-notes.md) cover the photographic basis for all 62 timepieces, variant choices, approximations and validation.
 - [GPT 6.3 Astra reference notes](gpt-6.3-astra-reference-notes.md) cover all 62 drawings, timekeeping, SVG export and visual limitations.
 - [Microsoft MAI Code 2.1 reference notes](mai-code-2.1-reference-notes.md) cover the independently drawn collection, photographic references and intentional approximations.
 
