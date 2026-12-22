@@ -15,3 +15,9 @@ This note records how the from-scratch Reflection Beam rendition ([`versions/ref
 ## Validation
 
 - `npm test` passes all repository checks across all 62 required watch face keys.
+
+## Screenshots
+
+![Reflection Beam complete collection](assets/reflection-beam-faces.png)
+
+[Desktop](assets/reflection-beam-desktop.png) · [Mobile](assets/reflection-beam-mobile.png)

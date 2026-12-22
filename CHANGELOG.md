@@ -4,6 +4,8 @@ Notable project changes will be tracked here.
 
 ## Unreleased
 
+- Rewrote the README as a short project overview with status badges, one comparison image, the shared brief, a quick start and a collapsible list of all renditions. Descriptions and screenshots of individual renditions now live in their reference notes.
+
 - Added Claude Sonnet 5.6 as an independent, from-scratch rendition with 62 inline SVG timepieces, a west-to-east city board, searchable collection, inspector, running chronographs, an adjustable regatta countdown and night mode. Registered its verified December 21, 2026 release date and snapshot, moved the Latest badge to it, and corrected the index and README rendition counts to 42. Earlier model pages and the active build are unchanged.
 
 - Added Claude Opus 5.6 as Raking Light, an independent, from-scratch rendition with 62 inline SVG timepieces lit by the sun's real position over each city. Includes night lume, a movable inspector light, working chronographs and a regatta countdown. Registered its December 21, 2026 release and snapshot directly below Claude Sonnet 5.6, which shares the date and keeps the Latest badge. Earlier model pages and the active build are unchanged.
