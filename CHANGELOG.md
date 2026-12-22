@@ -6,6 +6,8 @@ Notable project changes will be tracked here.
 
 - Added Claude Sonnet 5.6 as an independent, from-scratch rendition with 62 inline SVG timepieces, a west-to-east city board, searchable collection, inspector, running chronographs, an adjustable regatta countdown and night mode. Registered its verified December 21, 2026 release date and snapshot, moved the Latest badge to it, and corrected the index and README rendition counts to 42. Earlier model pages and the active build are unchanged.
 
+- Added Claude Opus 5.6 as Raking Light, an independent, from-scratch rendition with 62 inline SVG timepieces lit by the sun's real position over each city. Includes night lume, a movable inspector light, working chronographs and a regatta countdown. Registered its December 21, 2026 release and snapshot directly below Claude Sonnet 5.6, which shares the date and keeps the Latest badge. Earlier model pages and the active build are unchanged.
+
 - Added Muse Glimmer 1.5 as an independent, from-scratch Prism rendition with 62 hand-drawn inline SVG timepieces, its own `Intl` time engine, a west-to-east city board, searchable collection, inspector poses, working chronographs, moonphase and an adjustable regatta countdown. Registered its maintainer-supplied December 18, 2026 date and snapshot without changing earlier model pages or the active build.
 
 - Added Microsoft MAI Code 2.1 as an independent Meridian rendition with 62 scratch-drawn SVG timepieces, city controls, a searchable collection, inspection and working timers. Registered its December 10, 2026 announcement and December 16 snapshot without changing earlier model pages or the active build.

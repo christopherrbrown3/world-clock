@@ -2,7 +2,7 @@
 
 # World Clock
 
-**One brief. Forty-two perspectives.**
+**One brief. Forty-three perspectives.**
 
 62 watch and clock faces, interpreted by successive AI models as working SVG world clocks.
 
@@ -35,6 +35,7 @@ Models with verified release dates are listed newest first. **Model release** li
 | Model | Model release | Snapshot |
 | --- | --- | --- |
 | [Claude Sonnet 5.6](versions/claude-sonnet-5.6.html) | [2026-12-21](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) | 2026-12-21 |
+| [Claude Opus 5.6](versions/claude-opus-5.6.html) | [2026-12-21](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) | 2026-12-21 |
 | [Muse Glimmer 1.5](versions/muse-glimmer-1.5.html) | 2026-12-18 (maintainer-supplied) | 2026-12-20 |
 | [GPT 6.3 Astra](versions/gpt-6.3-astra.html) | [2026-12-11](https://openai.com/index/introducing-gpt-6-3-astra/) | 2026-12-11 |
 | [Microsoft MAI Code 2.1](versions/mai-code-2.1.html) | [2026-12-10](https://x.com/MicrosoftAI/status/2131059553689280603) (announcement) | 2026-12-16 |

@@ -16,6 +16,7 @@ Before creating or refreshing a model page, read `docs/model-and-contributor-gui
 ## Current Model Pages
 
 - [Claude Sonnet 5.6](../versions/claude-sonnet-5.6.html) is authored from scratch with its own SVG drawing kit and `Intl` time engine: 62 inline SVG timepieces, a west-to-east city board, searchable collection, inspector, running chronographs, a regatta countdown and night mode.
+- [Claude Opus 5.6](../versions/claude-opus-5.6.html) presents Raking Light, a from-scratch collection of 62 inline SVG timepieces lit by the sun over each city, with night lume, a movable inspector light and working chronographs.
 - [Muse Glimmer 1.5](../versions/muse-glimmer-1.5.html) presents the Prism collection, a from-scratch 62-piece inline SVG rendition with its own `Intl` time engine, a west-to-east city board, searchable collection, inspector poses, working chronographs, moonphase and an adjustable regatta countdown.
 - [GPT 6.3 Astra](../versions/gpt-6.3-astra.html) includes 62 original inline SVG watches and clocks, a persistent city board, a searchable collection and a viewer that exports individual working SVGs.
 - [Microsoft MAI Code 2.1](../versions/mai-code-2.1.html) presents Meridian, an independently drawn 62-piece SVG collection with a city board, inspection, calendar and segmented digital complications, and timer controls.
