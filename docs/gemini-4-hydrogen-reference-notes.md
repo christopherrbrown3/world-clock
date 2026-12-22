@@ -48,3 +48,9 @@ All 62 keys from [the watch face catalog](watch-face-catalog.md) are rendered in
 
 - `node --test scripts/test-gemini-4-hydrogen.js` — Validates catalog parity (62/62 keys matching `docs/watch-face-catalog.md`), syntax, zero external URLs, valid `<svg>` output across multiple timestamps and offsets, all 15 chronographs, 205-city atlas including quarter-hour/half-hour offsets, west-to-east sorting, duplicate-free shuffling, and gallery filtering.
 - Headless Playwright browser verification at desktop (`1440×900`) and mobile (`390×844`) viewports confirming zero console/page errors, zero horizontal overflow, working search, category filters, city add/remove, shuffle, Lume Study, 10:10:36 pose, 12H/24H toggle, loupe modal, working chronograph stopwatch, and non-zero SVG bounding boxes across all 62 faces.
+
+## Screenshots
+
+![Gemini 4 Hydrogen complete collection](assets/gemini-4-hydrogen-faces.png)
+
+[Desktop](assets/gemini-4-hydrogen-desktop.png) · [Mobile](assets/gemini-4-hydrogen-mobile.png) · [Inspection](assets/gemini-4-hydrogen-inspection.png)

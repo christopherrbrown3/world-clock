@@ -29,3 +29,9 @@ The model release date, October 28, 2026, is maintainer-supplied and recorded in
 ## Regression coverage
 
 `npm test` includes renderer checks for all 62 identities and cadences, visible time changes on every face, instance-local SVG references, representative hand poses, local date boundaries, DST and fractional UTC offsets, movement cadences, moon phases, empty-board persistence, and the distinguishing skeleton, terminal-clock, porthole, and digital-case treatments.
+
+## Screenshots
+
+![Copilot Fusion Max complete collection](assets/copilot-fusion-max-faces.png)
+
+[Desktop](assets/copilot-fusion-max-desktop.png) · [Mobile](assets/copilot-fusion-max-mobile.png)

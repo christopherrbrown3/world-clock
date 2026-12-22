@@ -2,6 +2,8 @@
 
 Claude Sonnet 5.6’s release date, **December 21, 2026**, was verified against [Anthropic’s announcement](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), “Claude Opus 5.6 and Claude Sonnet 5.6,” which is dated December 21, 2026 and says both models are available that day. The rendition was captured on the same day, and the snapshot date in `versions.json` records that repository checkpoint separately.
 
+Anthropic released Claude Opus 5.6 on **December 21, 2026**, as recorded in its [launch announcement](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6). The rendition snapshot was captured the same day.
+
 Muse Glimmer 1.5’s directory date, **December 18, 2026**, was supplied by the maintainer; no public vendor release source was provided, so it is not an externally verified launch date. The rendition snapshot was captured on December 20, 2026, and that date is recorded separately in `versions.json`.
 
 OpenAI released GPT 6.3 Astra on **December 11, 2026**, as recorded in the [launch announcement](https://openai.com/index/introducing-gpt-6-3-astra/) and the dated [system card](https://deploymentsafety.openai.com/gpt-6-3-astra). The project captured the rendition on December 11, 2026.
@@ -55,6 +57,7 @@ Claude Sonnet 5.5’s release date, **September 28, 2026**, was verified against
 | Repository model label | Release date | Evidence |
 | --- | --- | --- |
 | Claude Sonnet 5.6 | 2026-12-21 | [Anthropic’s announcement](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) is dated December 21, 2026 and says the model is available that day. |
+| Claude Opus 5.6 | 2026-12-21 | [Anthropic’s announcement](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) is dated December 21, 2026 and says the model is available that day. |
 | Microsoft MAI Code 2.1 | 2026-12-10 | [Microsoft AI’s announcement](https://x.com/MicrosoftAI/status/2131059553689280603) is dated December 10; access was described as forthcoming. |
 | Qwen 4 | 2026-12-04 | [Qwen/Qwen4-35B-A3B model page](https://huggingface.co/Qwen/Qwen4-35B-A3B) is dated December 4, 2026. |
 | Microsoft MAI Code 2 | 2026-11-18 | Maintainer-supplied. No public vendor release source was provided. |

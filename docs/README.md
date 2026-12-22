@@ -5,9 +5,13 @@ Use this index to find the right project guide.
 ## Project Guides
 
 - [Claude Sonnet 5.6 reference notes](claude-sonnet-5.6-reference-notes.md) cover the photographic basis for all 62 timepieces, variant choices, approximations and validation.
+- [Claude Opus 5.6 reference notes](claude-opus-5.6-reference-notes.md) cover photo coverage for all 62 faces, the lighting model, known approximations and checks.
+- [Muse Glimmer 1.5 reference notes](muse-glimmer-1.5-reference-notes.md) cover the reference basis, approximations and controls.
 - [GPT 6.3 Astra reference notes](gpt-6.3-astra-reference-notes.md) cover all 62 drawings, timekeeping, SVG export and visual limitations.
 - [Microsoft MAI Code 2.1 reference notes](mai-code-2.1-reference-notes.md) cover the independently drawn collection, photographic references and intentional approximations.
 
+- [Microsoft MAI Code 2 reference notes](mai-code-2-reference-notes.md) cover the reference basis and approximations.
+- [Reflection Beam reference notes](reflection-beam-reference-notes.md) cover the reference photos and approximations.
 - [Qwen 4 Reference Notes](qwen-4-reference-notes.md): implementation overview, reference coverage, approximations, and rendered screenshots.
 - [Inkling 2 Mini Reference Notes](inkling-2-mini-reference-notes.md): implementation overview, approximations, and rendered screenshots.
 - [Gemini 4 Neon Reference Notes](gemini-4-neon-reference-notes.md): reference coverage, horological details, intentional approximations, and validation for the from-scratch rendition.
@@ -41,6 +45,8 @@ Use this index to find the right project guide.
 - [Model Versioning](model-versioning.md): how active builds, model checkpoints, and finalized model pages work.
 - [GitHub Workflow](github-workflow.md): branch, commit, pull request, CI, and merge workflow.
 - [Public Release Checklist](public-release-checklist.md): checks before major public release or visibility changes.
+
+Index previews: [desktop](assets/index-desktop.png) and [mobile](assets/index-mobile.png).
 
 ## Where To Start
 

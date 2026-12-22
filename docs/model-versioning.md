@@ -16,6 +16,7 @@ Before creating or refreshing a model page, read `docs/model-and-contributor-gui
 ## Current Model Pages
 
 - [Claude Sonnet 5.6](../versions/claude-sonnet-5.6.html) is authored from scratch with its own SVG drawing kit and `Intl` time engine: 62 inline SVG timepieces, a west-to-east city board, searchable collection, inspector, running chronographs, a regatta countdown and night mode.
+- [Claude Opus 5.6](../versions/claude-opus-5.6.html) presents Raking Light, a from-scratch collection of 62 inline SVG timepieces lit by the sun over each city, with night lume, a movable inspector light and working chronographs.
 - [Muse Glimmer 1.5](../versions/muse-glimmer-1.5.html) presents the Prism collection, a from-scratch 62-piece inline SVG rendition with its own `Intl` time engine, a west-to-east city board, searchable collection, inspector poses, working chronographs, moonphase and an adjustable regatta countdown.
 - [GPT 6.3 Astra](../versions/gpt-6.3-astra.html) includes 62 original inline SVG watches and clocks, a persistent city board, a searchable collection and a viewer that exports individual working SVGs.
 - [Microsoft MAI Code 2.1](../versions/mai-code-2.1.html) presents Meridian, an independently drawn 62-piece SVG collection with a city board, inspection, calendar and segmented digital complications, and timer controls.
@@ -72,7 +73,7 @@ When a new model version is ready:
 3. Finish and validate the new standalone page against the catalog and required app behavior.
 4. Add its actual snapshot date and file to `versions.json`.
 5. Add a linked row to `index.html` in model release order, newest first. Preserve the order of existing tied dates. Keep a single “Latest” marker on the newest verified release and leave other rows unbadged. Update the visible rendition count and introduction when the count changes. Keep the index about the project and model links, without specific watch previews.
-6. Update the README model table, this page’s current-model list, and the changelog. Include reference notes and rendered screenshots for the new rendition.
+6. Add the model to both README tables (keep five rows in the recent one), this page’s current-model list, and the changelog. Put descriptions and screenshots in the rendition’s reference notes, not the README.
 7. Run `npm test` and the relevant browser checks, then commit and push checkpoints through a pull request.
 8. Merge after the checks pass and the maintainer authorizes it. Optionally tag the model checkpoint:
 
