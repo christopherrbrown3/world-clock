@@ -2,7 +2,7 @@
 
 # World Clock
 
-**One brief. Forty perspectives.**
+**One brief. Forty-two perspectives.**
 
 62 watch and clock faces, interpreted by successive AI models as working SVG world clocks.
 
@@ -10,7 +10,7 @@
 [![Faces](https://img.shields.io/badge/faces-62-782c35)](docs/watch-face-catalog.md)
 [![License](https://img.shields.io/badge/code-MIT-666156)](LICENSE)
 
-**[Explore the project](https://worldclock.christopherbrown.ai/) · [Open Muse Glimmer 1.5](versions/muse-glimmer-1.5.html) · [Open GPT 6.3 Astra](versions/gpt-6.3-astra.html) · [Open Microsoft MAI Code 2.1](versions/mai-code-2.1.html) · [Open Qwen 4](versions/qwen-4.html) · [Open Inkling 2 Mini](versions/inkling-2-mini.html) · [Open Microsoft MAI Code 2](versions/mai-code-2.html) · [Open Gemini 4 Neon](versions/gemini-4-neon.html) · [Open GPT 6.2 Astra](versions/gpt-6.2-astra.html) · [Open GPT 6.2 Sol](versions/gpt-6.2-sol.html) · [Open Gemini 4 Hydrogen](versions/gemini-4-hydrogen.html) · [Open Claude Fable 5.2](versions/fable-5.2.html) · [Open Copilot Fusion Max](versions/copilot-fusion-max.html) · [Open Gemini 4 Carbon](versions/gemini-4-carbon.html) · [Open GPT 6.1 Terra](versions/gpt-6.1-terra.html) · [Open Recursive Flint](versions/recursive-flint.html) · [Open Hydrafusion](versions/hydrafusion.html) · [Open GPT 6.1 Sol](versions/gpt-6.1-sol.html) · [Open Claude Sonnet 5.5](versions/claude-sonnet-5.5.html) · [Open Grok 4.7](versions/grok-4.7.html)**
+**[Explore the project](https://worldclock.christopherbrown.ai/) · [Open Claude Sonnet 5.6](versions/claude-sonnet-5.6.html) · [Open Muse Glimmer 1.5](versions/muse-glimmer-1.5.html) · [Open GPT 6.3 Astra](versions/gpt-6.3-astra.html) · [Open Microsoft MAI Code 2.1](versions/mai-code-2.1.html) · [Open Qwen 4](versions/qwen-4.html) · [Open Inkling 2 Mini](versions/inkling-2-mini.html) · [Open Microsoft MAI Code 2](versions/mai-code-2.html) · [Open Gemini 4 Neon](versions/gemini-4-neon.html) · [Open GPT 6.2 Astra](versions/gpt-6.2-astra.html) · [Open GPT 6.2 Sol](versions/gpt-6.2-sol.html) · [Open Gemini 4 Hydrogen](versions/gemini-4-hydrogen.html) · [Open Claude Fable 5.2](versions/fable-5.2.html) · [Open Copilot Fusion Max](versions/copilot-fusion-max.html) · [Open Gemini 4 Carbon](versions/gemini-4-carbon.html) · [Open GPT 6.1 Terra](versions/gpt-6.1-terra.html) · [Open Recursive Flint](versions/recursive-flint.html) · [Open Hydrafusion](versions/hydrafusion.html) · [Open GPT 6.1 Sol](versions/gpt-6.1-sol.html) · [Open Claude Sonnet 5.5](versions/claude-sonnet-5.5.html) · [Open Grok 4.7](versions/grok-4.7.html)**
 
 </div>
 
@@ -34,6 +34,7 @@ Models with verified release dates are listed newest first. **Model release** li
 
 | Model | Model release | Snapshot |
 | --- | --- | --- |
+| [Claude Sonnet 5.6](versions/claude-sonnet-5.6.html) | [2026-12-21](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) | 2026-12-21 |
 | [Muse Glimmer 1.5](versions/muse-glimmer-1.5.html) | 2026-12-18 (maintainer-supplied) | 2026-12-20 |
 | [GPT 6.3 Astra](versions/gpt-6.3-astra.html) | [2026-12-11](https://openai.com/index/introducing-gpt-6-3-astra/) | 2026-12-11 |
 | [Microsoft MAI Code 2.1](versions/mai-code-2.1.html) | [2026-12-10](https://x.com/MicrosoftAI/status/2131059553689280603) (announcement) | 2026-12-16 |
